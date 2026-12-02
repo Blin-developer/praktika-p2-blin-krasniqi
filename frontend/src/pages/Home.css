@@ -511,27 +511,25 @@
 .tastio-home .tastio-marquee-track {
   display: flex;
   gap: 14px;
+  padding-right: 14px;
   width: max-content;
-  animation: tastioMarquee 50s linear infinite;
+  will-change: transform;
+  animation: tastioMarquee 70s linear infinite;
 }
 
 .tastio-home .tastio-marquee-track.reverse {
-  animation: tastioMarqueeReverse 56s linear infinite;
+  animation: tastioMarqueeReverse 76s linear infinite;
   margin-top: 14px;
 }
 
-.tastio-home .tastio-brands-showcase:hover .tastio-marquee-track {
-  animation-play-state: paused;
-}
-
 @keyframes tastioMarquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 
 @keyframes tastioMarqueeReverse {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 
 .tastio-home .tastio-real-brand-card {

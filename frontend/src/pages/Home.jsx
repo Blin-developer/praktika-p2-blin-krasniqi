@@ -554,12 +554,12 @@ export default function Home() {
       </section>
 
       {/* ==========================================================
-          2. FOOD SHOWCASE MARQUEE
+          2. FOOD SHOWCASE MARQUEE (Gjithmonë e lëvizshme, pa zbrazëtira)
           ========================================================== */}
       <section className="tastio-brands-showcase" aria-label="Shijet dhe ushqimet partnere">
         <div className="tastio-marquee-track">
-          {[...ushqimetShowcaseRreshti1, ...ushqimetShowcaseRreshti1].map((u, idx) => (
-            <Link key={idx} to={u.link} className="tastio-real-brand-card">
+          {[...ushqimetShowcaseRreshti1, ...ushqimetShowcaseRreshti1, ...ushqimetShowcaseRreshti1, ...ushqimetShowcaseRreshti1].map((u, idx) => (
+            <Link key={`r1-${idx}`} to={u.link} className="tastio-real-brand-card">
               <img
                 src={u.foto}
                 alt={u.emri}
@@ -574,8 +574,8 @@ export default function Home() {
         </div>
 
         <div className="tastio-marquee-track reverse">
-          {[...ushqimetShowcaseRreshti2, ...ushqimetShowcaseRreshti2].map((u, idx) => (
-            <Link key={idx} to={u.link} className="tastio-real-brand-card">
+          {[...ushqimetShowcaseRreshti2, ...ushqimetShowcaseRreshti2, ...ushqimetShowcaseRreshti2, ...ushqimetShowcaseRreshti2].map((u, idx) => (
+            <Link key={`r2-${idx}`} to={u.link} className="tastio-real-brand-card">
               <img
                 src={u.foto}
                 alt={u.emri}
