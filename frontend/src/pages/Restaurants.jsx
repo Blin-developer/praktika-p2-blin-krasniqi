@@ -1,17 +1,19 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { 
-  Search, 
-  Store, 
-  Star, 
-  Clock, 
-  Bike, 
-  Plus, 
-  Check, 
-  MapPin, 
-  ArrowRight,
-  Sparkles,
-  SlidersHorizontal
+import {
+  Search,
+  Store,
+  Star,
+  Clock,
+  Bike,
+  Plus,
+  Minus,
+  Check,
+  X,
+  SlidersHorizontal,
+  ArrowUpDown,
+  ShoppingBag,
+  UtensilsCrossed
 } from 'lucide-react';
 import api from '../services/api';
 import { useCart } from '../contexts/CartContext';
@@ -20,12 +22,20 @@ import './Restaurants.css';
 export default function Restorantet() {
   const [searchParams, setSearchParams] = useSearchParams();
   const kategoriaNgaUrl = searchParams.get('kategoria') || searchParams.get('category') || 'all';
+  const adresaNgaUrl = searchParams.get('adresa') || '';
 
   const [kategoriaAktive, setKategoriaAktive] = useState(kategoriaNgaUrl);
   const [kerkoTekst, setKerkoTekst] = useState('');
+  const [sortBy, setSortBy] = useState('recommended'); // recommended | price_asc | price_desc | rating_desc
+  const [onlyAvailable, setOnlyAvailable] = useState(true);
   const [artikujShtuar, setArtikujShtuar] = useState({});
   const [restorantetApi, setRestorantetApi] = useState([]);
   const [dukeNgarkuar, setDukeNgarkuar] = useState(false);
+
+  // Modal i Detajeve të Produktit
+  const [modalProduct, setModalProduct] = useState(null);
+  const [modalQty, setModalQty] = useState(1);
+  const [modalNote, setModalNote] = useState('');
 
   const { addItem } = useCart();
 
@@ -53,17 +63,17 @@ export default function Restorantet() {
     ngarkoRestorantet();
   }, []);
 
-  // Lista e plotë e Tabs të Kategorive (Wolt Style)
+  // Lista e plotë e Tabs të Kategorive (Wolt Style me foto reale)
   const tabsKategorite = [
-    { id: 'all', emri: 'Të Gjitha Produktet' },
-    { id: 'pizza', emri: 'Pica' },
-    { id: 'burger', emri: 'Burger' },
-    { id: 'sushi', emri: 'Sushi' },
-    { id: 'pasta', emri: 'Pasta' },
-    { id: 'grill', emri: 'Zgarë' },
-    { id: 'fast-food', emri: 'Fast Food' },
-    { id: 'embelsira', emri: 'Ëmbëlsira' },
-    { id: 'pije', emri: 'Pije & Kafe' },
+    { id: 'all', emri: 'Të Gjitha', foto: null },
+    { id: 'pizza', emri: 'Pica', foto: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=160&auto=format&fit=crop&q=80' },
+    { id: 'burger', emri: 'Burger', foto: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=160&auto=format&fit=crop&q=80' },
+    { id: 'sushi', emri: 'Sushi', foto: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=160&auto=format&fit=crop&q=80' },
+    { id: 'pasta', emri: 'Pasta', foto: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=160&auto=format&fit=crop&q=80' },
+    { id: 'grill', emri: 'Zgarë', foto: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=160&auto=format&fit=crop&q=80' },
+    { id: 'fast-food', emri: 'Fast Food', foto: 'https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=160&auto=format&fit=crop&q=80' },
+    { id: 'embelsira', emri: 'Ëmbëlsira', foto: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=160&auto=format&fit=crop&q=80' },
+    { id: 'pije', emri: 'Pije & Kafe', foto: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=160&auto=format&fit=crop&q=80' },
   ];
 
   // ==========================================================================
@@ -510,26 +520,90 @@ export default function Restorantet() {
     }
   };
 
-  // Filtro produktet sipas kategorisë dhe tekstit të kërkimit
+  // Filtro dhe rendit produktet sipas kategorisë, kërkimit, disponueshmërisë dhe renditjes
   const produktetFiltruar = useMemo(() => {
-    return teGjithaProduktet.filter((prod) => {
-      // Normalizo emrat e kategorive
-      const perputhetKategoria = 
-        kategoriaAktive === 'all' || 
+    const filtered = teGjithaProduktet.filter((prod) => {
+      const perputhetKategoria =
+        kategoriaAktive === 'all' ||
         prod.kategoria === kategoriaAktive ||
         (kategoriaAktive === 'pica' && prod.kategoria === 'pizza') ||
         (kategoriaAktive === 'pizza' && prod.kategoria === 'pizza') ||
         (kategoriaAktive === 'zgare' && prod.kategoria === 'grill');
 
-      const perputhetKerko = 
+      const perputhetKerko =
         !kerkoTekst.trim() ||
         prod.emri.toLowerCase().includes(kerkoTekst.toLowerCase()) ||
         prod.pershkrimi.toLowerCase().includes(kerkoTekst.toLowerCase()) ||
         prod.restoranti.toLowerCase().includes(kerkoTekst.toLowerCase());
 
-      return perputhetKategoria && perputhetKerko;
+      const isAvailable = prod.is_available !== false;
+      const perputhetDisponueshmeria = !onlyAvailable || isAvailable;
+
+      return perputhetKategoria && perputhetKerko && perputhetDisponueshmeria;
     });
-  }, [teGjithaProduktet, kategoriaAktive, kerkoTekst]);
+
+    if (sortBy === 'price_asc') {
+      return [...filtered].sort((a, b) => a.cmimi - b.cmimi);
+    }
+    if (sortBy === 'price_desc') {
+      return [...filtered].sort((a, b) => b.cmimi - a.cmimi);
+    }
+    if (sortBy === 'rating_desc') {
+      return [...filtered].sort((a, b) => (b.vleresimi || 0) - (a.vleresimi || 0));
+    }
+    return filtered;
+  }, [teGjithaProduktet, kategoriaAktive, kerkoTekst, onlyAvailable, sortBy]);
+
+  // Seksioni i pjatave më të njohura (kur shfaqet katalogu i plotë pa kërkim)
+  const produktetPopullore = useMemo(() => {
+    return teGjithaProduktet
+      .filter((p) => ['Më e Porositura', 'Preferuara', 'Ekskluzive', 'Bestseller', 'Top'].includes(p.bejxhi))
+      .slice(0, 4);
+  }, [teGjithaProduktet]);
+
+  const hapDetajetEProduktit = (prod) => {
+    setModalProduct(prod);
+    setModalQty(1);
+    setModalNote('');
+  };
+
+  const shtoNgaModali = () => {
+    if (!modalProduct) return;
+    const branchMap = {
+      'proper-pizza-prishtine': 3,
+      'tartine-artisan-deli': 1,
+      'tartine-deli-furre-artizanale': 1,
+      'smash-burger-bar': 5,
+      'babalup-craft-burger-grill': 2,
+      'sushico-tirana': 6,
+      'taverna-tirona-grill': 7,
+      'pasticeri-reka': 8,
+    };
+
+    addItem({
+      product: {
+        id: modalProduct.id,
+        name: modalProduct.emri,
+        base_price: modalProduct.cmimi,
+        image_url: modalProduct.foto,
+      },
+      branchId: branchMap[modalProduct.restorantiSlug] || 3,
+      restaurant: {
+        name: modalProduct.restoranti,
+        slug: modalProduct.restorantiSlug,
+      },
+      quantity: modalQty,
+      finalPrice: modalProduct.cmimi,
+      selectedChoices: {},
+      specialInstructions: modalNote.trim() || undefined,
+    });
+
+    setArtikujShtuar((prev) => ({ ...prev, [modalProduct.id]: true }));
+    setTimeout(() => {
+      setArtikujShtuar((prev) => ({ ...prev, [modalProduct.id]: false }));
+    }, 1800);
+    setModalProduct(null);
+  };
 
   // Filtro restorantet përkatëse
   const restorantetFiltruar = useMemo(() => {
@@ -681,25 +755,29 @@ export default function Restorantet() {
             2. TABS TË KATEGORIVE (Wolt Style Scrollable Navigation)
             ========================================================== */}
         <div className="tastio-categories-tabs-wrap">
-          <div className="tastio-categories-tabs">
+          <div className="tastio-categories-tabs" role="tablist" aria-label="Kategoritë e ushqimit">
             {tabsKategorite.map((tab) => {
-              const eshteAktive = 
+              const eshteAktive =
                 kategoriaAktive === tab.id ||
                 (tab.id === 'pizza' && kategoriaAktive === 'pica') ||
                 (tab.id === 'grill' && kategoriaAktive === 'zgare');
 
-              // Llogarit sa artikuj ka kjo kategori
-              const nrArtikuj = tab.id === 'all' 
-                ? teGjithaProduktet.length 
-                : teGjithaProduktet.filter(p => p.kategoria === tab.id || (tab.id === 'pizza' && p.kategoria === 'pizza') || (tab.id === 'grill' && p.kategoria === 'grill')).length;
+              const nrArtikuj = tab.id === 'all'
+                ? teGjithaProduktet.length
+                : teGjithaProduktet.filter((p) => p.kategoria === tab.id).length;
 
               return (
                 <button
                   key={tab.id}
                   type="button"
+                  role="tab"
+                  aria-selected={eshteAktive}
                   onClick={() => trajtoZgjedhjenKategorise(tab.id)}
-                  className={`tastio-tab-btn ${eshteAktive ? 'active' : ''}`}
+                  className={`tastio-tab-btn ${!tab.foto ? 'no-thumb' : ''} ${eshteAktive ? 'active' : ''}`}
                 >
+                  {tab.foto && (
+                    <img src={tab.foto} alt="" className="tastio-tab-thumb" loading="lazy" />
+                  )}
                   <span>{tab.emri}</span>
                   <span className="tastio-tab-count">{nrArtikuj}</span>
                 </button>
@@ -709,96 +787,299 @@ export default function Restorantet() {
         </div>
 
         {/* ==========================================================
-            3. GRID-I I GJERË I PRODUKTEVE TË ZGJEDHURA
+            TOOLBAR: REZULTATET, DISPONUESHMËRIA & RENDITJA
             ========================================================== */}
-        <div className="tastio-products-section-title">
-          <h2>
-            {kategoriaAktive === 'all' 
-              ? 'Të gjitha pjatat e preferuara' 
-              : `Llojet e ${tabsKategorite.find(t => t.id === kategoriaAktive)?.emri || 'Produktit'}`}
-          </h2>
-          <span className="tastio-products-count-badge">
-            {produktetFiltruar.length} {produktetFiltruar.length === 1 ? 'Produkt i gjetur' : 'Produkte të gjetura'}
-          </span>
-        </div>
+        <div className="tastio-catalog-toolbar">
+          <div className="tastio-catalog-results-info">
+            {adresaNgaUrl && (
+              <span style={{ marginRight: '10px', color: '#0066ff' }}>
+                Adresa: <strong>{adresaNgaUrl}</strong> •
+              </span>
+            )}
+            <strong>{produktetFiltruar.length}</strong>{' '}
+            {produktetFiltruar.length === 1 ? 'produkt i gjetur' : 'produkte të gjetura'}
+          </div>
 
-        {produktetFiltruar.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '60px 20px', background: '#f5f7fa', borderRadius: '24px', margin: '20px 0 60px' }}>
-            <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', marginBottom: '8px' }}>
-              Nuk u gjet asnjë produkt për këtë kërkim.
-            </h3>
-            <p style={{ color: '#64748b', fontSize: '15px', marginBottom: '20px' }}>
-              Provoni të zgjidhni një kategori tjetër ose pastroni tekstin e kërkimit.
-            </p>
+          <div className="tastio-catalog-controls">
             <button
               type="button"
-              onClick={() => { setKategoriaAktive('all'); setKerkoTekst(''); setSearchParams({}); }}
-              className="tastio-btn-view-all"
+              className={`tastio-avail-toggle ${onlyAvailable ? 'active' : ''}`}
+              onClick={() => setOnlyAvailable((v) => !v)}
             >
-              <span>Shfaq të gjitha produktet</span>
+              <SlidersHorizontal size={14} />
+              <span>Vetëm të disponueshëm</span>
             </button>
+
+            <div className="tastio-sort-select-wrap">
+              <ArrowUpDown size={14} />
+              <select
+                className="tastio-sort-select"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                aria-label="Rendit produktet"
+              >
+                <option value="recommended">Rekomanduar</option>
+                <option value="price_asc">Çmimi: Nga më i ulëti</option>
+                <option value="price_desc">Çmimi: Nga më i larti</option>
+                <option value="rating_desc">Vlerësimi më i lartë</option>
+              </select>
+            </div>
           </div>
-        ) : (
-          <div className="tastio-products-grid">
-            {produktetFiltruar.map((prod) => (
-              <div key={prod.id} className="tastio-product-card">
-                {/* Media me Foto dhe Badge */}
-                <div className="tastio-product-media">
-                  <img
-                    src={prod.foto}
-                    alt={prod.emri}
-                    className="tastio-product-img"
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.src = 'https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=600&auto=format&fit=crop&q=80';
-                    }}
-                  />
-                  <span className="tastio-product-price-badge">
-                    {prod.cmimi.toFixed(2)} €
-                  </span>
-                  <span className="tastio-product-tag-badge">
-                    {prod.bejxhi}
-                  </span>
-                </div>
+        </div>
 
-                {/* Trupi i Produktit */}
-                <div className="tastio-product-body">
-                  <h3 className="tastio-product-name">{prod.emri}</h3>
-                  <p className="tastio-product-desc">{prod.pershkrimi}</p>
+        {/* Seksioni: Pjata të Njohura (vetëm kur shfaqet katalogu i plotë) */}
+        {kategoriaAktive === 'all' && !kerkoTekst.trim() && sortBy === 'recommended' && produktetPopullore.length > 0 && (
+          <section className="tastio-catalog-section" aria-label="Pjata të njohura">
+            <div className="tastio-catalog-section-head">
+              <h2>Pjata të njohura &amp; më të porositurat</h2>
+              <span>Zgjedhjet kryesore të klientëve</span>
+            </div>
+            <div className="tastio-products-grid">
+              {produktetPopullore.map((prod) => (
+                <div
+                  key={`pop-${prod.id}`}
+                  className="tastio-product-card"
+                  onClick={() => hapDetajetEProduktit(prod)}
+                >
+                  <div className="tastio-product-media">
+                    <img
+                      src={prod.foto}
+                      alt={prod.emri}
+                      className="tastio-product-img"
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.src = 'https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=600&auto=format&fit=crop&q=80';
+                      }}
+                    />
+                    {prod.bejxhi && (
+                      <span className="tastio-product-tag-badge">{prod.bejxhi}</span>
+                    )}
+                  </div>
 
-                  {/* Restoranti dhe Butoni Shto në Shportë */}
-                  <div className="tastio-product-footer">
-                    <Link
-                      to={`/restorante/${prod.restorantiSlug}`}
-                      className="tastio-product-restaurant-link"
-                      title={`Shiko menynë e ${prod.restoranti}`}
-                    >
-                      <Store size={15} />
-                      <span>{prod.restoranti}</span>
-                    </Link>
-
-                    <button
-                      type="button"
-                      className={`tastio-btn-add-cart ${artikujShtuar[prod.id] ? 'added' : ''}`}
-                      onClick={(e) => shtoNeShporte(e, prod)}
-                      aria-label={`Shto ${prod.emri} në shportë`}
-                    >
-                      {artikujShtuar[prod.id] ? (
-                        <>
-                          <Check size={14} strokeWidth={3} />
-                          <span>U shtua</span>
-                        </>
-                      ) : (
-                        <>
-                          <Plus size={14} strokeWidth={2.5} />
-                          <span>Shto</span>
-                        </>
-                      )}
-                    </button>
+                  <div className="tastio-product-body">
+                    <h3 className="tastio-product-name">{prod.emri}</h3>
+                    <p className="tastio-product-desc">{prod.pershkrimi}</p>
+                    <div className="tastio-product-meta-row">
+                      <Link
+                        to={`/restorante/${prod.restorantiSlug}`}
+                        className="tastio-product-restaurant-link"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <Store size={13} />
+                        <span>{prod.restoranti}</span>
+                      </Link>
+                      <span className="tastio-product-avail-pill">I disponueshëm</span>
+                    </div>
+                    <div className="tastio-product-footer">
+                      <div className="tastio-product-price-wrap">
+                        <span className="tastio-product-price">{prod.cmimi.toFixed(2)} €</span>
+                      </div>
+                      <button
+                        type="button"
+                        className={`tastio-btn-add-cart ${artikujShtuar[prod.id] ? 'added' : ''}`}
+                        onClick={(e) => shtoNeShporte(e, prod)}
+                        aria-label={`Shto ${prod.emri} në shportë`}
+                      >
+                        {artikujShtuar[prod.id] ? (
+                          <>
+                            <Check size={14} strokeWidth={2.5} />
+                            <span>U shtua</span>
+                          </>
+                        ) : (
+                          <>
+                            <Plus size={14} strokeWidth={2.5} />
+                            <span>Shto</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* ==========================================================
+            3. GRID-I I PRODUKTEVE TË ZGJEDHURA
+            ========================================================== */}
+        <section className="tastio-catalog-section">
+          <div className="tastio-catalog-section-head">
+            <h2>
+              {kategoriaAktive === 'all'
+                ? 'Katalogu i plotë i ushqimeve'
+                : `${tabsKategorite.find((t) => t.id === kategoriaAktive)?.emri || 'Produktet'}`}
+            </h2>
+            <span>{produktetFiltruar.length} artikuj</span>
+          </div>
+
+          {produktetFiltruar.length === 0 ? (
+            <div className="tastio-empty-catalog">
+              <UtensilsCrossed size={32} color="#71717a" />
+              <h3>Nuk u gjet asnjë produkt për këtë kërkim</h3>
+              <p>Provoni të zgjidhni një kategori tjetër ose pastroni tekstin e kërkimit.</p>
+              <button
+                type="button"
+                onClick={() => { setKategoriaAktive('all'); setKerkoTekst(''); setSortBy('recommended'); setSearchParams({}); }}
+                className="tastio-reset-btn"
+              >
+                <span>Shfaq të gjitha produktet</span>
+              </button>
+            </div>
+          ) : (
+            <div className="tastio-products-grid">
+              {produktetFiltruar.map((prod) => (
+                <div
+                  key={prod.id}
+                  className="tastio-product-card"
+                  onClick={() => hapDetajetEProduktit(prod)}
+                >
+                  <div className="tastio-product-media">
+                    <img
+                      src={prod.foto}
+                      alt={prod.emri}
+                      className="tastio-product-img"
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.src = 'https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=600&auto=format&fit=crop&q=80';
+                      }}
+                    />
+                    {prod.bejxhi && (
+                      <span className="tastio-product-tag-badge">{prod.bejxhi}</span>
+                    )}
+                  </div>
+
+                  <div className="tastio-product-body">
+                    <h3 className="tastio-product-name">{prod.emri}</h3>
+                    <p className="tastio-product-desc">{prod.pershkrimi}</p>
+
+                    <div className="tastio-product-meta-row">
+                      <Link
+                        to={`/restorante/${prod.restorantiSlug}`}
+                        className="tastio-product-restaurant-link"
+                        title={`Shiko menynë e ${prod.restoranti}`}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <Store size={13} />
+                        <span>{prod.restoranti}</span>
+                      </Link>
+                      <span className="tastio-product-avail-pill">I disponueshëm</span>
+                    </div>
+
+                    <div className="tastio-product-footer">
+                      <div className="tastio-product-price-wrap">
+                        <span className="tastio-product-price">{prod.cmimi.toFixed(2)} €</span>
+                      </div>
+
+                      <button
+                        type="button"
+                        className={`tastio-btn-add-cart ${artikujShtuar[prod.id] ? 'added' : ''}`}
+                        onClick={(e) => shtoNeShporte(e, prod)}
+                        aria-label={`Shto ${prod.emri} në shportë`}
+                      >
+                        {artikujShtuar[prod.id] ? (
+                          <>
+                            <Check size={14} strokeWidth={2.5} />
+                            <span>U shtua</span>
+                          </>
+                        ) : (
+                          <>
+                            <Plus size={14} strokeWidth={2.5} />
+                            <span>Shto</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* Modali i Detajeve të Produktit në Katalog */}
+        {modalProduct && (
+          <div
+            className="tastio-modal-backdrop"
+            onClick={() => setModalProduct(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tastio-catalog-modal-title"
+          >
+            <div className="tastio-product-modal" onClick={(e) => e.stopPropagation()}>
+              <div className="tastio-modal-media">
+                <img src={modalProduct.foto} alt={modalProduct.emri} />
+                <button
+                  type="button"
+                  className="tastio-modal-close"
+                  onClick={() => setModalProduct(null)}
+                  aria-label="Mbyll dritaren"
+                >
+                  <X size={18} />
+                </button>
               </div>
-            ))}
+
+              <div className="tastio-modal-content">
+                <h3 id="tastio-catalog-modal-title" className="tastio-modal-title">
+                  {modalProduct.emri}
+                </h3>
+                <p className="tastio-modal-desc">{modalProduct.pershkrimi}</p>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+                  <div className="tastio-modal-base-price" style={{ marginBottom: 0 }}>
+                    {modalProduct.cmimi.toFixed(2)} €
+                  </div>
+                  <Link
+                    to={`/restorante/${modalProduct.restorantiSlug}`}
+                    style={{ fontSize: '13px', fontWeight: 700, color: '#0066ff', textDecoration: 'none' }}
+                  >
+                    {modalProduct.restoranti} →
+                  </Link>
+                </div>
+
+                <div className="tastio-modal-option-group">
+                  <label htmlFor="tastio-catalog-note" className="tastio-modal-note-label">
+                    Udhëzime të veçanta (opsionale)
+                  </label>
+                  <textarea
+                    id="tastio-catalog-note"
+                    className="tastio-modal-note-input"
+                    placeholder="P.sh. Pa qepë, salca anash..."
+                    value={modalNote}
+                    onChange={(e) => setModalNote(e.target.value)}
+                    maxLength={250}
+                  />
+                </div>
+
+                <div className="tastio-modal-footer">
+                  <div className="tastio-qty-stepper" aria-label="Sasia">
+                    <button
+                      type="button"
+                      onClick={() => setModalQty((q) => Math.max(1, q - 1))}
+                      aria-label="Ul sasinë"
+                    >
+                      <Minus size={16} />
+                    </button>
+                    <span>{modalQty}</span>
+                    <button
+                      type="button"
+                      onClick={() => setModalQty((q) => Math.min(20, q + 1))}
+                      aria-label="Rrit sasinë"
+                    >
+                      <Plus size={16} />
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={shtoNgaModali}
+                    className="tastio-modal-submit-btn"
+                  >
+                    <ShoppingBag size={17} />
+                    <span>Shto në shportë • {(modalProduct.cmimi * modalQty).toFixed(2)} €</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         )}
 

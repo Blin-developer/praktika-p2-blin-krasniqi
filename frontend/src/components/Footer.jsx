@@ -1,10 +1,52 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Footer.css';
 
 export default function Footer() {
+  const footerRef = useRef(null);
+  const [revealEnabled, setRevealEnabled] = useState(false);
+
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el || typeof window === 'undefined') return;
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const evaluateReveal = () => {
+      if (motionQuery.matches) {
+        setRevealEnabled(false);
+        return;
+      }
+      // Aktivizo sticky reveal vetëm kur footer-i përshtatet rehat brenda viewport-it
+      const fitsViewport = el.offsetHeight > 0 && el.offsetHeight <= window.innerHeight * 0.85;
+      setRevealEnabled(fitsViewport);
+    };
+
+    evaluateReveal();
+
+    const resizeObserver = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(evaluateReveal)
+      : null;
+
+    if (resizeObserver) {
+      resizeObserver.observe(el);
+    }
+
+    window.addEventListener('resize', evaluateReveal, { passive: true });
+    motionQuery.addEventListener?.('change', evaluateReveal);
+
+    return () => {
+      resizeObserver?.disconnect();
+      window.removeEventListener('resize', evaluateReveal);
+      motionQuery.removeEventListener?.('change', evaluateReveal);
+    };
+  }, []);
+
   return (
-    <footer className="tastio-footer">
+    <footer
+      ref={footerRef}
+      className={`tastio-footer ${revealEnabled ? 'tastio-footer--reveal' : ''}`}
+    >
       <div className="tastio-footer-container">
         <div className="tastio-footer-grid">
           {/* Kolona e Brendit Tastio */}

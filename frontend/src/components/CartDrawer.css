@@ -71,7 +71,7 @@
 }
 
 .tastio-cart-count-badge {
-  background-color: #0865f5;
+  background-color: #0066ff;
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
@@ -158,7 +158,7 @@
 }
 
 .tastio-cart-empty-btn {
-  background-color: #0865f5;
+  background-color: #0066ff;
   color: #ffffff;
   padding: 12px 24px;
   border-radius: 12px;
@@ -324,7 +324,7 @@
 }
 
 .tastio-cart-checkout-btn {
-  background-color: #0865f5;
+  background-color: #0066ff;
   color: #ffffff;
   border: none;
   border-radius: 12px;
@@ -407,7 +407,7 @@
 }
 
 .tastio-conflict-btn-confirm {
-  background-color: #0865f5;
+  background-color: #0066ff;
   color: #ffffff;
   border: none;
   border-radius: 10px;

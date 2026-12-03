@@ -1,96 +1,110 @@
 /* ==========================================================================
-   Tastio - Faqja e Gjerë e Produkteve dhe Restoranteve (Wolt Style)
-   Full-width, Modern, Minimalist, Responsive me Sfond të Ndritshëm
+   TASTIO — FOOD CATALOG & RESTAURANT MENU DESIGN SYSTEM (Wolt Style)
+   Primary: #0066FF | Charcoal: #18181B | White: #FFFFFF | Surface: #F6F7F8
    ========================================================================== */
 
 .tastio-products-page {
-  background-color: #ffffff;
+  --c-blue: #0066ff;
+  --c-blue-hover: #0052cc;
+  --c-blue-soft: #eef4ff;
+  --c-charcoal: #18181b;
+  --c-muted: #52525b;
+  --c-subtle: #71717a;
+  --c-border: #e4e4e7;
+  --c-surface: #f6f7f8;
+  --c-white: #ffffff;
+
+  background-color: var(--c-white);
   min-height: 100vh;
-  padding: 32px 0 80px;
+  padding: 28px 0 72px;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #0f172a;
+  color: var(--c-charcoal);
 }
 
-/* Kontejneri i gjerë dhe i bollshëm */
-.tastio-products-container {
-  width: 100%;
-  max-width: 1380px;
-  margin: 0 auto;
-  padding: 0 32px;
+.tastio-products-page *,
+.tastio-products-page *::before,
+.tastio-products-page *::after {
   box-sizing: border-box;
 }
 
-/* Header-i i Faqes */
+.tastio-products-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ==========================================================================
+   1. CATALOG HEADER & SEARCH
+   ========================================================================== */
+
 .tastio-products-header {
-  margin-bottom: 34px;
+  margin-bottom: 24px;
 }
 
 .tastio-products-title-row {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 32px;
+  gap: 24px;
   flex-wrap: wrap;
 }
 
 .tastio-products-heading-col {
   flex: 1;
-  min-width: 320px;
+  min-width: 280px;
 }
 
 .tastio-products-eyebrow {
   display: inline-block;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #0865F5;
+  letter-spacing: 0.06em;
+  color: var(--c-blue);
   margin-bottom: 6px;
 }
 
 .tastio-products-title {
-  font-size: 34px;
-  font-weight: 900;
-  color: #0f172a;
-  letter-spacing: -1.1px;
-  margin: 0 0 8px;
-  line-height: 1.15;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  color: var(--c-charcoal);
+  letter-spacing: -0.025em;
+  margin: 0 0 6px;
+  line-height: 1.18;
 }
 
 .tastio-products-subtitle {
-  font-size: 15.5px;
-  color: #64748b;
+  font-size: 15px;
+  color: var(--c-muted);
   margin: 0;
   line-height: 1.5;
-  font-weight: 500;
-  max-width: 720px;
+  max-width: 680px;
 }
 
-/* Kutia e Kërkimit të Shpejtë në Faqe */
 .tastio-filter-search-box {
   display: flex;
   align-items: center;
-  background: #f5f7fa;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 9999px;
-  padding: 0 16px;
-  height: 48px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  padding: 0 14px;
+  height: 44px;
   width: 340px;
   max-width: 100%;
   gap: 10px;
-  transition: all 0.22s ease;
-  box-sizing: border-box;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
   flex-shrink: 0;
 }
 
 .tastio-filter-search-box:focus-within {
-  background: #ffffff;
-  border-color: #0865F5;
-  box-shadow: 0 0 0 3px rgba(8, 101, 245, 0.15), 0 4px 12px rgba(0, 0, 0, 0.05);
+  background: var(--c-white);
+  border-color: var(--c-blue);
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.12);
 }
 
 .tastio-filter-search-icon {
-  color: #94a3b8;
+  color: var(--c-subtle);
   flex-shrink: 0;
 }
 
@@ -100,21 +114,19 @@
   outline: none;
   font-family: inherit;
   font-size: 14px;
-  font-weight: 600;
-  color: #0f172a;
+  font-weight: 500;
+  color: var(--c-charcoal);
   width: 100%;
 }
 
 .tastio-filter-search-input::placeholder {
-  color: #94a3b8;
-  font-weight: 500;
+  color: var(--c-subtle);
 }
 
 .tastio-search-clear-btn {
   background: none;
   border: none;
-  color: #94a3b8;
-  font-size: 13px;
+  color: var(--c-subtle);
   cursor: pointer;
   padding: 4px;
   border-radius: 50%;
@@ -124,17 +136,17 @@
 }
 
 .tastio-search-clear-btn:hover {
-  color: #0f172a;
+  color: var(--c-charcoal);
 }
 
 /* ==========================================================================
-   Shiritat e Tabs të Kategorive (Wolt Scrollable Pill Navigation)
+   2. CATEGORY NAVIGATION STRIP (With Thumbnails & Active States)
    ========================================================================== */
 
 .tastio-categories-tabs-wrap {
-  margin-bottom: 38px;
-  border-bottom: 1px solid #edf2f7;
-  padding-bottom: 8px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--c-border);
+  padding-bottom: 14px;
 }
 
 .tastio-categories-tabs {
@@ -142,9 +154,8 @@
   align-items: center;
   gap: 10px;
   overflow-x: auto;
-  padding: 8px 4px 16px 4px; /* Padding i zgjeruar që të mos pritet asnjë hije */
+  padding: 4px 2px;
   scrollbar-width: none;
-  -ms-overflow-style: none;
 }
 
 .tastio-categories-tabs::-webkit-scrollbar {
@@ -155,116 +166,194 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #f5f7fa;
-  border: 1px solid #e2e8f0;
-  border-radius: 9999px;
-  padding: 9px 18px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  color: #334155;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  padding: 7px 14px 7px 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--c-charcoal);
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  user-select: none;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.tastio-tab-btn.no-thumb {
+  padding: 8px 14px;
+}
+
+.tastio-tab-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
   flex-shrink: 0;
 }
 
 .tastio-tab-btn:hover {
-  background: #ffffff;
-  border-color: #0865F5;
-  color: #0865F5;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(8, 101, 245, 0.12);
+  border-color: #d4d4d8;
+  background: #eceef0;
 }
 
 .tastio-tab-btn.active {
-  background: #0865F5;
-  border-color: #0865F5;
-  color: #ffffff;
-  box-shadow: 0 6px 18px rgba(8, 101, 245, 0.35);
-  transform: translateY(-2px);
+  background: var(--c-charcoal);
+  border-color: var(--c-charcoal);
+  color: var(--c-white);
 }
 
 .tastio-tab-count {
   font-size: 11.5px;
-  font-weight: 800;
+  font-weight: 700;
+  color: var(--c-subtle);
+  background: rgba(24, 24, 27, 0.06);
   padding: 2px 7px;
   border-radius: 9999px;
-  background: rgba(0, 0, 0, 0.06);
-  color: #64748b;
-  line-height: 1.2;
 }
 
 .tastio-tab-btn.active .tastio-tab-count {
-  background: rgba(255, 255, 255, 0.28);
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--c-white);
 }
 
 /* ==========================================================================
-   Grid-i i Produkteve (Katalogu i Ushqimeve)
+   3. TOOLBAR: SORTING & AVAILABILITY FILTERS
    ========================================================================== */
 
-.tastio-products-section-title {
+.tastio-catalog-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
   margin-bottom: 24px;
 }
 
-.tastio-products-section-title h2 {
-  font-size: 24px;
+.tastio-catalog-results-info {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-muted);
+}
+
+.tastio-catalog-results-info strong {
+  color: var(--c-charcoal);
+}
+
+.tastio-catalog-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tastio-avail-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--c-border);
+  background: var(--c-white);
+  color: var(--c-charcoal);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tastio-avail-toggle.active {
+  border-color: var(--c-blue);
+  background: var(--c-blue-soft);
+  color: var(--c-blue);
+}
+
+.tastio-sort-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--c-border);
+  background: var(--c-white);
+  color: var(--c-muted);
+}
+
+.tastio-sort-select {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-charcoal);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   4. CATALOG SECTIONS & PRODUCT CARDS (Consistent Wolt Grid)
+   ========================================================================== */
+
+.tastio-catalog-section {
+  margin-bottom: 44px;
+}
+
+.tastio-catalog-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tastio-catalog-section-head h2 {
+  font-size: 20px;
   font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.6px;
+  color: var(--c-charcoal);
+  letter-spacing: -0.02em;
   margin: 0;
 }
 
-.tastio-products-count-badge {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #64748b;
-  background: #f5f7fa;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  border: 1px solid #e2e8f0;
+.tastio-catalog-section-head span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-subtle);
 }
 
 .tastio-products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
-  gap: 26px;
-  margin-bottom: 64px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
 }
 
-/* Kartela e Produktit – Wolt Card Design */
 .tastio-product-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 20px;
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
   display: flex;
   flex-direction: column;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.24s ease;
-  position: relative;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
 
 .tastio-product-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(8, 101, 245, 0.35);
-  box-shadow: 0 18px 40px rgba(8, 101, 245, 0.12), 0 4px 12px rgba(15, 23, 42, 0.04);
+  border-color: #d4d4d8;
+  box-shadow: 0 8px 20px rgba(24, 24, 27, 0.06);
+  transform: translateY(-2px);
 }
 
-/* Pjesa e Fotos së Produktit */
+.tastio-product-card.unavailable {
+  opacity: 0.65;
+}
+
 .tastio-product-media {
   position: relative;
   width: 100%;
-  height: 200px;
+  aspect-ratio: 4 / 3;
+  background: var(--c-surface);
   overflow: hidden;
-  background: #0f172a;
 }
 
 .tastio-product-img {
@@ -272,211 +361,254 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s ease;
 }
 
 .tastio-product-card:hover .tastio-product-img {
-  transform: scale(1.06);
-}
-
-.tastio-product-price-badge {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  background: #0865F5;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 800;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  box-shadow: 0 4px 14px rgba(8, 101, 245, 0.45);
-  letter-spacing: -0.2px;
+  transform: scale(1.04);
 }
 
 .tastio-product-tag-badge {
   position: absolute;
-  bottom: 14px;
-  left: 14px;
-  background: rgba(10, 16, 23, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #ffffff;
-  font-size: 11.5px;
+  top: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--c-charcoal);
+  font-size: 11px;
   font-weight: 700;
-  padding: 4px 11px;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 4px 9px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
-/* Pjesa e Përmbajtjes së Produktit */
+.tastio-product-discount-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--c-blue);
+  color: var(--c-white);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
 .tastio-product-body {
-  padding: 20px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
+  gap: 6px;
   flex: 1;
+}
+
+.tastio-product-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .tastio-product-name {
-  font-size: 18px;
-  font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.3px;
-  margin: 0 0 8px;
-  line-height: 1.25;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--c-charcoal);
+  margin: 0;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .tastio-product-desc {
-  font-size: 13.5px;
-  color: #64748b;
-  line-height: 1.5;
-  margin: 0 0 16px;
-  flex: 1;
+  font-size: 13px;
+  color: var(--c-muted);
+  line-height: 1.45;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 38px;
 }
 
-/* Restoranti dhe Butoni Shto */
-.tastio-product-footer {
-  border-top: 1px solid #f1f5f9;
-  padding-top: 14px;
+.tastio-product-meta-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
+  margin-top: 2px;
 }
 
 .tastio-product-restaurant-link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-subtle);
   text-decoration: none;
-  color: #334155;
-  font-size: 13px;
-  font-weight: 700;
-  transition: color 0.18s ease;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .tastio-product-restaurant-link:hover {
-  color: #0865F5;
+  color: var(--c-blue);
 }
 
-.tastio-product-restaurant-link svg {
-  color: #0865F5;
+.tastio-product-avail-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: #059669;
   flex-shrink: 0;
 }
 
+.tastio-product-avail-pill.out {
+  color: #dc2626;
+}
+
+.tastio-product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #f4f4f5;
+}
+
+.tastio-product-price-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.tastio-product-price {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--c-charcoal);
+}
+
+.tastio-product-old-price {
+  font-size: 12px;
+  color: var(--c-subtle);
+  text-decoration: line-through;
+}
+
 .tastio-btn-add-cart {
-  background: #0865F5;
-  color: #ffffff;
-  border: none;
-  font-size: 13.5px;
-  font-weight: 700;
-  padding: 8px 16px;
-  border-radius: 9999px;
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 12px rgba(8, 101, 245, 0.28);
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--c-blue);
+  background: var(--c-blue);
+  color: var(--c-white);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  flex-shrink: 0;
 }
 
 .tastio-btn-add-cart:hover {
-  background: #0652c7;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(8, 101, 245, 0.4);
+  background: var(--c-blue-hover);
+  border-color: var(--c-blue-hover);
 }
 
 .tastio-btn-add-cart.added {
-  background: #10b981;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  background: #059669;
+  border-color: #059669;
+}
+
+.tastio-btn-add-cart:disabled {
+  background: #e4e4e7;
+  border-color: #e4e4e7;
+  color: var(--c-subtle);
+  cursor: not-allowed;
 }
 
 /* ==========================================================================
-   Seksioni i Restoranteve Partnere poshtë Produkteve
+   5. PARTNER RESTAURANTS SECTION
    ========================================================================== */
 
 .tastio-partner-restaurants-wrap {
-  background: #f5f7fa;
-  border-radius: 28px;
-  padding: 44px 36px;
-  border: 1px solid #edf2f7;
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--c-border);
 }
 
 .tastio-partner-restaurants-header {
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 
 .tastio-partner-restaurants-header h2 {
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.6px;
-  margin: 0 0 6px;
+  color: var(--c-charcoal);
+  letter-spacing: -0.02em;
+  margin: 0 0 4px;
 }
 
 .tastio-partner-restaurants-header p {
-  font-size: 15px;
-  color: #64748b;
+  font-size: 14.5px;
+  color: var(--c-muted);
   margin: 0;
 }
 
 .tastio-restaurants-grid-wide {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .tastio-rest-card-wide {
-  background: #ffffff;
-  border-radius: 20px;
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-  border: 1px solid #e2e8f0;
   text-decoration: none;
+  color: var(--c-charcoal);
   display: flex;
   flex-direction: column;
-  transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
 
 .tastio-rest-card-wide:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.09);
-  border-color: #cbd5e1;
+  border-color: #d4d4d8;
+  box-shadow: 0 8px 20px rgba(24, 24, 27, 0.06);
+  transform: translateY(-2px);
 }
 
 .tastio-rest-cover-wide {
   position: relative;
   width: 100%;
-  height: 170px;
-  background: #e2e8f0;
+  aspect-ratio: 16 / 9;
+  background: var(--c-surface);
   overflow: hidden;
 }
 
-.tastio-rest-cover-wide img {
+.tastio-rest-cover-wide > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.35s ease;
-}
-
-.tastio-rest-card-wide:hover .tastio-rest-cover-wide img {
-  transform: scale(1.05);
+  display: block;
 }
 
 .tastio-rest-logo-badge {
   position: absolute;
-  bottom: 12px;
-  left: 14px;
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-  border: 3px solid #ffffff;
-  background: #ffffff;
+  bottom: 10px;
+  left: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 2px solid var(--c-white);
+  background: var(--c-white);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .tastio-rest-logo-badge img {
@@ -487,109 +619,515 @@
 
 .tastio-rest-rating-pill {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  background: rgba(10, 16, 23, 0.82);
-  backdrop-filter: blur(8px);
-  color: #ffffff;
-  padding: 4px 10px;
-  border-radius: 9999px;
-  font-size: 12px;
-  font-weight: 800;
-  display: flex;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--c-charcoal);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
 }
 
 .tastio-rest-info-wide {
-  padding: 18px;
+  padding: 14px 16px 16px;
   display: flex;
   flex-direction: column;
+  gap: 6px;
   flex: 1;
 }
 
 .tastio-rest-info-wide h3 {
-  font-size: 17.5px;
+  font-size: 16.5px;
   font-weight: 800;
-  color: #0f172a;
-  margin: 0 0 6px;
+  color: var(--c-charcoal);
+  margin: 0;
 }
 
 .tastio-rest-info-wide p {
-  font-size: 13.5px;
-  color: #64748b;
+  font-size: 13px;
+  color: var(--c-muted);
   line-height: 1.45;
-  margin: 0 0 14px;
-  flex: 1;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .tastio-rest-meta-wide {
-  border-top: 1px solid #f1f5f9;
-  padding-top: 12px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #f4f4f5;
   font-size: 12.5px;
-  color: #64748b;
   font-weight: 600;
+  color: var(--c-muted);
 }
 
 .tastio-rest-meta-wide span {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 5px;
 }
 
 /* ==========================================================================
-   Responsive Adaptations
+   6. EMPTY STATE
    ========================================================================== */
 
-@media (max-width: 1024px) {
-  .tastio-products-container {
-    padding: 0 24px;
-  }
-  .tastio-products-title {
-    font-size: 32px;
-  }
+.tastio-empty-catalog {
+  text-align: center;
+  padding: 48px 24px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 14px;
+  margin: 16px 0 40px;
+}
+
+.tastio-empty-catalog h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--c-charcoal);
+  margin: 12px 0 6px;
+}
+
+.tastio-empty-catalog p {
+  color: var(--c-muted);
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
+.tastio-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--c-blue);
+  color: var(--c-white);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tastio-reset-btn:hover {
+  background: var(--c-blue-hover);
+}
+
+/* ==========================================================================
+   7. PRODUCT DETAILS MODAL (Shared Clean Style for Catalog & Restaurant)
+   ========================================================================== */
+
+.tastio-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  padding: 16px;
+}
+
+.tastio-product-modal {
+  background: #ffffff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.tastio-modal-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #f6f7f8;
+  flex-shrink: 0;
+}
+
+.tastio-modal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tastio-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e4e4e7;
+  color: #18181b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tastio-modal-close:hover {
+  background: #ffffff;
+}
+
+.tastio-modal-content {
+  padding: 20px 24px 24px;
+}
+
+.tastio-modal-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #18181b;
+  margin: 0 0 6px;
+}
+
+.tastio-modal-desc {
+  font-size: 14px;
+  color: #52525b;
+  line-height: 1.55;
+  margin: 0 0 12px;
+}
+
+.tastio-modal-base-price {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0066ff;
+  margin-bottom: 18px;
+}
+
+.tastio-modal-option-group {
+  margin-bottom: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #e4e4e7;
+}
+
+.tastio-modal-option-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.tastio-modal-option-head h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #18181b;
+  margin: 0;
+}
+
+.tastio-modal-option-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #f4f4f5;
+  color: #52525b;
+}
+
+.tastio-modal-option-badge.required {
+  background: #eef4ff;
+  color: #0066ff;
+}
+
+.tastio-modal-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e4e4e7;
+  background: #ffffff;
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.tastio-modal-choice.selected {
+  border-color: #0066ff;
+  background: #eef4ff;
+}
+
+.tastio-modal-note-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #18181b;
+  margin-bottom: 6px;
+}
+
+.tastio-modal-note-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d4d4d8;
+  font-family: inherit;
+  font-size: 13.5px;
+  resize: vertical;
+  min-height: 62px;
+  outline: none;
+}
+
+.tastio-modal-note-input:focus {
+  border-color: #0066ff;
+}
+
+.tastio-modal-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e4e4e7;
+}
+
+.tastio-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #d4d4d8;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 44px;
+  background: #f6f7f8;
+}
+
+.tastio-qty-stepper button {
+  width: 38px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: #18181b;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tastio-qty-stepper button:hover {
+  background: #e4e4e7;
+}
+
+.tastio-qty-stepper span {
+  min-width: 32px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #18181b;
+}
+
+.tastio-modal-submit-btn {
+  flex: 1;
+  height: 44px;
+  border-radius: 10px;
+  border: none;
+  background: #0066ff;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.15s ease;
+}
+
+.tastio-modal-submit-btn:hover {
+  background: #0052cc;
+}
+
+/* ==========================================================================
+   8. RESTAURANT MENU PAGE (RestaurantDetail.jsx)
+   ========================================================================== */
+
+.tastio-menu-page {
+  padding: 24px 0 64px;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #18181b;
+}
+
+.tastio-menu-banner-card {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.tastio-menu-hero {
+  position: relative;
+  height: 240px;
+  background: #18181b;
+}
+
+.tastio-menu-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tastio-menu-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(24, 24, 27, 0.85) 0%, rgba(24, 24, 27, 0.25) 60%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 24px 28px;
+}
+
+.tastio-menu-info-bar {
+  padding: 14px 28px;
+  background: #f6f7f8;
+  border-top: 1px solid #e4e4e7;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #52525b;
+}
+
+.tastio-menu-info-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tastio-menu-cat-nav {
+  position: sticky;
+  top: 72px;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e4e4e7;
+  padding: 10px 0;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tastio-menu-cat-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.tastio-menu-cat-pill {
+  padding: 7px 14px;
+  border-radius: 9999px;
+  border: 1px solid #e4e4e7;
+  background: #f6f7f8;
+  color: #18181b;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tastio-menu-cat-pill.active,
+.tastio-menu-cat-pill:hover {
+  background: #18181b;
+  border-color: #18181b;
+  color: #ffffff;
+}
+
+.tastio-menu-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.tastio-menu-item-card {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  gap: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tastio-menu-item-card:hover {
+  border-color: #d4d4d8;
+  box-shadow: 0 6px 16px rgba(24, 24, 27, 0.05);
+}
+
+.tastio-menu-item-thumb {
+  width: 104px;
+  height: 104px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #f6f7f8;
+}
+
+.tastio-menu-item-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   9. RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 1120px) {
   .tastio-products-grid {
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .tastio-partner-restaurants-wrap {
-    padding: 32px 24px;
+  .tastio-restaurants-grid-wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 640px) {
-  .tastio-products-page {
-    padding: 20px 0 60px;
-  }
+@media (max-width: 768px) {
   .tastio-products-container {
-    padding: 0 16px;
-  }
-  .tastio-products-title {
-    font-size: 26px;
-  }
-  .tastio-products-title-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .tastio-filter-search-box {
-    width: 100%;
+    padding: 0 20px;
   }
   .tastio-products-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .tastio-product-media {
-    height: 180px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
   .tastio-restaurants-grid-wide {
     grid-template-columns: 1fr;
   }
-  .tastio-partner-restaurants-wrap {
-    padding: 24px 16px;
-    border-radius: 20px;
+  .tastio-filter-search-box {
+    width: 100%;
   }
 }
 
+@media (max-width: 520px) {
+  .tastio-products-container {
+    padding: 0 16px;
+  }
+  .tastio-products-grid {
+    grid-template-columns: 1fr;
+  }
+  .tastio-menu-hero {
+    height: 190px;
+  }
+  .tastio-menu-hero-overlay {
+    padding: 16px;
+  }
+  .tastio-menu-info-bar {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+  .tastio-menu-items-grid {
+    grid-template-columns: 1fr;
+  }
+}

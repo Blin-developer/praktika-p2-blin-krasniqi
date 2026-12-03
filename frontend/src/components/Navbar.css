@@ -59,7 +59,7 @@
 
 .tastio-wordmark:hover {
   transform: scale(1.04) rotate(-0.5deg);
-  filter: drop-shadow(0 4px 12px rgba(8, 101, 245, 0.35));
+  filter: drop-shadow(0 4px 12px rgba(0, 102, 255, 0.35));
 }
 
 /* Butoni Rrethor i Vendndodhjes me mikro-animacion */
@@ -170,7 +170,7 @@
 }
 
 .tastio-nav-link:focus-visible {
-  outline: 2px solid #0865F5;
+  outline: 2px solid #0066ff;
   outline-offset: 2px;
 }
 
@@ -195,9 +195,9 @@
   font-weight: 700;
 }
 
-/* Butoni Regjistrohu me ngjyrë #0865F5 dhe animacion dinamik */
+/* Butoni Regjistrohu me ngjyrë #0066ff dhe animacion dinamik */
 .tastio-btn-signup {
-  background-color: #0865F5;
+  background-color: #0066ff;
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;
@@ -211,18 +211,18 @@
   border: none;
   cursor: pointer;
   transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 14px rgba(8, 101, 245, 0.38);
+  box-shadow: 0 4px 14px rgba(0, 102, 255, 0.38);
 }
 
 .tastio-btn-signup:hover {
-  background-color: #0652c7;
+  background-color: #0052cc;
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(8, 101, 245, 0.5);
+  box-shadow: 0 8px 22px rgba(0, 102, 255, 0.5);
 }
 
 .tastio-btn-signup:active {
   transform: translateY(0);
-  box-shadow: 0 2px 8px rgba(8, 101, 245, 0.35);
+  box-shadow: 0 2px 8px rgba(0, 102, 255, 0.35);
 }
 
 .tastio-btn-signup:focus-visible {
@@ -289,7 +289,7 @@
 
 .tastio-dropdown-item:hover,
 .tastio-dropdown-item.active {
-  background-color: rgba(8, 101, 245, 0.22);
+  background-color: rgba(0, 102, 255, 0.22);
   color: #ffffff;
   transform: translateX(4px);
 }
@@ -313,7 +313,7 @@
 }
 
 .tastio-partner-item:hover {
-  background-color: rgba(8, 101, 245, 0.16);
+  background-color: rgba(0, 102, 255, 0.16);
   transform: translateX(3px);
 }
 
@@ -321,8 +321,8 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background-color: rgba(8, 101, 245, 0.16);
-  border: 1px solid rgba(8, 101, 245, 0.3);
+  background-color: rgba(0, 102, 255, 0.16);
+  border: 1px solid rgba(0, 102, 255, 0.3);
   color: #38bdf8;
   display: flex;
   align-items: center;
@@ -332,10 +332,10 @@
 }
 
 .tastio-partner-item:hover .tastio-partner-item-icon {
-  background-color: #0865F5;
+  background-color: #0066ff;
   color: #ffffff;
-  border-color: #0865F5;
-  box-shadow: 0 4px 12px rgba(8, 101, 245, 0.4);
+  border-color: #0066ff;
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.4);
 }
 
 .tastio-partner-item-content {
@@ -483,7 +483,7 @@
 }
 
 .tastio-admin-dropdown-btn:focus-visible {
-  outline: 2px solid #0865F5;
+  outline: 2px solid #0066ff;
   outline-offset: 2px;
 }
 
@@ -491,7 +491,7 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background-color: #0865F5;
+  background-color: #0066ff;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -537,7 +537,7 @@
 }
 
 .tastio-user-dropdown-item:hover {
-  background-color: rgba(8, 101, 245, 0.18);
+  background-color: rgba(0, 102, 255, 0.18);
   color: #ffffff;
   transform: translateX(3px);
 }
@@ -718,7 +718,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    border-left: 2px solid rgba(8, 101, 245, 0.4);
+    border-left: 2px solid rgba(0, 102, 255, 0.4);
     margin: 4px 0 8px 14px;
   }
 
@@ -737,7 +737,7 @@
 
   .tastio-mobile-sublink:hover,
   .tastio-mobile-sublink:active {
-    background: rgba(8, 101, 245, 0.2);
+    background: rgba(0, 102, 255, 0.2);
     color: #38bdf8;
   }
 
@@ -808,8 +808,8 @@
 }
 
 .tastio-cart-nav-btn:hover {
-  background: rgba(8, 101, 245, 0.18);
-  border-color: rgba(8, 101, 245, 0.4);
+  background: rgba(0, 102, 255, 0.18);
+  border-color: rgba(0, 102, 255, 0.4);
   color: #ffffff;
 }
 
@@ -817,7 +817,7 @@
   position: absolute;
   top: -6px;
   right: -6px;
-  background-color: #0865f5;
+  background-color: #0066ff;
   color: #ffffff;
   font-size: 11px;
   font-weight: 800;

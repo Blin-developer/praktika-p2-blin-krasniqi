@@ -122,9 +122,9 @@
 }
 
 .tastio-auth-input-wrap:focus-within {
-  border-color: #0865F5;
+  border-color: #0066ff;
   background-color: #171d26;
-  box-shadow: 0 0 0 2px rgba(8, 101, 245, 0.2);
+  box-shadow: 0 0 0 2px rgba(0, 102, 255, 0.2);
 }
 
 .tastio-auth-input {
@@ -194,7 +194,7 @@
   margin-top: 2px;
   width: 16px;
   height: 16px;
-  accent-color: #0865F5;
+  accent-color: #0066ff;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -213,7 +213,7 @@
 .tastio-auth-submit-btn {
   width: 100%;
   padding: 13px 20px;
-  background-color: #0865F5;
+  background-color: #0066ff;
   color: #ffffff;
   font-size: 15px;
   font-weight: 700;

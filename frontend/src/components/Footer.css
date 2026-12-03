@@ -1,14 +1,36 @@
 /* ==========================================================================
-   Tastio Professional Footer – Dark Navy Theme
+   Tastio Professional Footer & Global Reveal-on-Scroll Stacking
    ========================================================================== */
 
+.tastio-app-main {
+  position: relative;
+  z-index: 2;
+  background-color: #ffffff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
 .tastio-footer {
+  position: relative;
+  z-index: 1;
   background-color: #18181b;
   color: #a1a1aa;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 64px 0 32px;
   margin-top: auto;
+}
+
+.tastio-footer--reveal {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tastio-footer--reveal {
+    position: relative;
+    bottom: auto;
+  }
 }
 
 .tastio-footer-container {
@@ -72,8 +94,8 @@
 }
 
 .tastio-footer-social-btn:hover {
-  background: #0865F5;
-  border-color: #0865F5;
+  background: #0066ff;
+  border-color: #0066ff;
   transform: translateY(-2px);
   color: #ffffff;
 }

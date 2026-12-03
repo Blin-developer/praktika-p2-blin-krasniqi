@@ -7,20 +7,21 @@
   background-color: #ffffff;
   min-height: 100vh;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #0f172a;
+  color: #18181b;
 }
 
 .tastio-partner-hero {
-  background: radial-gradient(circle at 50% 20%, #0a1727 0%, #070d14 100%);
+  background-color: #18181b;
   color: #ffffff;
-  padding: 80px 24px 90px;
+  padding: 68px 24px 74px;
   text-align: center;
   position: relative;
   overflow: hidden;
+  border-bottom: 1px solid #27272a;
 }
 
 .tastio-partner-hero-inner {
-  max-width: 860px;
+  max-width: 820px;
   margin: 0 auto;
   position: relative;
   z-index: 2;
@@ -30,57 +31,54 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(8, 101, 245, 0.2);
-  border: 1px solid rgba(8, 101, 245, 0.4);
-  color: #38bdf8;
-  padding: 7px 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  padding: 6px 14px;
   border-radius: 9999px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .tastio-partner-hero-title {
-  font-size: 46px;
-  font-weight: 900;
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -1.5px;
-  margin: 0 0 18px;
+  letter-spacing: -0.025em;
+  margin: 0 0 14px;
   color: #ffffff;
 }
 
 .tastio-partner-hero-desc {
-  font-size: 18px;
-  color: #cbd5e1;
+  font-size: 16.5px;
+  color: #d4d4d8;
   line-height: 1.6;
-  margin: 0 auto 32px;
-  max-width: 680px;
-  font-weight: 500;
+  margin: 0 auto 28px;
+  max-width: 640px;
+  font-weight: 400;
 }
 
 .tastio-partner-cta-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: #0865F5;
+  gap: 8px;
+  background: #0066ff;
   color: #ffffff;
   font-size: 15px;
-  font-weight: 800;
-  padding: 14px 32px;
-  border-radius: 9999px;
+  font-weight: 700;
+  padding: 12px 26px;
+  border-radius: 10px;
   text-decoration: none;
   cursor: pointer;
   border: none;
-  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 6px 20px rgba(8, 101, 245, 0.4);
+  transition: background-color 0.16s ease;
 }
 
 .tastio-partner-cta-btn:hover {
-  background: #0652c7;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(8, 101, 245, 0.55);
+  background: #0052cc;
 }
 
 /* ==========================================================================
@@ -147,8 +145,8 @@
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: rgba(8, 101, 245, 0.1);
-  color: #0865F5;
+  background: rgba(0, 102, 255, 0.1);
+  color: #0066ff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -241,8 +239,8 @@
 .tastio-form-input:focus,
 .tastio-form-select:focus,
 .tastio-form-textarea:focus {
-  border-color: #0865F5;
-  box-shadow: 0 0 0 3px rgba(8, 101, 245, 0.15);
+  border-color: #0066ff;
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.15);
 }
 
 .tastio-form-row {
@@ -254,7 +252,7 @@
 .tastio-form-submit-btn {
   width: 100%;
   padding: 14px;
-  background: #0865F5;
+  background: #0066ff;
   color: #ffffff;
   font-size: 15px;
   font-weight: 800;
@@ -262,14 +260,14 @@
   border: none;
   cursor: pointer;
   transition: all 0.22s ease;
-  box-shadow: 0 4px 16px rgba(8, 101, 245, 0.35);
+  box-shadow: 0 4px 16px rgba(0, 102, 255, 0.35);
   margin-top: 10px;
 }
 
 .tastio-form-submit-btn:hover {
-  background: #0652c7;
+  background: #0052cc;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(8, 101, 245, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 102, 255, 0.5);
 }
 
 /* Success state brenda formularit */
@@ -348,9 +346,9 @@
 }
 
 .tastio-job-card:hover {
-  border-color: #0865F5;
+  border-color: #0066ff;
   transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(8, 101, 245, 0.08);
+  box-shadow: 0 10px 24px rgba(0, 102, 255, 0.08);
 }
 
 .tastio-job-info h3 {
@@ -389,9 +387,9 @@
 }
 
 .tastio-btn-apply-job:hover {
-  background: #0865F5;
+  background: #0066ff;
   color: #ffffff;
-  border-color: #0865F5;
+  border-color: #0066ff;
 }
 
 @media (max-width: 768px) {

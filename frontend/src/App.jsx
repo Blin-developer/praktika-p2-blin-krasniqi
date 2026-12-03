@@ -91,7 +91,10 @@ function AppLayout() {
       <CartDrawer />
 
       {/* Përmbajtja Kryesore */}
-      <main style={{ flex: 1, padding: (isHomePage || isFullPageRoute) ? 0 : '36px 0' }}>
+      <main
+        className="tastio-app-main"
+        style={{ flex: 1, padding: (isHomePage || isFullPageRoute) ? 0 : '36px 0' }}
+      >
         <Routes>
           {/* Faqja Kryesore */}
           <Route path="/" element={<Home />} />
