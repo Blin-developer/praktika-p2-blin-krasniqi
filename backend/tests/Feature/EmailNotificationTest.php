@@ -136,7 +136,7 @@ class EmailNotificationTest extends TestCase
             trackingUrl: 'http://localhost:5173/porosite',
         );
         $rendered = $mail->render();
-        $this->assertStringContainsString('Tastio', $rendered);
+        $this->assertStringContainsString('TASTIO', $rendered);
         $this->assertStringContainsString('TST-MAIL-002', $rendered);
     }
 
