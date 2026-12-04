@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../services/api';
+import { useAuth } from '../contexts/AuthContext';
+import { useLocationContext } from '../contexts/LocationContext';
 import {
   MapPin,
   Navigation,
@@ -22,19 +24,111 @@ import {
   Smartphone,
   Flame,
   QrCode,
-  Search
+  Search,
+  AlertCircle,
+  X,
+  Pencil,
+  Trash2,
+  Plus
 } from 'lucide-react';
 import './Home.css';
 
 export default function Home() {
   const navigate = useNavigate();
-  const [adresa, setAdresa] = useState('');
+  const { isAuthenticated } = useAuth();
+  const {
+    selectedCity,
+    deliveryAddress,
+    checkAndSetAddress,
+    coverageChecking,
+    getLocalSuggestions,
+    searchAddressSuggestions,
+    reverseGeocode,
+  } = useLocationContext();
+
+  const [adresa, setAdresa] = useState(() => deliveryAddress?.formatted || '');
   const [lokacioniAktiv, setLokacioniAktiv] = useState(false);
+  const [locationError, setLocationError] = useState('');
   const [shfaqSugjerimet, setShfaqSugjerimet] = useState(false);
+  const [sugjerimet, setSugjerimet] = useState(() => getLocalSuggestions(selectedCity, ''));
   const [kategoriaAktive, setKategoriaAktive] = useState('te-gjitha');
   const [tePreferuarat, setTePreferuarat] = useState({});
+  const [cityRestaurants, setCityRestaurants] = useState([]);
+  const [restaurantsLoading, setRestaurantsLoading] = useState(true);
+
+  // Saved Addresses Modal State
+  const [savedModalOpen, setSavedModalOpen] = useState(false);
+  const [savedAddresses, setSavedAddresses] = useState([]);
+  const [savedLoading, setSavedLoading] = useState(false);
+  const [editingAddrId, setEditingAddrId] = useState(null);
+  const [addrForm, setAddrForm] = useState({ title: 'Shtëpi', city: selectedCity, street: '', building: '', floor: '', notes: '', is_default: false });
+  const [showAddrForm, setShowAddrForm] = useState(false);
+  const [addrSaving, setAddrSaving] = useState(false);
 
   const searchBoxRef = useRef(null);
+
+  // Sinkronizo fushën e adresës kur ndërrohet qyteti ose adresa globale
+  useEffect(() => {
+    setAdresa(deliveryAddress?.formatted || '');
+    setLocationError('');
+  }, [selectedCity, deliveryAddress]);
+
+  // Ngarko sugjerimet me debounce (OpenStreetMap + lokale)
+  useEffect(() => {
+    let active = true;
+    const timer = setTimeout(async () => {
+      const results = await searchAddressSuggestions(adresa, selectedCity);
+      if (active) {
+        setSugjerimet(results);
+      }
+    }, 280);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [adresa, selectedCity, searchAddressSuggestions]);
+
+  // Ngarko restorantet reale të qytetit të zgjedhur nga API
+  useEffect(() => {
+    let mounted = true;
+    async function fetchCityRestaurants() {
+      try {
+        setRestaurantsLoading(true);
+        const res = await api.get('/public/restaurants', { params: { city: selectedCity } });
+        if (mounted && Array.isArray(res.data?.data)) {
+          setCityRestaurants(res.data.data);
+        }
+      } catch {
+        if (mounted) setCityRestaurants([]);
+      } finally {
+        if (mounted) setRestaurantsLoading(false);
+      }
+    }
+    fetchCityRestaurants();
+    return () => { mounted = false; };
+  }, [selectedCity]);
+
+  // Ngarko adresat e ruajtura për përdoruesin e kyçur
+  const fetchSavedAddresses = async () => {
+    if (!isAuthenticated) return;
+    try {
+      setSavedLoading(true);
+      const res = await api.get('/auth/user/addresses');
+      setSavedAddresses(res.data?.data || []);
+    } catch {
+      setSavedAddresses([]);
+    } finally {
+      setSavedLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchSavedAddresses();
+    } else {
+      setSavedAddresses([]);
+    }
+  }, [isAuthenticated]);
 
   // Mbyll sugjerimet e lokacioneve kur klikohet jashtë kutisë së kërkimit
   useEffect(() => {
@@ -63,46 +157,131 @@ export default function Home() {
     return () => clearInterval(interval);
   }, []);
 
-  const sugjerimet = [
-    'Prishtinë, Bulevardi Nënë Tereza',
-    'Tiranë, Sheshi Skënderbej',
-    'Prishtinë, Bregu i Diellit',
-    'Tiranë, Ish-Blloku',
-    'Durrës, Shëtitorja Taulantia',
-    'Prishtinë, Dardania'
-  ];
-
-  const trajtoKerko = (e) => {
+  const trajtoKerko = async (e) => {
     e.preventDefault();
     setShfaqSugjerimet(false);
-    if (adresa.trim()) {
-      navigate(`/restorante?adresa=${encodeURIComponent(adresa)}`);
-    } else {
+    setLocationError('');
+    const trimmed = adresa.trim();
+    if (!trimmed) {
       navigate('/restorante');
+      return;
+    }
+
+    const firstMatch = sugjerimet.find((s) => s.label.toLowerCase() === trimmed.toLowerCase()) || sugjerimet[0];
+    const validated = await checkAndSetAddress({
+      formatted: trimmed,
+      street: firstMatch?.street || trimmed,
+      city: selectedCity,
+      latitude: firstMatch?.latitude ?? deliveryAddress?.latitude ?? null,
+      longitude: firstMatch?.longitude ?? deliveryAddress?.longitude ?? null,
+    });
+
+    if (validated.covered) {
+      navigate(`/restorante?adresa=${encodeURIComponent(validated.formatted)}`);
+    } else {
+      setLocationError(validated.message);
     }
   };
 
-  const zgjidhSugjerim = (sugjerim) => {
-    setAdresa(sugjerim);
+  const zgjidhSugjerim = async (sugjerim) => {
+    setAdresa(sugjerim.label);
     setShfaqSugjerimet(false);
+    setLocationError('');
+    const validated = await checkAndSetAddress({
+      formatted: sugjerim.label,
+      street: sugjerim.street,
+      city: sugjerim.city || selectedCity,
+      latitude: sugjerim.latitude ?? null,
+      longitude: sugjerim.longitude ?? null,
+    });
+    if (!validated.covered) {
+      setLocationError(validated.message);
+    }
   };
 
   const merrLokacioninAktual = () => {
+    setLocationError('');
+    if (!navigator.geolocation) {
+      setLocationError('Shfletuesi juaj nuk e mbështet shërbimin e lokacionit (GPS). Ju lutem shkruani adresën manualisht.');
+      return;
+    }
+
     setLokacioniAktiv(true);
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        () => {
-          setAdresa('Prishtinë, Qendër (Lokacioni yt)');
-          setLokacioniAktiv(false);
-        },
-        () => {
-          setAdresa('Prishtinë, Bulevardi Nënë Tereza');
-          setLokacioniAktiv(false);
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const { latitude, longitude } = pos.coords;
+        const resolved = await reverseGeocode(latitude, longitude);
+        setAdresa(resolved.formatted);
+        const validated = await checkAndSetAddress({
+          formatted: resolved.formatted,
+          street: resolved.street,
+          city: resolved.city,
+          latitude,
+          longitude,
+        });
+        setLokacioniAktiv(false);
+        if (!validated.covered) {
+          setLocationError(validated.message);
         }
-      );
-    } else {
-      setAdresa('Tiranë, Blloku');
-      setLokacioniAktiv(false);
+      },
+      (err) => {
+        setLokacioniAktiv(false);
+        if (err.code === 1) {
+          setLocationError('Leja e lokacionit u refuzua. Ju lutem lejoni qasjen në GPS ose shkruani adresën manualisht.');
+        } else if (err.code === 2) {
+          setLocationError('Lokacioni nuk është i disponueshëm momentalisht. Ju lutem shkruani adresën manualisht.');
+        } else {
+          setLocationError('Kërkesa për lokacionin skadoi. Provoni përsëri ose shkruani adresën manualisht.');
+        }
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+    );
+  };
+
+  const selectSavedAddress = async (addr) => {
+    const formatted = `${addr.street}, ${addr.city}`;
+    setAdresa(formatted);
+    setSavedModalOpen(false);
+    setLocationError('');
+    const validated = await checkAndSetAddress({
+      formatted,
+      street: addr.street,
+      city: addr.city,
+      latitude: addr.latitude ?? null,
+      longitude: addr.longitude ?? null,
+    });
+    if (!validated.covered) {
+      setLocationError(validated.message);
+    }
+  };
+
+  const handleSaveAddressForm = async (e) => {
+    e.preventDefault();
+    if (!addrForm.street.trim()) return;
+    setAddrSaving(true);
+    try {
+      if (editingAddrId) {
+        await api.put(`/auth/user/addresses/${editingAddrId}`, addrForm);
+      } else {
+        await api.post('/auth/user/addresses', addrForm);
+      }
+      await fetchSavedAddresses();
+      setShowAddrForm(false);
+      setEditingAddrId(null);
+      setAddrForm({ title: 'Shtëpi', city: selectedCity, street: '', building: '', floor: '', notes: '', is_default: false });
+    } catch {
+      // handled silently
+    } finally {
+      setAddrSaving(false);
+    }
+  };
+
+  const handleDeleteSavedAddress = async (id) => {
+    try {
+      await api.delete(`/auth/user/addresses/${id}`);
+      await fetchSavedAddresses();
+    } catch {
+      // ignore
     }
   };
 
@@ -485,10 +664,10 @@ export default function Home() {
               </button>
             </form>
 
-            {shfaqSugjerimet && (
+            {shfaqSugjerimet && sugjerimet.length > 0 && (
               <div className="tastio-search-suggestions" role="listbox" aria-label="Lokacione të shpeshta">
                 <div className="tastio-suggestion-header">
-                  Lokacione të shpeshta
+                  Sugjerime në {selectedCity}
                 </div>
                 {sugjerimet.map((s, idx) => (
                   <button
@@ -498,17 +677,54 @@ export default function Home() {
                     onClick={() => zgjidhSugjerim(s)}
                   >
                     <MapPin size={16} className="tastio-suggestion-icon" />
-                    <span>{s}</span>
+                    <span>{s.label}</span>
                   </button>
                 ))}
               </div>
             )}
           </div>
 
-          <Link to="/kyqja" className="tastio-hero-saved-link">
-            <span>Kyçu për adresat e ruajtura</span>
-            <ChevronRight size={14} />
-          </Link>
+          {/* Statusi i verifikimit të adresës / gabimi i GPS */}
+          {(locationError || deliveryAddress?.message) && (
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '7px 14px',
+                borderRadius: '9999px',
+                fontSize: '12.5px',
+                fontWeight: 600,
+                marginBottom: '12px',
+                background: (locationError || !deliveryAddress?.covered) ? 'rgba(220, 38, 38, 0.9)' : 'rgba(24, 24, 27, 0.72)',
+                color: '#ffffff',
+                maxWidth: '560px',
+              }}
+            >
+              {(locationError || !deliveryAddress?.covered) ? <AlertCircle size={14} /> : <CheckCircle2 size={14} />}
+              <span>{coverageChecking ? 'Duke verifikuar zonën e dërgesës...' : (locationError || deliveryAddress?.message)}</span>
+            </div>
+          )}
+
+          {isAuthenticated ? (
+            <button
+              type="button"
+              className="tastio-hero-saved-link"
+              onClick={() => {
+                setAddrForm((prev) => ({ ...prev, city: selectedCity }));
+                setSavedModalOpen(true);
+              }}
+              style={{ border: 'none', cursor: 'pointer' }}
+            >
+              <span>Adresat e ruajtura ({savedAddresses.length})</span>
+              <ChevronRight size={14} />
+            </button>
+          ) : (
+            <Link to="/kyqja" className="tastio-hero-saved-link">
+              <span>Kyçu për adresat e ruajtura</span>
+              <ChevronRight size={14} />
+            </Link>
+          )}
         </div>
       </section>
 
@@ -641,8 +857,59 @@ export default function Home() {
             ))}
           </div>
 
+          {!restaurantsLoading && cityRestaurants.length === 0 ? (
+            <div style={{
+              background: '#ffffff',
+              border: '1px solid #e5e7eb',
+              borderRadius: '14px',
+              padding: '36px 24px',
+              textAlign: 'center',
+              color: '#52525b',
+            }}>
+              <MapPin size={28} color="#0066ff" style={{ marginBottom: '10px' }} />
+              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#18181b', margin: '0 0 6px' }}>
+                Aktualisht nuk ka restorante me dërgesë aktive në {selectedCity}
+              </h3>
+              <p style={{ fontSize: '14px', margin: '0 auto', maxWidth: '480px' }}>
+                Zgjidhni një qytet me mbulim aktiv (si Prishtinë, Tiranë ose Prizren) nga menyja e vendndodhjes sipër për të shfletuar restorantet.
+              </p>
+            </div>
+          ) : (
           <div className="tastio-restaurants-grid">
-            {restorantetFiltruar.map((rest) => (
+            {(cityRestaurants.length > 0
+              ? cityRestaurants
+                  .map((r) => {
+                    const branch = r.branches?.[0];
+                    const zone = branch?.delivery_zones?.[0];
+                    const matchedFallback = restorantetKryesore.find((f) => f.slug === r.slug);
+                    const rawText = `${r.name || ''} ${r.description || ''} ${(r.business_categories || []).map((c) => `${c.slug} ${c.name}`).join(' ')}`.toLowerCase();
+                    const derivedTags = new Set((r.business_categories || []).map((c) => c.slug));
+                    if (matchedFallback?.kategoriTag) derivedTags.add(matchedFallback.kategoriTag);
+                    if (rawText.includes('pica') || rawText.includes('pizza')) derivedTags.add('pizza');
+                    if (rawText.includes('burger')) derivedTags.add('burger');
+                    if (rawText.includes('sushi')) derivedTags.add('sushi');
+                    if (rawText.includes('pasta') || rawText.includes('deli')) derivedTags.add('pasta');
+                    if (rawText.includes('zgar') || rawText.includes('grill') || rawText.includes('tradicional')) derivedTags.add('grill');
+                    if (rawText.includes('embelsir') || rawText.includes('ëmbëlsir') || rawText.includes('pasticer') || rawText.includes('dessert')) derivedTags.add('embelsira');
+
+                    return {
+                      id: r.id,
+                      slug: r.slug,
+                      emri: r.name,
+                      catSlugs: Array.from(derivedTags),
+                      kategoria: (r.business_categories || []).map((c) => c.name).join(' • ') || matchedFallback?.kategoria || 'Restorant Partner',
+                      vleresimi: matchedFallback?.vleresimi || '4.8',
+                      rishikime: matchedFallback?.rishikime || '100+',
+                      koha: zone ? `${zone.estimated_delivery_minutes} min` : (matchedFallback?.koha || `${branch?.default_prep_time_minutes || 25} min`),
+                      tarifa: zone ? `Dërgesa ${parseFloat(zone.delivery_fee).toFixed(2)} €` : (matchedFallback?.tarifa || 'Dërgesa 1.50 €'),
+                      falas: zone ? parseFloat(zone.delivery_fee) === 0 : (matchedFallback?.falas || false),
+                      bejxhi: matchedFallback?.bejxhi || 'Aktiv',
+                      foto: r.banner_url || matchedFallback?.foto,
+                    };
+                  })
+                  .filter((r) => kategoriaAktive === 'te-gjitha' || r.catSlugs.includes(kategoriaAktive))
+              : restorantetFiltruar
+            ).map((rest) => (
               <Link
                 key={rest.id}
                 to={`/restorante/${rest.slug}`}
@@ -691,6 +958,7 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          )}
         </div>
       </section>
 
@@ -932,6 +1200,206 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Modal i Adresave të Ruajtura (për klientin e kyçur) */}
+      {savedModalOpen && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(24, 24, 27, 0.55)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1300,
+            padding: '16px',
+          }}
+          onClick={() => setSavedModalOpen(false)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            style={{
+              background: '#ffffff',
+              borderRadius: '14px',
+              width: '100%',
+              maxWidth: '500px',
+              maxHeight: '85vh',
+              overflowY: 'auto',
+              padding: '22px 24px',
+              boxShadow: '0 20px 50px rgba(0,0,0,0.22)',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#18181b', margin: 0 }}>
+                Adresat e mia të ruajtura
+              </h3>
+              <button
+                type="button"
+                onClick={() => setSavedModalOpen(false)}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#52525b' }}
+                aria-label="Mbyll"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            {savedLoading ? (
+              <p style={{ color: '#52525b', fontSize: '14px' }}>Duke ngarkuar adresat...</p>
+            ) : (
+              <>
+                {savedAddresses.length === 0 && !showAddrForm && (
+                  <p style={{ color: '#52525b', fontSize: '14px', marginBottom: '16px' }}>
+                    Nuk keni ende asnjë adresë të ruajtur.
+                  </p>
+                )}
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px' }}>
+                  {savedAddresses.map((item) => (
+                    <div
+                      key={item.id}
+                      style={{
+                        border: '1px solid #e5e7eb',
+                        borderRadius: '10px',
+                        padding: '12px 14px',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: '12px',
+                        background: '#f9fafb',
+                      }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => selectSavedAddress(item)}
+                        style={{
+                          flex: 1,
+                          textAlign: 'left',
+                          background: 'none',
+                          border: 'none',
+                          cursor: 'pointer',
+                          padding: 0,
+                        }}
+                      >
+                        <div style={{ fontSize: '14px', fontWeight: 700, color: '#18181b' }}>
+                          {item.title || 'Adresë'} {item.is_default ? '• Kryesore' : ''}
+                        </div>
+                        <div style={{ fontSize: '13px', color: '#52525b', marginTop: '2px' }}>
+                          {item.street}, {item.city}
+                        </div>
+                      </button>
+
+                      <div style={{ display: 'flex', gap: '6px' }}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingAddrId(item.id);
+                            setAddrForm({
+                              title: item.title || 'Shtëpi',
+                              city: item.city || selectedCity,
+                              street: item.street || '',
+                              building: item.building || '',
+                              floor: item.floor || '',
+                              notes: item.notes || '',
+                              is_default: Boolean(item.is_default),
+                            });
+                            setShowAddrForm(true);
+                          }}
+                          style={{ padding: '6px', border: '1px solid #e5e7eb', borderRadius: '6px', background: '#fff', cursor: 'pointer', color: '#18181b' }}
+                          title="Edito"
+                        >
+                          <Pencil size={14} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteSavedAddress(item.id)}
+                          style={{ padding: '6px', border: '1px solid #fecaca', borderRadius: '6px', background: '#fef2f2', cursor: 'pointer', color: '#dc2626' }}
+                          title="Fshi"
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {showAddrForm ? (
+                  <form onSubmit={handleSaveAddressForm} style={{ display: 'flex', flexDirection: 'column', gap: '10px', borderTop: '1px solid #e5e7eb', paddingTop: '14px' }}>
+                    <input
+                      type="text"
+                      placeholder="Emërtimi (p.sh. Shtëpi, Punë)"
+                      value={addrForm.title}
+                      onChange={(e) => setAddrForm((p) => ({ ...p, title: e.target.value }))}
+                      style={{ padding: '9px 12px', borderRadius: '8px', border: '1px solid #d4d4d8', fontSize: '14px' }}
+                    />
+                    <select
+                      value={addrForm.city}
+                      onChange={(e) => setAddrForm((p) => ({ ...p, city: e.target.value }))}
+                      style={{ padding: '9px 12px', borderRadius: '8px', border: '1px solid #d4d4d8', fontSize: '14px' }}
+                    >
+                      {['Prishtinë', 'Tiranë', 'Prizren', 'Pejë', 'Ferizaj', 'Durrës'].map((c) => (
+                        <option key={c} value={c}>{c}</option>
+                      ))}
+                    </select>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Rruga dhe lagjja *"
+                      value={addrForm.street}
+                      onChange={(e) => setAddrForm((p) => ({ ...p, street: e.target.value }))}
+                      style={{ padding: '9px 12px', borderRadius: '8px', border: '1px solid #d4d4d8', fontSize: '14px' }}
+                    />
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                      <button
+                        type="submit"
+                        disabled={addrSaving}
+                        style={{ flex: 1, padding: '10px', borderRadius: '8px', border: 'none', background: '#0066ff', color: '#fff', fontWeight: 700, cursor: 'pointer' }}
+                      >
+                        {addrSaving ? 'Duke ruajtur...' : (editingAddrId ? 'Përditëso adresën' : 'Ruaj adresën')}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setShowAddrForm(false); setEditingAddrId(null); }}
+                        style={{ padding: '10px 14px', borderRadius: '8px', border: '1px solid #e5e7eb', background: '#fff', fontWeight: 600, cursor: 'pointer' }}
+                      >
+                        Anulo
+                      </button>
+                    </div>
+                  </form>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingAddrId(null);
+                      setAddrForm({ title: 'Shtëpi', city: selectedCity, street: '', building: '', floor: '', notes: '', is_default: false });
+                      setShowAddrForm(true);
+                    }}
+                    style={{
+                      width: '100%',
+                      padding: '10px',
+                      borderRadius: '8px',
+                      border: '1px dashed #0066ff',
+                      background: '#eef4ff',
+                      color: '#0066ff',
+                      fontWeight: 700,
+                      fontSize: '13.5px',
+                      cursor: 'pointer',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '6px',
+                    }}
+                  >
+                    <Plus size={16} />
+                    <span>Shto adresë të re</span>
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\BusinessCategoryController;
 use App\Http\Controllers\Api\V1\CourierController;
 use App\Http\Controllers\Api\V1\FinanceController;
 use App\Http\Controllers\Api\V1\KdsController;
+use App\Http\Controllers\Api\V1\LocationController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\OrderController;
 use App\Http\Controllers\Api\V1\PaymentController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\Api\V1\RestaurantOperationsController;
 use App\Models\Branch;
 use App\Models\BusinessCategory;
 use App\Models\Order;
+use App\Models\Product;
 use App\Models\Restaurant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -39,24 +41,148 @@ Route::prefix('v1')->group(function () {
 
     // Rrugët Publike të Dyqanit
     Route::prefix('public')->group(function () {
+        Route::get('/cities', [LocationController::class, 'cities']);
+        Route::post('/delivery/check-coverage', [LocationController::class, 'checkCoverage']);
+
         Route::get('/categories', function () {
             $categories = BusinessCategory::where('is_active', true)->get();
             return response()->json(['data' => $categories]);
         });
 
         Route::get('/restaurants', function (Request $request) {
-            $query = Restaurant::with(['branches' => function ($q) {
-                $q->where('is_active', true);
+            $zoneService = app(\App\Services\DeliveryZoneService::class);
+            $cityFilter = $request->filled('city')
+                ? $zoneService->normalizeCityName((string) $request->query('city'))
+                : null;
+
+            $query = Restaurant::with(['branches' => function ($q) use ($cityFilter) {
+                $q->where('is_active', true)
+                  ->with(['deliveryZones' => fn ($zq) => $zq->where('is_active', true)->orderBy('sort_order')]);
+                if ($cityFilter) {
+                    $q->whereRaw('LOWER(city) = ?', [mb_strtolower($cityFilter)]);
+                }
             }, 'businessCategories'])->where('status', 'active');
 
-            if ($request->has('category')) {
+            if ($cityFilter) {
+                $query->whereHas('branches', function ($q) use ($cityFilter) {
+                    $q->where('is_active', true)
+                      ->whereRaw('LOWER(city) = ?', [mb_strtolower($cityFilter)]);
+                });
+            }
+
+            if ($request->filled('category')) {
                 $categorySlug = $request->query('category');
                 $query->whereHas('businessCategories', function ($q) use ($categorySlug) {
                     $q->where('slug', $categorySlug);
                 });
             }
 
-            return response()->json(['data' => $query->get()]);
+            $restaurants = $query->get();
+            $availService = app(\App\Services\RestaurantAvailabilityService::class);
+            foreach ($restaurants as $rest) {
+                foreach ($rest->branches as $branch) {
+                    $branch->availability = $availService->getBranchAvailability($branch);
+                }
+            }
+
+            return response()->json(['data' => $restaurants]);
+        });
+
+        Route::get('/products', function (Request $request) {
+            $zoneService = app(\App\Services\DeliveryZoneService::class);
+            $cityFilter = $request->filled('city')
+                ? $zoneService->normalizeCityName((string) $request->query('city'))
+                : null;
+            $search = trim((string) $request->query('search', ''));
+            $category = mb_strtolower(trim((string) $request->query('category', '')));
+            $availableOnly = filter_var($request->query('available_only', false), FILTER_VALIDATE_BOOLEAN);
+
+            $query = Product::with([
+                'menuCategory.restaurant.businessCategories',
+                'menuCategory.restaurant.branches' => function ($q) use ($cityFilter) {
+                    $q->where('is_active', true);
+                    if ($cityFilter) {
+                        $q->whereRaw('LOWER(city) = ?', [mb_strtolower($cityFilter)]);
+                    }
+                },
+                'optionGroups.choices' => function ($q) {
+                    $q->where('is_available', true)->orderBy('sort_order');
+                },
+            ])->whereHas('menuCategory', function ($q) use ($cityFilter) {
+                $q->where('is_active', true)
+                  ->whereHas('restaurant', function ($rq) use ($cityFilter) {
+                      $rq->where('status', 'active')
+                         ->whereHas('branches', function ($bq) use ($cityFilter) {
+                             $bq->where('is_active', true);
+                             if ($cityFilter) {
+                                 $bq->whereRaw('LOWER(city) = ?', [mb_strtolower($cityFilter)]);
+                             }
+                         });
+                  });
+            });
+
+            if ($availableOnly) {
+                $query->where('is_available', true)->where('is_out_of_stock', false);
+            }
+
+            if ($search !== '') {
+                $like = '%' . $search . '%';
+                $query->where(function ($q) use ($like) {
+                    $q->where('name', 'like', $like)
+                      ->orWhere('description', 'like', $like)
+                      ->orWhereHas('menuCategory.restaurant', fn ($rq) => $rq->where('name', 'like', $like));
+                });
+            }
+
+            $products = $query->orderBy('sort_order')->orderBy('id')->get();
+
+            if ($category !== '' && $category !== 'të gjitha' && $category !== 'te gjitha') {
+                $products = $products->filter(function ($product) use ($category) {
+                    $menuCat = mb_strtolower((string) $product->menuCategory?->name);
+                    $prodName = mb_strtolower((string) $product->name);
+                    $bizCats = $product->menuCategory?->restaurant?->businessCategories
+                        ?->map(fn ($bc) => mb_strtolower($bc->name . ' ' . $bc->slug))
+                        ->implode(' ') ?? '';
+                    return str_contains($menuCat, $category)
+                        || str_contains($prodName, $category)
+                        || str_contains($bizCats, $category);
+                })->values();
+            }
+
+            $mapped = $products->map(function ($product) {
+                $restaurant = $product->menuCategory?->restaurant;
+                $branch = $restaurant?->branches?->first();
+
+                return [
+                    'id' => $product->id,
+                    'name' => $product->name,
+                    'slug' => $product->slug,
+                    'description' => $product->description,
+                    'base_price' => (float) $product->base_price,
+                    'image_url' => $product->image_url,
+                    'estimated_prep_minutes' => $product->estimated_prep_minutes,
+                    'is_available' => (bool) $product->is_available,
+                    'is_out_of_stock' => (bool) $product->is_out_of_stock,
+                    'menu_category_id' => $product->menu_category_id,
+                    'menu_category_name' => $product->menuCategory?->name,
+                    'branch_id' => $branch?->id,
+                    'city' => $branch?->city,
+                    'restaurant' => $restaurant ? [
+                        'id' => $restaurant->id,
+                        'name' => $restaurant->name,
+                        'slug' => $restaurant->slug,
+                        'logo_url' => $restaurant->logo_url,
+                        'business_categories' => $restaurant->businessCategories->map(fn ($bc) => [
+                            'id' => $bc->id,
+                            'name' => $bc->name,
+                            'slug' => $bc->slug,
+                        ])->values(),
+                    ] : null,
+                    'option_groups' => $product->optionGroups->sortBy('sort_order')->values(),
+                ];
+            })->values();
+
+            return response()->json(['data' => $mapped]);
         });
 
         Route::get('/restaurants/{slug}', function ($slug) {
@@ -118,6 +244,8 @@ Route::prefix('v1')->group(function () {
             // Menaxhimi i Adresave të Përdoruesit
             Route::get('/user/addresses', [OrderController::class, 'getAddresses']);
             Route::post('/user/addresses', [OrderController::class, 'saveAddress']);
+            Route::put('/user/addresses/{id}', [OrderController::class, 'updateAddress']);
+            Route::delete('/user/addresses/{id}', [OrderController::class, 'deleteAddress']);
         });
     });
 
@@ -135,6 +263,8 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('/user/addresses', [OrderController::class, 'getAddresses']);
         Route::post('/user/addresses', [OrderController::class, 'saveAddress']);
+        Route::put('/user/addresses/{id}', [OrderController::class, 'updateAddress']);
+        Route::delete('/user/addresses/{id}', [OrderController::class, 'deleteAddress']);
         Route::patch('/orders/{idOrOrderNumber}/status', [OrderController::class, 'updateStatus']);
         Route::post('/orders/{orderNumber}/cancel', [OrderController::class, 'cancelOrder']);
 

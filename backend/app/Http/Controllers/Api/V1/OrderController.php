@@ -201,7 +201,7 @@ class OrderController extends Controller
             }
 
             if (!empty($choiceIds)) {
-                $choices = OptionChoice::with('group')
+                $choices = OptionChoice::with('optionGroup')
                     ->whereIn('id', $choiceIds)
                     ->get();
 
@@ -210,7 +210,7 @@ class OrderController extends Controller
                     $optionsPrice += $addPrice;
                     $itemOptionsSnapshots[] = [
                         'option_choice_id' => $choice->id,
-                        'option_group_name_snapshot' => $choice->group ? $choice->group->name : 'Opsion',
+                        'option_group_name_snapshot' => $choice->optionGroup ? $choice->optionGroup->name : 'Opsion',
                         'option_choice_name_snapshot' => $choice->name,
                         'additional_price_snapshot' => $addPrice,
                     ];
@@ -236,8 +236,13 @@ class OrderController extends Controller
             $branch,
             isset($validated['delivery_zone_id']) ? (int) $validated['delivery_zone_id'] : null,
             $subtotal,
-            $orderType
+            $orderType,
+            isset($validated['delivery_latitude']) ? (float) $validated['delivery_latitude'] : null,
+            isset($validated['delivery_longitude']) ? (float) $validated['delivery_longitude'] : null
         );
+        if (empty($validated['delivery_zone_id']) && !empty($zoneResult['zone'])) {
+            $validated['delivery_zone_id'] = $zoneResult['zone']->id;
+        }
         $deliveryFee = $zoneResult['delivery_fee'];
         $taxAmount = 0.00;
         $totalPrice = round($subtotal + $deliveryFee + $taxAmount, 2);
@@ -1268,6 +1273,8 @@ class OrderController extends Controller
             'building' => 'nullable|string|max:100',
             'floor' => 'nullable|string|max:50',
             'notes' => 'nullable|string|max:500',
+            'latitude' => 'nullable|numeric|between:-90,90',
+            'longitude' => 'nullable|numeric|between:-180,180',
             'is_default' => 'nullable|boolean',
         ]);
 
@@ -1277,11 +1284,13 @@ class OrderController extends Controller
 
         $address = $request->user()->addresses()->create([
             'title' => $validated['title'] ?? 'Shtëpi',
-            'city' => $validated['city'],
+            'city' => app(\App\Services\DeliveryZoneService::class)->normalizeCityName($validated['city']),
             'street' => $validated['street'],
             'building' => $validated['building'] ?? null,
             'floor' => $validated['floor'] ?? null,
             'notes' => $validated['notes'] ?? null,
+            'latitude' => $validated['latitude'] ?? null,
+            'longitude' => $validated['longitude'] ?? null,
             'is_default' => $validated['is_default'] ?? false,
         ]);
 
@@ -1290,5 +1299,62 @@ class OrderController extends Controller
             'message' => 'Adresa u ruajt me sukses.',
             'data' => $address
         ], 201);
+    }
+
+    /**
+     * Përditëson një adresë ekzistuese të përdoruesit (me kontroll pronësie).
+     */
+    public function updateAddress(int $id, Request $request)
+    {
+        $address = UserAddress::findOrFail($id);
+        if ($address->user_id !== $request->user()->id) {
+            return response()->json(['success' => false, 'message' => 'Nuk keni autorizim për këtë adresë.'], 403);
+        }
+
+        $validated = $request->validate([
+            'title' => 'sometimes|nullable|string|max:100',
+            'city' => 'sometimes|required|string|max:100',
+            'street' => 'sometimes|required|string|max:255',
+            'building' => 'nullable|string|max:100',
+            'floor' => 'nullable|string|max:50',
+            'notes' => 'nullable|string|max:500',
+            'latitude' => 'nullable|numeric|between:-90,90',
+            'longitude' => 'nullable|numeric|between:-180,180',
+            'is_default' => 'nullable|boolean',
+        ]);
+
+        if (!empty($validated['is_default'])) {
+            $request->user()->addresses()->where('id', '!=', $address->id)->update(['is_default' => false]);
+        }
+
+        if (isset($validated['city'])) {
+            $validated['city'] = app(\App\Services\DeliveryZoneService::class)->normalizeCityName($validated['city']);
+        }
+
+        $address->update($validated);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Adresa u përditësua me sukses.',
+            'data' => $address->fresh(),
+        ]);
+    }
+
+    /**
+     * Fshin një adresë të ruajtur të përdoruesit (me kontroll pronësie).
+     */
+    public function deleteAddress(int $id, Request $request)
+    {
+        $address = UserAddress::findOrFail($id);
+        if ($address->user_id !== $request->user()->id) {
+            return response()->json(['success' => false, 'message' => 'Nuk keni autorizim për këtë adresë.'], 403);
+        }
+
+        $address->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Adresa u fshi me sukses.',
+        ]);
     }
 }

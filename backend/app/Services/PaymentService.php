@@ -103,7 +103,7 @@ class PaymentService
             }
 
             if ($outcome === 'declined') {
-                $reason = 'Pagesa e simuluar u refuzua (mjedis demonstrues).';
+                $reason = 'Pagesa me kartelë u refuzua.';
                 $payment->update([
                     'method' => 'card',
                     'status' => 'failed',

@@ -17,12 +17,14 @@ import {
 } from 'lucide-react';
 import api from '../services/api';
 import { useCart } from '../contexts/CartContext';
+import { useLocationContext } from '../contexts/LocationContext';
 import './Restaurants.css';
 
 export default function Restorantet() {
   const [searchParams, setSearchParams] = useSearchParams();
   const kategoriaNgaUrl = searchParams.get('kategoria') || searchParams.get('category') || 'all';
   const adresaNgaUrl = searchParams.get('adresa') || '';
+  const { selectedCity, deliveryAddress } = useLocationContext();
 
   const [kategoriaAktive, setKategoriaAktive] = useState(kategoriaNgaUrl);
   const [kerkoTekst, setKerkoTekst] = useState('');
@@ -30,12 +32,14 @@ export default function Restorantet() {
   const [onlyAvailable, setOnlyAvailable] = useState(true);
   const [artikujShtuar, setArtikujShtuar] = useState({});
   const [restorantetApi, setRestorantetApi] = useState([]);
+  const [produktetApi, setProduktetApi] = useState([]);
   const [dukeNgarkuar, setDukeNgarkuar] = useState(false);
 
   // Modal i Detajeve të Produktit
   const [modalProduct, setModalProduct] = useState(null);
   const [modalQty, setModalQty] = useState(1);
   const [modalNote, setModalNote] = useState('');
+  const [modalChoices, setModalChoices] = useState({});
 
   const { addItem } = useCart();
 
@@ -45,23 +49,32 @@ export default function Restorantet() {
     setKategoriaAktive(param);
   }, [searchParams]);
 
-  // Ngarko restorantet nga API
+  // Ngarko restorantet dhe produktet nga API sipas qytetit të zgjedhur
   useEffect(() => {
-    async function ngarkoRestorantet() {
+    let mounted = true;
+    async function ngarkoTeDhenat() {
       try {
         setDukeNgarkuar(true);
-        const res = await api.get('/public/restaurants');
-        if (res.data?.data && Array.isArray(res.data.data)) {
-          setRestorantetApi(res.data.data);
+        const [restRes, prodRes] = await Promise.all([
+          api.get('/public/restaurants', { params: { city: selectedCity } }),
+          api.get('/public/products', { params: { city: selectedCity } }),
+        ]);
+        if (mounted) {
+          setRestorantetApi(Array.isArray(restRes.data?.data) ? restRes.data.data : []);
+          setProduktetApi(Array.isArray(prodRes.data?.data) ? prodRes.data.data : []);
         }
       } catch (err) {
-        // Fallback i qetë te të dhënat reale lokale
+        if (mounted) {
+          setRestorantetApi([]);
+          setProduktetApi([]);
+        }
       } finally {
-        setDukeNgarkuar(false);
+        if (mounted) setDukeNgarkuar(false);
       }
     }
-    ngarkoRestorantet();
-  }, []);
+    ngarkoTeDhenat();
+    return () => { mounted = false; };
+  }, [selectedCity]);
 
   // Lista e plotë e Tabs të Kategorive (Wolt Style me foto reale)
   const tabsKategorite = [
@@ -77,350 +90,46 @@ export default function Restorantet() {
   ];
 
   // ==========================================================================
-  // Katalogu i Ushqimeve & Produkteve Reale sipas Kategorive
+  // Katalogu i Ushqimeve & Produkteve Reale nga API (MySQL)
   // ==========================================================================
-  const teGjithaProduktet = useMemo(() => [
-    // --- LLOJET E PICAVE ---
-    {
-      id: 'p1',
-      emri: 'Pica Margherita Napolitane',
-      kategoria: 'pizza',
-      pershkrimi: 'Salcë domatesh San Marzano, mozzarella fior di latte, borzilok i freskët dhe vaj ulliri ekstra i virgjër.',
-      cmimi: 5.50,
-      koha: '20-25 min',
-      vleresimi: 4.9,
-      bejxhi: 'Traditë Italiane',
-      restoranti: 'Proper Pizza Prishtinë',
-      restorantiSlug: 'proper-pizza-prishtine',
-      foto: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'p2',
-      emri: 'Pica Pepperoni Diavola',
-      kategoria: 'pizza',
-      pershkrimi: 'Mozzarella e shkrirë, sallam pikant italian pepperoni, salcë domatesh të freskëta dhe rigon organik.',
-      cmimi: 6.80,
-      koha: '20-25 min',
-      vleresimi: 4.9,
-      bejxhi: 'Më e Porositura',
-      restoranti: 'Proper Pizza Prishtinë',
-      restorantiSlug: 'proper-pizza-prishtine',
-      foto: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'p3',
-      emri: 'Pica Capricciosa Rustica',
-      kategoria: 'pizza',
-      pershkrimi: 'Proshutë pule artizanale, kërpudha të freskëta champignon, ullinj kalamata dhe djathë mozzarella.',
-      cmimi: 6.50,
-      koha: '20-30 min',
-      vleresimi: 4.8,
-      bejxhi: 'Klasike',
-      restoranti: 'Proper Pizza Prishtinë',
-      restorantiSlug: 'proper-pizza-prishtine',
-      foto: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'p4',
-      emri: 'Pica Quattro Formaggi',
-      kategoria: 'pizza',
-      pershkrimi: 'Kombinim i pasur me mozzarella, gorgonzola kremoze, parmigiano reggiano dhe djathë fontina të shkrirë.',
-      cmimi: 7.20,
-      koha: '20-25 min',
-      vleresimi: 4.9,
-      bejxhi: 'Recetë Gurmet',
-      restoranti: 'Tartine Artisan Deli',
-      restorantiSlug: 'tartine-artisan-deli',
-      foto: 'https://images.unsplash.com/photo-1590947132387-155cc02f3212?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'p5',
-      emri: 'Pica me Proshutë Krudo & Tartuf',
-      kategoria: 'pizza',
-      pershkrimi: 'Krem tartufi të zi, proshutë e tharë krudo, gjethe rukole të egër dhe thela parmixhani.',
-      cmimi: 8.50,
-      koha: '25-30 min',
-      vleresimi: 5.0,
-      bejxhi: 'Ekskluzive',
-      restoranti: 'Tartine Artisan Deli',
-      restorantiSlug: 'tartine-artisan-deli',
-      foto: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'p6',
-      emri: 'Pica Burrata & Pesto Borziloku',
-      kategoria: 'pizza',
-      pershkrimi: 'Brumë i fermentuar 48 orë, pesto xhenoveze, domate qershizë të konfikuara dhe djathë i plotë Burrata në qendër.',
-      cmimi: 8.90,
-      koha: '25-30 min',
-      vleresimi: 4.9,
-      bejxhi: 'Specialitet Shefi',
-      restoranti: 'Tartine Artisan Deli',
-      restorantiSlug: 'tartine-artisan-deli',
-      foto: 'https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?w=600&auto=format&fit=crop&q=80',
-    },
+  const teGjithaProduktet = useMemo(() => {
+    const deriveCategory = (prod) => {
+      const cat = (prod.menu_category_name || '').toLowerCase();
+      const name = (prod.name || '').toLowerCase();
+      const text = `${cat} ${name}`;
+      if (text.includes('pica') || text.includes('pizza')) return 'pizza';
+      if (text.includes('burger')) return 'burger';
+      if (text.includes('sushi')) return 'sushi';
+      if (text.includes('pasta') || text.includes('tagliatelle') || text.includes('spaghetti') || text.includes('lasagna')) return 'pasta';
+      if (text.includes('skar') || text.includes('zgar') || text.includes('qebap') || text.includes('pleskavic')) return 'grill';
+      if (text.includes('fast food') || text.includes('tenders') || text.includes('fries') || text.includes('patate')) return 'fast-food';
+      if (text.includes('ëmbëlsir') || text.includes('embelsir') || text.includes('cheesecake') || text.includes('tiramisu')) return 'embelsira';
+      if (text.includes('kafe') || text.includes('pije') || text.includes('lëng') || text.includes('limonad') || text.includes('macchiato')) return 'pije';
+      if (text.includes('sallat') || text.includes('burrata') || text.includes('sanduiç')) return 'pasta';
+      return 'all';
+    };
 
-    // --- LLOJET E BURGERAVE ---
-    {
-      id: 'b1',
-      emri: 'Smash Burger Classic',
-      kategoria: 'burger',
-      pershkrimi: 'Dy qofte viçi të freskët të shtypura krokante, dyfish cheddar amerikan, salcë sekrete dhe kastravecë turshi në brioche.',
-      cmimi: 5.80,
-      koha: '15-20 min',
-      vleresimi: 4.9,
-      bejxhi: 'Më i Shituri',
-      restoranti: 'Smash Burger Bar',
-      restorantiSlug: 'smash-burger-bar',
-      foto: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'b2',
-      emri: 'Truffle & Mushroom Burger',
-      kategoria: 'burger',
-      pershkrimi: 'Mish viçi Black Angus, kërpudha pylli të karamelizuara me hudhër, majonezë me tartuf dhe djathë zviceran.',
-      cmimi: 7.50,
-      koha: '20-25 min',
-      vleresimi: 4.9,
-      bejxhi: 'Gurmet',
-      restoranti: 'Smash Burger Bar',
-      restorantiSlug: 'smash-burger-bar',
-      foto: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'b3',
-      emri: 'Bacon Double Cheese Burger',
-      kategoria: 'burger',
-      pershkrimi: 'Dy qofte 120g mish viçi, proshutë viçi e thekur krokante, djathë cheddar i dyfishtë dhe salcë BBQ e tymosur.',
-      cmimi: 6.90,
-      koha: '15-25 min',
-      vleresimi: 4.8,
-      bejxhi: 'Plot Shije',
-      restoranti: 'Smash Burger Bar',
-      restorantiSlug: 'smash-burger-bar',
-      foto: 'https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'b4',
-      emri: 'Crispy Buttermilk Chicken Burger',
-      kategoria: 'burger',
-      pershkrimi: 'Kofshë pule e butë e marinuar në dhallë me panim super krokant, sallatë lakre coleslaw dhe salcë pikante me mjaltë.',
-      cmimi: 5.50,
-      koha: '15-20 min',
-      vleresimi: 4.8,
-      bejxhi: 'Krokant',
-      restoranti: 'Smash Burger Bar',
-      restorantiSlug: 'smash-burger-bar',
-      foto: 'https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?w=600&auto=format&fit=crop&q=80',
-    },
-
-    // --- LLOJET E SUSHIT ---
-    {
-      id: 's1',
-      emri: 'Salmon Philadelphia Roll (8 copë)',
-      kategoria: 'sushi',
-      pershkrimi: 'Salmon i freskët norvegjez sashimi, krem djathi philadelphia, avokado hass dhe susam i thekur.',
-      cmimi: 7.90,
-      koha: '25-35 min',
-      vleresimi: 4.9,
-      bejxhi: 'Top Cilësi',
-      restoranti: 'Sushico Tirana',
-      restorantiSlug: 'sushico-tirana',
-      foto: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 's2',
-      emri: 'Dragon Roll me Karkalec Tempura',
-      kategoria: 'sushi',
-      pershkrimi: 'Karkaleca të skuqur në tempura brenda, avokado e prerë hollë sipër, vezë peshku masago dhe salcë unagi.',
-      cmimi: 9.80,
-      koha: '30-40 min',
-      vleresimi: 4.9,
-      bejxhi: 'Shef Special',
-      restoranti: 'Sushico Tirana',
-      restorantiSlug: 'sushico-tirana',
-      foto: 'https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 's3',
-      emri: 'Spicy Tuna Roll (8 copë)',
-      kategoria: 'sushi',
-      pershkrimi: 'Ton i kuq i prerë imët me majonezë pikante japoneze, kastravec krokant dhe thekon tempura.',
-      cmimi: 8.50,
-      koha: '25-35 min',
-      vleresimi: 4.8,
-      bejxhi: 'Pikant',
-      restoranti: 'Sushico Tirana',
-      restorantiSlug: 'sushico-tirana',
-      foto: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&auto=format&fit=crop&q=80',
-    },
-
-    // --- LLOJET E PASTAVE ---
-    {
-      id: 'pa1',
-      emri: 'Tagliatelle al Tartufo di Norcia',
-      kategoria: 'pasta',
-      pershkrimi: 'Pasta e freskët me vezë e përgatitur me dorë, gjalpë tartufi të zi, krem parmigiano reggiano 24-mujor.',
-      cmimi: 7.80,
-      koha: '20-30 min',
-      vleresimi: 4.9,
-      bejxhi: 'Italiane',
-      restoranti: 'Tartine Artisan Deli',
-      restorantiSlug: 'tartine-artisan-deli',
-      foto: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'pa2',
-      emri: 'Spaghetti alla Carbonara Autentike',
-      kategoria: 'pasta',
-      pershkrimi: 'Guanciale krokante e thekur, të verdha veze të freskëta, djathë pecorino romano dhe piper i zi i bluar në çast.',
-      cmimi: 6.90,
-      koha: '20-25 min',
-      vleresimi: 4.8,
-      bejxhi: 'Origjinale',
-      restoranti: 'Tartine Artisan Deli',
-      restorantiSlug: 'tartine-artisan-deli',
-      foto: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'pa3',
-      emri: 'Lasagna Tradicionale Bolognese',
-      kategoria: 'pasta',
-      pershkrimi: 'Shtresa të buta paste të freskët, ragù viçi me zierje të ngadaltë 6 orë, beshamel i kadifenjtë dhe parmigiano.',
-      cmimi: 7.20,
-      koha: '25-35 min',
-      vleresimi: 4.9,
-      bejxhi: 'Në Furrë',
-      restoranti: 'Tartine Artisan Deli',
-      restorantiSlug: 'tartine-artisan-deli',
-      foto: 'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?w=600&auto=format&fit=crop&q=80',
-    },
-
-    // --- LLOJET E ZGARËS ---
-    {
-      id: 'g1',
-      emri: 'Qebapa Tradicionalë me Samun (10 copë)',
-      kategoria: 'grill',
-      pershkrimi: 'Mish viçi vendor i pastër i pjekur me prush pishe, qepë e freskët, kajmak fshati dhe samun i ngrohtë me fara.',
-      cmimi: 5.00,
-      koha: '20-30 min',
-      vleresimi: 4.9,
-      bejxhi: 'Autentike',
-      restoranti: 'Taverna Tradicionale',
-      restorantiSlug: 'taverna-tirona-grill',
-      foto: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'g2',
-      emri: 'Mix Skare Tastio (Për 2 Persona)',
-      kategoria: 'grill',
-      pershkrimi: 'Qebapa, pleskavicë e mbushur me djathë, suxhuk shtëpie, fileto pule në zgarë dhe patate të pjekura me erëza.',
-      cmimi: 13.50,
-      koha: '30-40 min',
-      vleresimi: 4.8,
-      bejxhi: 'Pjatë e Pasur',
-      restoranti: 'Taverna Tradicionale',
-      restorantiSlug: 'taverna-tirona-grill',
-      foto: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'g3',
-      emri: 'Pleskavicë Sharri me Kaçkavall',
-      kategoria: 'grill',
-      pershkrimi: 'Mish viçi cilësor i mbushur bujarisht me djathë kaçkavall të shkrirë, i shërbyer me ajvar dhe patate shtëpie.',
-      cmimi: 6.50,
-      koha: '25-35 min',
-      vleresimi: 4.8,
-      bejxhi: 'Specialitet',
-      restoranti: 'Taverna Tradicionale',
-      restorantiSlug: 'taverna-tirona-grill',
-      foto: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600&auto=format&fit=crop&q=80',
-    },
-
-    // --- FAST FOOD ---
-    {
-      id: 'ff1',
-      emri: 'Crispy Chicken Tenders & Fries (6 copë)',
-      kategoria: 'fast-food',
-      pershkrimi: 'Fileto të freskëta pule me panim ekstra krokant, patate të skuqura dhe dy salca zgjedhjeje.',
-      cmimi: 5.20,
-      koha: '15-20 min',
-      vleresimi: 4.8,
-      bejxhi: 'Krokante',
-      restoranti: 'Smash Burger Bar',
-      restorantiSlug: 'smash-burger-bar',
-      foto: 'https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'ff2',
-      emri: 'Loaded Cheese & Bacon Fries',
-      kategoria: 'fast-food',
-      pershkrimi: 'Patate krokante të mbuluara me krem djathi cheddar të nxehtë, proshutë krokante dhe qepë të njoma.',
-      cmimi: 3.80,
-      koha: '15-20 min',
-      vleresimi: 4.7,
-      bejxhi: 'E Pëlqyer',
-      restoranti: 'Smash Burger Bar',
-      restorantiSlug: 'smash-burger-bar',
-      foto: 'https://images.unsplash.com/photo-1576107232684-1279f3908594?w=600&auto=format&fit=crop&q=80',
-    },
-
-    // --- ËMBËLSIRA ---
-    {
-      id: 'e1',
-      emri: 'San Sebastian Cheesecake me Çokollatë Belge',
-      kategoria: 'embelsira',
-      pershkrimi: 'Cheesecake bask me kore të karamelizuar dhe zemër kremoze, i spërkatur me çokollatë të ngrohtë qumështi.',
-      cmimi: 4.50,
-      koha: '15-20 min',
-      vleresimi: 5.0,
-      bejxhi: 'Delikatesë',
-      restoranti: 'Pasticeri Reka',
-      restorantiSlug: 'pasticeri-reka',
-      foto: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'e2',
-      emri: 'Tiramisu Tradicionale me Mascarpone',
-      kategoria: 'embelsira',
-      pershkrimi: 'Biskota savoiardi italiane të zhytura në espresso të fortë, krem i lehtë mascarpone dhe kakao e zezë cilësore.',
-      cmimi: 4.20,
-      koha: '15-20 min',
-      vleresimi: 4.9,
-      bejxhi: 'Artizanale',
-      restoranti: 'Pasticeri Reka',
-      restorantiSlug: 'pasticeri-reka',
-      foto: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop&q=80',
-    },
-
-    // --- PIJE & KAFE ---
-    {
-      id: 'd1',
-      emri: 'Iced Caramel Macchiato Artizanal',
-      kategoria: 'pije',
-      pershkrimi: 'Espresso e freskët e ftohur, qumësht i plotë kremoz, akull dhe shurup karameli i përgatitur vetë.',
-      cmimi: 2.80,
-      koha: '10-15 min',
-      vleresimi: 4.9,
-      bejxhi: 'Freskuese',
-      restoranti: 'Tartine Artisan Deli',
-      restorantiSlug: 'tartine-artisan-deli',
-      foto: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=600&auto=format&fit=crop&q=80',
-    },
-    {
-      id: 'd2',
-      emri: 'Lëng Portokalli & Karote i Sapo Shtrydhur',
-      kategoria: 'pije',
-      pershkrimi: '100% fruta natyrale të shtrydhura në çast pa sheqer të shtuar dhe pa konservues.',
-      cmimi: 2.50,
-      koha: '10-15 min',
-      vleresimi: 4.8,
-      bejxhi: '100% Natyral',
-      restoranti: 'Tartine Artisan Deli',
-      restorantiSlug: 'tartine-artisan-deli',
-      foto: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&auto=format&fit=crop&q=80',
-    },
-  ], []);
+    return produktetApi.map((p, idx) => {
+      const kategoria = deriveCategory(p);
+      const hasOptions = Array.isArray(p.option_groups) && p.option_groups.length > 0;
+      return {
+        id: p.id,
+        emri: p.name,
+        kategoria,
+        pershkrimi: p.description || '',
+        cmimi: parseFloat(p.base_price) || 0,
+        koha: p.estimated_prep_minutes ? `${p.estimated_prep_minutes}-${p.estimated_prep_minutes + 10} min` : '20-30 min',
+        vleresimi: 4.8,
+        bejxhi: idx < 4 ? 'Më e Porositura' : (hasOptions ? 'Me opsione' : (p.menu_category_name || '')),
+        restoranti: p.restaurant?.name || 'Restorant Partner',
+        restorantiSlug: p.restaurant?.slug || '',
+        branchId: p.branch_id,
+        foto: p.image_url || 'https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=600&auto=format&fit=crop&q=80',
+        is_available: p.is_available !== false && !p.is_out_of_stock,
+        option_groups: p.option_groups || [],
+      };
+    });
+  }, [produktetApi]);
 
   // Lista e Restoranteve Partnere
   const restorantetLokale = useMemo(() => [
@@ -565,20 +274,42 @@ export default function Restorantet() {
     setModalProduct(prod);
     setModalQty(1);
     setModalNote('');
+    const initialChoices = {};
+    (prod.option_groups || []).forEach((group) => {
+      if ((group.is_required || group.min_selection >= 1) && group.choices?.length > 0) {
+        initialChoices[group.id] = [group.choices[0]];
+      }
+    });
+    setModalChoices(initialChoices);
   };
+
+  const toggleModalChoice = (group, choice) => {
+    setModalChoices((prev) => {
+      const current = prev[group.id] || [];
+      const isSingle = group.max_selection === 1;
+      if (isSingle) {
+        return { ...prev, [group.id]: [choice] };
+      }
+      const exists = current.some((c) => c.id === choice.id);
+      if (exists) {
+        return { ...prev, [group.id]: current.filter((c) => c.id !== choice.id) };
+      }
+      if (group.max_selection && current.length >= group.max_selection) {
+        return prev;
+      }
+      return { ...prev, [group.id]: [...current, choice] };
+    });
+  };
+
+  const modalExtraPrice = useMemo(() => {
+    return Object.values(modalChoices)
+      .flat()
+      .reduce((sum, ch) => sum + (parseFloat(ch.additional_price) || 0), 0);
+  }, [modalChoices]);
 
   const shtoNgaModali = () => {
     if (!modalProduct) return;
-    const branchMap = {
-      'proper-pizza-prishtine': 3,
-      'tartine-artisan-deli': 1,
-      'tartine-deli-furre-artizanale': 1,
-      'smash-burger-bar': 5,
-      'babalup-craft-burger-grill': 2,
-      'sushico-tirana': 6,
-      'taverna-tirona-grill': 7,
-      'pasticeri-reka': 8,
-    };
+    const finalUnitPrice = modalProduct.cmimi + modalExtraPrice;
 
     addItem({
       product: {
@@ -587,14 +318,14 @@ export default function Restorantet() {
         base_price: modalProduct.cmimi,
         image_url: modalProduct.foto,
       },
-      branchId: branchMap[modalProduct.restorantiSlug] || 3,
+      branchId: modalProduct.branchId || 3,
       restaurant: {
         name: modalProduct.restoranti,
         slug: modalProduct.restorantiSlug,
       },
       quantity: modalQty,
-      finalPrice: modalProduct.cmimi,
-      selectedChoices: {},
+      finalPrice: finalUnitPrice,
+      selectedChoices: modalChoices,
       specialInstructions: modalNote.trim() || undefined,
     });
 
@@ -605,35 +336,62 @@ export default function Restorantet() {
     setModalProduct(null);
   };
 
-  // Filtro restorantet përkatëse
+  // Filtro restorantet përkatëse sipas qytetit real nga API + kategorisë
   const restorantetFiltruar = useMemo(() => {
-    if (kategoriaAktive === 'all') return restorantetLokale;
-    return restorantetLokale.filter((r) => {
+    const mapped = restorantetApi.map((r) => {
+      const branch = r.branches?.[0];
+      const zone = branch?.delivery_zones?.[0];
+      const fallbackMatch = restorantetLokale.find((l) => l.slug === r.slug);
+      const rawText = `${r.name || ''} ${r.description || ''} ${(r.business_categories || []).map((c) => `${c.slug} ${c.name}`).join(' ')}`.toLowerCase();
+      const derivedTags = new Set((r.business_categories || []).map((c) => c.slug));
+      if (fallbackMatch?.kategori) derivedTags.add(fallbackMatch.kategori);
+      if (rawText.includes('pica') || rawText.includes('pizza')) derivedTags.add('pizza');
+      if (rawText.includes('burger')) derivedTags.add('burger');
+      if (rawText.includes('sushi')) derivedTags.add('sushi');
+      if (rawText.includes('pasta') || rawText.includes('deli')) derivedTags.add('pasta');
+      if (rawText.includes('zgar') || rawText.includes('grill') || rawText.includes('tradicional')) derivedTags.add('grill');
+      if (rawText.includes('fast food') || rawText.includes('ushqim i shpejt')) derivedTags.add('fast-food');
+      if (rawText.includes('embelsir') || rawText.includes('ëmbëlsir') || rawText.includes('pasticer') || rawText.includes('dessert')) derivedTags.add('embelsira');
+      const catSlugs = Array.from(derivedTags);
+      return {
+        id: r.id,
+        slug: r.slug,
+        name: r.name,
+        kategori: catSlugs[0] || fallbackMatch?.kategori || 'all',
+        catSlugs,
+        description: r.description || fallbackMatch?.description || '',
+        rating: fallbackMatch?.rating || '4.8',
+        time: zone ? `${zone.estimated_delivery_minutes} min` : (fallbackMatch?.time || `${branch?.default_prep_time_minutes || 25} min`),
+        fee: zone ? `Dërgesa ${parseFloat(zone.delivery_fee).toFixed(2)} €` : (fallbackMatch?.fee || 'Dërgesa 1.50 €'),
+        banner: r.banner_url || fallbackMatch?.banner,
+        logo: r.logo_url || fallbackMatch?.logo || r.banner_url,
+        branchName: branch?.name || selectedCity,
+      };
+    });
+
+    if (kategoriaAktive === 'all') return mapped;
+    return mapped.filter((r) => {
       return (
+        r.catSlugs.includes(kategoriaAktive) ||
         r.kategori === kategoriaAktive ||
-        (kategoriaAktive === 'pica' && r.kategori === 'pizza') ||
-        (kategoriaAktive === 'zgare' && r.kategori === 'grill')
+        (kategoriaAktive === 'pica' && (r.catSlugs.includes('pizza') || r.kategori === 'pizza')) ||
+        (kategoriaAktive === 'zgare' && (r.catSlugs.includes('grill') || r.kategori === 'grill'))
       );
     });
-  }, [restorantetLokale, kategoriaAktive]);
+  }, [restorantetApi, restorantetLokale, kategoriaAktive, selectedCity]);
 
   // Shto në shportë me feedback visual dhe lidhje të saktë me degën
   const shtoNeShporte = (e, prod) => {
     e.preventDefault();
     e.stopPropagation();
 
-    const branchMap = {
-      'proper-pizza-prishtine': 3,
-      'tartine-artisan-deli': 1,
-      'tartine-deli-furre-artizanale': 1,
-      'smash-burger-bar': 5,
-      'babalup-craft-burger-grill': 2,
-      'sushico-tirana': 6,
-      'taverna-tirona-grill': 7,
-      'pasticeri-reka': 8,
-    };
-
-    const targetBranchId = branchMap[prod.restorantiSlug] || 3;
+    const hasRequiredOptions = (prod.option_groups || []).some(
+      (g) => g.is_required || g.min_selection >= 1
+    );
+    if (hasRequiredOptions) {
+      hapDetajetEProduktit(prod);
+      return;
+    }
 
     addItem({
       product: {
@@ -642,7 +400,7 @@ export default function Restorantet() {
         base_price: prod.cmimi,
         image_url: prod.foto,
       },
-      branchId: targetBranchId,
+      branchId: prod.branchId || 3,
       restaurant: {
         name: prod.restoranti,
         slug: prod.restorantiSlug,
@@ -1036,6 +794,51 @@ export default function Restorantet() {
                   </Link>
                 </div>
 
+                {(modalProduct.option_groups || []).map((group) => (
+                  <div key={group.id} className="tastio-modal-option-group" style={{ marginBottom: '14px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                      <span className="tastio-modal-note-label" style={{ marginBottom: 0 }}>
+                        {group.name}
+                      </span>
+                      <span style={{ fontSize: '12px', color: '#71717a', fontWeight: 600 }}>
+                        {group.is_required || group.min_selection >= 1 ? 'E detyrueshme' : 'Opsionale'}
+                      </span>
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                      {(group.choices || []).map((choice) => {
+                        const selected = (modalChoices[group.id] || []).some((c) => c.id === choice.id);
+                        const addPrice = parseFloat(choice.additional_price) || 0;
+                        return (
+                          <button
+                            key={choice.id}
+                            type="button"
+                            onClick={() => toggleModalChoice(group, choice)}
+                            style={{
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                              alignItems: 'center',
+                              padding: '9px 12px',
+                              borderRadius: '10px',
+                              border: selected ? '1.5px solid #0066ff' : '1px solid #e5e7eb',
+                              background: selected ? '#f0f6ff' : '#ffffff',
+                              color: '#18181b',
+                              fontSize: '13px',
+                              fontWeight: selected ? 600 : 500,
+                              cursor: 'pointer',
+                              textAlign: 'left',
+                            }}
+                          >
+                            <span>{choice.name}</span>
+                            <span style={{ color: addPrice > 0 ? '#0066ff' : '#71717a', fontWeight: 600 }}>
+                              {addPrice > 0 ? `+${addPrice.toFixed(2)} €` : 'Falas'}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+
                 <div className="tastio-modal-option-group">
                   <label htmlFor="tastio-catalog-note" className="tastio-modal-note-label">
                     Udhëzime të veçanta (opsionale)
@@ -1075,7 +878,7 @@ export default function Restorantet() {
                     className="tastio-modal-submit-btn"
                   >
                     <ShoppingBag size={17} />
-                    <span>Shto në shportë • {(modalProduct.cmimi * modalQty).toFixed(2)} €</span>
+                    <span>Shto në shportë • {((modalProduct.cmimi + modalExtraPrice) * modalQty).toFixed(2)} €</span>
                   </button>
                 </div>
               </div>
@@ -1090,12 +893,23 @@ export default function Restorantet() {
           <div className="tastio-partner-restaurants-header">
             <h2>
               {kategoriaAktive === 'all'
-                ? 'Restorantet Partnere të Rekomanduara'
-                : `Restorantet ku mund të porositni ${tabsKategorite.find(t => t.id === kategoriaAktive)?.emri || 'këtë ushqim'}`}
+                ? `Restorantet Partnere në ${selectedCity}`
+                : `Restorantet në ${selectedCity} për ${tabsKategorite.find((t) => t.id === kategoriaAktive)?.emri || 'këtë kategori'}`}
             </h2>
-            <p>Porositni direkt nga kuzhinat më të mira me përgatitje të shpejtë dhe dërgesë të sigurtë</p>
+            <p>
+              {deliveryAddress?.formatted
+                ? `Dërgesa për: ${deliveryAddress.formatted}`
+                : 'Porositni direkt nga kuzhinat më të mira me përgatitje të shpejtë dhe dërgesë të sigurt'}
+            </p>
           </div>
 
+          {!dukeNgarkuar && restorantetFiltruar.length === 0 ? (
+            <div className="tastio-empty-catalog">
+              <UtensilsCrossed size={28} color="#71717a" />
+              <h3>Nuk ka restorante me dërgesë aktive në {selectedCity}</h3>
+              <p>Aktualisht mbulimi aktiv është i disponueshëm në Prishtinë, Tiranë dhe Prizren.</p>
+            </div>
+          ) : (
           <div className="tastio-restaurants-grid-wide">
             {restorantetFiltruar.map((rest) => (
               <Link
@@ -1145,6 +959,7 @@ export default function Restorantet() {
               </Link>
             ))}
           </div>
+          )}
         </div>
 
       </div>

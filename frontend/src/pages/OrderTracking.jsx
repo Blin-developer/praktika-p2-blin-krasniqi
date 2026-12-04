@@ -719,7 +719,7 @@ export default function NdjekjaPorosive() {
                       borderTop: '1px solid #f1f5f9',
                       paddingTop: '10px',
                     }}>
-                      <span>Shuma Totale {porosia.payment_method === 'card' ? '(Pagesë Online e Simuluar)' : (isDelivery ? '(Para në Dorëzim)' : '(Pagesë në Sportel)')}</span>
+                      <span>Shuma Totale {porosia.payment_method === 'card' ? '(Pagesë me Kartelë)' : (isDelivery ? '(Para në Dorëzim)' : '(Pagesë në Sportel)')}</span>
                       <span style={{ color: '#0066ff' }}>€{parseFloat(porosia.total_price).toFixed(2)}</span>
                     </div>
 
@@ -755,7 +755,7 @@ export default function NdjekjaPorosive() {
                       )}
                       {Number(porosia.payment?.refunded_amount || 0) > 0 && (
                         <div style={{ color: '#dc2626', fontWeight: 700, width: '100%' }}>
-                          Rimbursim i simuluar: €{Number(porosia.payment.refunded_amount).toFixed(2)}
+                          Rimbursim i miratuar: €{Number(porosia.payment.refunded_amount).toFixed(2)}
                         </div>
                       )}
                     </div>

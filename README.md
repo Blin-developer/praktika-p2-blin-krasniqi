@@ -1,106 +1,95 @@
-# Tastio — Platformë Profesionale për Porositjen e Ushqimit në Restorante
+# Tastio — Platformë Profesionale për Porositjen dhe Dërgesën e Ushqimit
 
 [![Projekti Akademik](https://img.shields.io/badge/Projekti%20Akademik-Praktika%20Profesionale%202026%2F27-blue.svg)](#)
-[![Teknologjitë](https://img.shields.io/badge/Stack-React%20%7C%20Laravel%20%7C%20MySQL%20%7C%20WebSockets-green.svg)](#)
+[![Teknologjitë](https://img.shields.io/badge/Stack-React%2019%20%7C%20Laravel%2011%20%7C%20MySQL%20%7C%20Sanctum-green.svg)](#)
 [![Dega](https://img.shields.io/badge/Dega%20Aktive-development-orange.svg)](#)
-[![Afati](https://img.shields.io/badge/Afati%20i%20Dorëzimit-6%20Dhjetor%202026-red.svg)](#)
 
-Një platformë e nivelit komercial për porositjen e ushqimit me shumë restorante dhe shumë degë, e frymëzuar nga aplikacionet moderne të porositjes si **Wolt Kosova**, e ndërtuar me **React SPA**, **Laravel 11 RESTful API** dhe një bazë të dhënash të rreptë relacionale **MySQL**.
+Platformë e plotë komerciale për porositjen dhe dërgesën e ushqimit me shumë restorante dhe shumë degë, e ndërtuar me **React 19 (Vite)**, **Laravel 11 RESTful API** dhe bazë të dhënash relacionale **MySQL**.
 
 ---
 
-## 📌 Informacione mbi Projektin
+## Informacione mbi Projektin
 
 - **Projekti:** Praktika Profesionale 2026/27 — Projekti 02
 - **Zhvilluesi:** Blin Krasniqi
 - **Repozitoriumi:** `praktika-p2-blin-krasniqi`
-- **Dega e Zhvillimit:** `development` (Rregull i rreptë: dega `main` mbetet e paprekur deri në dorëzimin përfundimtar)
-- **Plani i Zhvillimit:** 20 Ditë (10 Nëntor 2026 — 6 Dhjetor 2026, 23:59 Evropë/Prishtinë)
+- **Dega Aktive:** `development`
 
 ---
 
-## 🚀 Karakteristikat Kryesore të Platformës
+## Funksionalitetet Kryesore
 
-1. **Arkitekturë me Shumë Restorante (Multi-Tenant):** Menaxhim i pavarur i restoranteve me degë të veçanta, gjeolokacion në Prishtinë dhe orare pune javore.
-2. **Kontroll i Qasjes me Role (RBAC):** 5 role të dallueshme (Klient, Staf Kuzhine, Menaxher Dege, Pronar Restoranti, Super Administrator).
-3. **Motori Dinamik i Modifikuesve:** Grupe opsionesh (Zgjedhje e vetme/shumëfishtë, kufizime min/max, shtesa çmimesh në kohë reale).
-4. **Dritare Kohore për Marrje (Pickup Slots):** Rezervim i dritares kohore të marrjes me kapacitet maksimal për çdo 15 minuta (`max_orders_per_slot`).
-5. **Llogaritje e Sigurt e Çmimeve në Server:** Vërtetim 100% matematikor në backend i çmimeve bazë dhe të gjithë modifikuesve.
-6. **Makina e Gjendjes së Porosisë (State Machine):** Kalime atomike: `pending` → `confirmed` → `in_preparation` → `ready_for_pickup` → `completed` (ose `cancelled`).
-7. **Sistemi i Shfaqjes në Kuzhinë (KDS):** Rutim i porosive sipas stacioneve (Grill, Sallatë, Pije, Paketim) me kohëmatës përgatitjeje.
-8. **Pass Digjital me Kod QR:** Çelësa kriptografikë të sigurt të shfaqur si kod QR për verifikim të shpejtë në sportel gjatë marrjes.
-9. **Pagesë në Sportel (Pay-at-Pickup):** Pagesë me para në dorë ose me kartelë në terminalin POS gjatë marrjes së porosisë.
-10. **Sinkronizim në Kohë Reale:** Përditësime të menjëhershme të statusit të porosive me WebSockets pa rifreskuar faqen.
+1. **Katalogu & Kërkimi Publik:** Shfletimi i restoranteve dhe produkteve sipas qytetit (`Prishtinë`, `Tiranë`, `Prizren`, `Pejë`, `Ferizaj`, `Durrës`), kategorive të kuzhinës dhe disponueshmërisë në kohë reale.
+2. **Modifikuesit & Çmimet në Server:** Grupe opsionesh (`OptionGroup` / `OptionChoice`) me zgjedhje të detyrueshme dhe shtesa opsionale, me llogaritje të sigurt të çmimeve dhe tarifave të dërgesës në backend.
+3. **Shporta & Checkout:** Përditësim i sasive, heqje artikujsh, zgjedhje e mënyrës së pranimit (`delivery` / `pickup`), dritare kohore (`PickupSlot`), pagesë me para në dorë (`cash_on_delivery`) ose simulim pagese online (`online_card`).
+4. **Ndjekja e Porosive & Njoftimet:** Makina e gjendjes së porosisë (`pending` → `confirmed` → `in_preparation` → `ready_for_pickup` → `completed` / `cancelled`), kod QR për marrje në sportel dhe njoftime në aplikacion.
+5. **KDS (Kitchen Display System):** Panel kuzhine për stacionet e përgatitjes me prioritizim, bump/recall dhe përditësim statusi.
+6. **Moduli i Korrierëve:** Statusi Online/Offline, caktimi automatik/manual i dërgesave, pranimi/refuzimi, cikli i plotë i dorëzimit (`picked_up` → `heading_to_customer` → `delivered`), arkëtimi COD dhe pasqyra e fitimeve.
+7. **Paneli Financiar & Super Admin:** Transaksione, komisione, rimbursime (`refunds`), pagesa partnerësh (`payouts`), menaxhimi i zonave të dërgesës, orareve dhe kapacitetit.
 
 ---
 
-## 📁 Struktura e Repozitoriumit
+## Rolet e Sistemit (RBAC)
 
-```
-praktika-p2-blin-krasniqi/
-├── backend/            # Aplikacioni Laravel 11 RESTful API
-│   ├── app/            # Modelet, Kontrollorët, Shërbimet, Rregullat, Middleware
-│   ├── config/         # Konfigurimet e Aplikacionit, Autentifikimit dhe MySQL
-│   ├── database/       # Migrimet (23 tabela), Seeder-at dhe Fabrikat
-│   ├── routes/         # api.php, web.php, channels.php
-│   └── tests/          # Suita e Testeve Automatike (PHPUnit)
-├── frontend/           # Aplikacioni React SPA (Vite)
-│   ├── src/
-│   │   ├── components/ # Komponentët e ripërdorshëm UI dhe lexuesi QR
-│   │   ├── contexts/   # AuthContext dhe CartContext
-│   │   ├── pages/      # Ballina, Restorantet, Menytë, KDS, Porositë, Paneli Admin
-│   │   ├── routes/     # ProtectedRoute me mburoja sipas roleve
-│   │   └── services/   # Klienti Axios me interceptorë Bearer Token
-│   └── package.json
-├── docs/               # Dokumentacioni Inxhinierik i Sistemit
-│   ├── PROJECT_OVERVIEW.md     # Kërkesat e detajuara dhe specifikimi i moduleve
-│   ├── ARCHITECTURE.md         # Arkitektura e sistemit, rrjedha e të dhënave dhe API
-│   ├── DATABASE_DESIGN.md      # Skema relacionale me 21 entitete dhe diagrami ER
-│   ├── DEVELOPMENT_ROADMAP.md  # Plani 20-ditor i zhvillimit dhe synimet ditore
-│   └── DAILY_PROGRESS.md       # Regjistri ditor i ecurisë së zhvillimit
-├── .gitignore          # Përjashtimet e rrepta të Git (.env, vendor, node_modules)
-├── .env.example        # Shablloni i konfigurimit të mjedisit (MySQL)
-└── README.md           # Përmbledhja kryesore e projektit
-```
+| Roli | Qasja Kryesore |
+|---|---|
+| `customer` | Ballina (`/`), Katalogu (`/restorante`), Checkout (`/checkout`), Porositë (`/porosite`), Njoftimet (`/njoftimet`), Profili (`/cilesimet`) |
+| `kitchen_staff` | Ekrani i Kuzhinës (`/kds`) |
+| `branch_manager` / `owner` | Paneli i Menaxhimit (`/admin`), Operacionet e Degës (`/admin/operacionet`), KDS (`/kds`) |
+| `courier` | Paneli i Korrierit (`/korrieri`) |
+| `cashier` | Verifikimi i porosive me kod QR në sportel (`/api/v1/counter/verify-qr`) |
+| `super_admin` | Kontrolli i plotë i platformës, financat qendrore, komisionet, rimbursimet dhe pagesat (`/admin`) |
 
 ---
 
-## 🛠️ Teknologjitë e Përdorura
+## Teknologjitë e Përdorura
 
-| Shtresa | Teknologjia | Qëllimi |
-|---|---|---|
-| **Frontend** | React 18 / 19, Vite | Aplikacion i shpejtë dhe reaktiv (SPA) |
-| **Dizajni & Stili** | CSS Modern me variabla temash | Ndërfaqe komerciale e frymëzuar nga Wolt Kosova |
-| **Backend** | Laravel 11 (PHP 8.2+) | API e pastër dhe e fuqishme RESTful me shtresë shërbimesh |
-| **Autentifikimi** | Laravel Sanctum | Autentifikim me Bearer Token dhe politika sipas roleve |
-| **Baza e të Dhënave** | MySQL 8.0 / MariaDB (XAMPP) | Bazë relacionale me çelësa të huaj të rreptë dhe transaksione InnoDB |
-| **Kodi & Versionimi**| Git / GitHub | Rrjedhë pune me degën aktive `development` |
+- **Frontend:** React 19, Vite, React Router DOM, Axios, Lucide Icons, CSS modular me sistemin e dizajnit Tastio (`#FFFFFF`, `#18181B`, `#0066FF`, `#F5F5F5`, `#E5E7EB`).
+- **Backend:** Laravel 11 (PHP 8.2+), Laravel Sanctum, PHPUnit.
+- **Database:** MySQL 8.0 / MariaDB (porti lokal `3307` në konfigurimin e projektit).
 
 ---
 
-## ⚙️ Udhëzuesi i Nisjes Lokale
+## Udhëzuesi i Nisjes Lokale
 
 ### 1. Parakushtet
-- PHP 8.2 ose më i lartë
-- Composer 2.x
-- Node.js 18+ dhe npm
-- Shërbimi MySQL i nisur (p.sh. përmes XAMPP në portin 3306 ose 3307)
+- PHP 8.2+ dhe Composer 2.x
+- Node.js 18+ dhe `npm`
+- MySQL i nisur (p.sh. XAMPP në portin `3307`)
 
-### 2. Konfigurimi i Backend-it (Laravel)
+### 2. Backend (Laravel)
 ```bash
 cd backend
 composer install
 copy .env.example .env
 php artisan key:generate
-# Konfiguroni të dhënat e MySQL në skedarin .env
 php artisan migrate --seed
+php artisan db:seed --class=DeliveryCoverageSeeder --force
+php artisan db:seed --class=RestaurantAndProductCompletionSeeder --force
 php artisan serve
 ```
 
-### 3. Konfigurimi i Frontend-it (React)
+### 3. Frontend (React + Vite)
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-Hapni shfletuesin në adresën: `http://localhost:5173`
+Aplikacioni hapet në `http://localhost:5173`.
+
+### 4. Testimi & Ndërtimi për Prodhim
+```bash
+cd backend
+php artisan test
+
+cd ../frontend
+npm run build
+```
+
+---
+
+## Kufizimet & Shënimet e Prezantimit
+
+- **Pagesat Online:** Moduli i pagesave me kartelë përdor endpoint të simuluar (`/api/v1/payments/simulate`) për qëllime demonstruese pa procesor real bankar.
+- **Mbulimi Gjeografik:** Degët dhe zonat aktive të dërgesës janë të populluara kryesisht në **Prishtinë**, **Tiranë** dhe **Prizren**; qytetet e tjera në përzgjedhës shfaqin mesazhin përkatës kur nuk kanë degë aktive.
+- **Të Dhënat e Katalogut:** Produktet dhe restorantet janë të dhëna demonstruese të ruajtura në MySQL përmes seeder-ave zyrtarë.

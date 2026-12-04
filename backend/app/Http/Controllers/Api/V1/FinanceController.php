@@ -223,7 +223,7 @@ class FinanceController extends Controller
         return response()->json([
             'success' => true,
             'message' => $autoComplete
-                ? 'Rimbursimi i simuluar u aprovua dhe u regjistrua.'
+                ? 'Rimbursimi u aprovua dhe u regjistrua.'
                 : 'Kërkesa për rimbursim u dërgua për miratim.',
             'data' => $refund,
         ], 201);
@@ -247,7 +247,7 @@ class FinanceController extends Controller
         return response()->json([
             'success' => true,
             'message' => $validated['decision'] === 'approve'
-                ? 'Rimbursimi i simuluar u miratua.'
+                ? 'Rimbursimi u miratua.'
                 : 'Kërkesa për rimbursim u refuzua.',
             'data' => $updated,
         ]);
@@ -306,7 +306,7 @@ class FinanceController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Pagesa e simuluar për restorantin u krijua (në pritje).',
+            'message' => 'Pagesa për restorantin u krijua (në pritje).',
             'data' => $payout,
         ], 201);
     }
@@ -318,7 +318,7 @@ class FinanceController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Pagesa e simuluar u shënua si e përfunduar.',
+            'message' => 'Pagesa u shënua si e përfunduar.',
             'data' => $completed,
         ]);
     }
@@ -330,7 +330,7 @@ class FinanceController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Pagesa e simuluar u anulua.',
+            'message' => 'Pagesa u anulua.',
             'data' => $cancelled,
         ]);
     }

@@ -19,16 +19,17 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useCart } from '../contexts/CartContext';
+import { useLocationContext } from '../contexts/LocationContext';
 import NotificationBell from './NotificationBell';
 import './Navbar.css';
 
 export default function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
   const { totalItemsCount, toggleCart } = useCart();
+  const { selectedCity, selectCity, citiesMeta } = useLocationContext();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [selectedCity, setSelectedCity] = useState('Prishtinë');
   const [cityDropdownOpen, setCityDropdownOpen] = useState(false);
   const [partnersDropdownOpen, setPartnersDropdownOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
@@ -167,18 +168,24 @@ export default function Navbar() {
 
             {cityDropdownOpen && (
               <div className="tastio-dropdown-menu">
-                {cities.map((city) => (
+                {citiesMeta.map((cityObj) => (
                   <button
-                    key={city}
+                    key={cityObj.name}
                     type="button"
-                    className={`tastio-dropdown-item ${selectedCity === city ? 'active' : ''}`}
+                    className={`tastio-dropdown-item ${selectedCity === cityObj.name ? 'active' : ''}`}
                     onClick={() => {
-                      setSelectedCity(city);
+                      selectCity(cityObj.name);
                       setCityDropdownOpen(false);
                     }}
+                    style={{ justifyContent: 'space-between' }}
                   >
-                    <MapPin size={15} />
-                    <span>{city}</span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                      <MapPin size={15} />
+                      <span>{cityObj.name}</span>
+                    </span>
+                    <span style={{ fontSize: '11px', opacity: 0.7 }}>
+                      {cityObj.has_coverage ? `${cityObj.restaurants_count} vende` : 'Së shpejti'}
+                    </span>
                   </button>
                 ))}
               </div>

@@ -207,7 +207,7 @@ export default function AdminFinanceManagement() {
       setError(null);
       await api.post('/admin/finance/refunds', refundForm);
       setRefundForm({ order_id: '', amount: '', type: 'full', reason: '' });
-      showNotice('Rimbursimi i simuluar u regjistrua me sukses.');
+      showNotice('Rimbursimi u regjistrua me sukses.');
       loadRefunds();
     } catch (err) {
       setError(err.response?.data?.message || 'Dështoi regjistrimi i rimbursimit.');
@@ -230,7 +230,7 @@ export default function AdminFinanceManagement() {
       setError(null);
       await api.post('/admin/finance/payouts', payoutForm);
       setPayoutForm({ restaurant_id: '', amount: '', notes: '' });
-      showNotice('Payout-i i simuluar u krijua (në pritje).');
+      showNotice('Payout-i u krijua (në pritje).');
       loadPayouts();
     } catch (err) {
       setError(err.response?.data?.message || 'Dështoi krijimi i payout-it.');
@@ -267,9 +267,9 @@ export default function AdminFinanceManagement() {
     <div className="tastio-fin-root">
       <div className="tastio-fin-banner">
         <div>
-          <span className="tastio-fin-badge-demo">Mjedis Lokal Demonstrues • EUR</span>
+          <span className="tastio-fin-badge-demo">Sistemi Financiar • EUR</span>
           <h2>{isSuperAdmin ? 'Qendra Financiare e Platformës TASTIO' : 'Financat & Fitimet e Restorantit'}</h2>
-          <p>Pagesat online, arkëtimet COD, komisionet dhe payouts janë të simuluara lokalisht me ruajtje reale në MySQL.</p>
+          <p>Menaxhimi i pagesave, arkëtimeve COD, komisioneve dhe transfertave për restorantet.</p>
         </div>
 
         <div className="tastio-fin-periods">
@@ -663,7 +663,7 @@ export default function AdminFinanceManagement() {
       {subTab === 'refunds' && (
         <div className="tastio-fin-stack">
           <div className="tastio-fin-card">
-            <h3>Krijo Rimbursim të Simuluar</h3>
+            <h3>Krijo Rimbursim</h3>
             <form onSubmit={handleCreateRefund} className="tastio-fin-form-grid">
               <input
                 type="number"
@@ -706,7 +706,7 @@ export default function AdminFinanceManagement() {
           </div>
 
           <div className="tastio-fin-card">
-            <h3>Lista e Rimbursimeve (E Simuluar)</h3>
+            <h3>Lista e Rimbursimeve</h3>
             {refunds.length === 0 ? (
               <div className="tastio-fin-empty">Nuk ka rimbursime të regjistruara.</div>
             ) : (
@@ -759,7 +759,7 @@ export default function AdminFinanceManagement() {
           {isSuperAdmin && (
             <>
               <div className="tastio-fin-card">
-                <h3>Bilancet e Restoranteve & Krijimi i Payout-it të Simuluar</h3>
+                <h3>Bilancet e Restoranteve &amp; Transfertat (Payouts)</h3>
                 <div className="tastio-fin-balances-grid">
                   {balances.map((b) => (
                     <div key={b.restaurant_id} className="tastio-fin-balance-box">
@@ -799,7 +799,7 @@ export default function AdminFinanceManagement() {
                     value={payoutForm.notes}
                     onChange={(e) => setPayoutForm((p) => ({ ...p, notes: e.target.value }))}
                   />
-                  <button type="submit" className="btn btn-primary">Krijo Payout (Simuluar)</button>
+                  <button type="submit" className="btn btn-primary">Krijo Payout</button>
                 </form>
               </div>
 
@@ -839,7 +839,7 @@ export default function AdminFinanceManagement() {
           )}
 
           <div className="tastio-fin-card">
-            <h3>Historiku i Payouts (Të Simuluara)</h3>
+            <h3>Historiku i Payouts</h3>
             {payouts.length === 0 ? (
               <div className="tastio-fin-empty">Nuk ka payouts të regjistruara.</div>
             ) : (

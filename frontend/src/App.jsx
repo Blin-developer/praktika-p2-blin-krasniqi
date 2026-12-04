@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { CartProvider } from './contexts/CartContext';
 import { NotificationProvider } from './contexts/NotificationContext';
+import { LocationProvider } from './contexts/LocationContext';
 import ProtectedRoute from './routes/ProtectedRoute';
 
 // Faqet kryesore
@@ -39,11 +40,13 @@ import CartDrawer from './components/CartDrawer';
 export default function App() {
   return (
     <AuthProvider>
-      <NotificationProvider>
-        <CartProvider>
-          <AppLayout />
-        </CartProvider>
-      </NotificationProvider>
+      <LocationProvider>
+        <NotificationProvider>
+          <CartProvider>
+            <AppLayout />
+          </CartProvider>
+        </NotificationProvider>
+      </LocationProvider>
     </AuthProvider>
   );
 }

@@ -17,11 +17,15 @@ class UserAddress extends Model
         'building',
         'floor',
         'notes',
+        'latitude',
+        'longitude',
         'is_default',
     ];
 
     protected $casts = [
         'is_default' => 'boolean',
+        'latitude' => 'float',
+        'longitude' => 'float',
     ];
 
     public function user()
@@ -29,4 +33,3 @@ class UserAddress extends Model
         return $this->belongsTo(User::class);
     }
 }
-

@@ -25,7 +25,12 @@ class OptionChoice extends Model
 
     public function optionGroup()
     {
-        return $this->belongsTo(OptionGroup::class);
+        return $this->belongsTo(OptionGroup::class, 'option_group_id');
+    }
+
+    public function group()
+    {
+        return $this->optionGroup();
     }
 }
 

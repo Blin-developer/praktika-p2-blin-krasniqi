@@ -27,6 +27,8 @@ export default function Kyqja() {
         navigate('/admin', { replace: true });
       } else if (user.role === 'kitchen_staff') {
         navigate('/kds', { replace: true });
+      } else if (user.role === 'courier') {
+        navigate('/korrieri', { replace: true });
       } else {
         navigate('/', { replace: true });
       }
@@ -55,6 +57,8 @@ export default function Kyqja() {
         navigate('/admin');
       } else if (roli === 'kitchen_staff') {
         navigate('/kds');
+      } else if (roli === 'courier') {
+        navigate('/korrieri');
       } else {
         navigate('/');
       }

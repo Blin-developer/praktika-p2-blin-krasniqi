@@ -19,12 +19,14 @@ import {
 } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
 import { useAuth } from '../contexts/AuthContext';
+import { useLocationContext } from '../contexts/LocationContext';
 import api from '../services/api';
 import './Checkout.css';
 
 export default function Checkout() {
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
+  const { selectedCity, deliveryAddress } = useLocationContext();
   const {
     items,
     subtotal,
@@ -63,13 +65,17 @@ export default function Checkout() {
     customerEmail: user?.email || '',
     customerPhone: user?.phone || '',
     customerNote: '',
-    city: 'Prishtinë',
-    street: '',
+    city: deliveryAddress?.city || selectedCity || 'Prishtinë',
+    street: deliveryAddress?.street || '',
     building: '',
     floor: '',
     deliveryNotes: '',
     saveAddress: false,
     paymentMethod: 'cash_on_delivery',
+  });
+  const [coords, setCoords] = useState({
+    latitude: deliveryAddress?.latitude ?? null,
+    longitude: deliveryAddress?.longitude ?? null,
   });
 
   const [fieldErrors, setFieldErrors] = useState({});
@@ -205,12 +211,16 @@ export default function Checkout() {
   const handleSelectSavedAddress = (addr) => {
     setForm((prev) => ({
       ...prev,
-      city: addr.city || 'Prishtinë',
+      city: addr.city || selectedCity || 'Prishtinë',
       street: addr.street || '',
       building: addr.building || '',
       floor: addr.floor || '',
       deliveryNotes: addr.notes || '',
     }));
+    setCoords({
+      latitude: addr.latitude ?? null,
+      longitude: addr.longitude ?? null,
+    });
   };
 
   // ——— Validimi i plotë ———
@@ -268,7 +278,9 @@ export default function Checkout() {
 
     const payload = {
       branch_id: resolvedBranchId || null,
-      delivery_zone_id: selectedZone ? selectedZone.id : undefined,
+      delivery_zone_id: selectedZone ? selectedZone.id : (deliveryAddress?.zone?.id || undefined),
+      delivery_latitude: coords.latitude ?? undefined,
+      delivery_longitude: coords.longitude ?? undefined,
       order_type: 'delivery',
       fulfillment_type: fulfillmentType,
       scheduled_date: fulfillmentType === 'scheduled' ? selectedDate : undefined,
@@ -302,7 +314,7 @@ export default function Checkout() {
             outcome: simOutcome,
           });
         } catch (simErr) {
-          const simMsg = simErr.response?.data?.message || 'Pagesa e simuluar u refuzua.';
+          const simMsg = simErr.response?.data?.message || 'Pagesa nuk u realizua. Ju lutem provoni sërish ose zgjidhni para në dorë.';
           setGlobalError(`Porosia #${orderNumber} u regjistrua, por: ${simMsg}`);
           window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
