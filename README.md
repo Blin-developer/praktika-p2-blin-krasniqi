@@ -77,7 +77,22 @@ npm run dev
 ```
 Aplikacioni hapet në `http://localhost:5173`.
 
-### 4. Testimi & Ndërtimi për Prodhim
+### 4. Konfigurimi i Njoftimeve me Email (Gmail SMTP)
+Për dërgim real të njoftimeve me email (pa ruajtur kredenciale në Git), konfiguroni në `backend/.env`:
+```env
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_ENCRYPTION=tls
+MAIL_SCHEME=tls
+MAIL_USERNAME=emaili-juaj@gmail.com
+MAIL_PASSWORD=app-password-16-karaktere
+MAIL_FROM_ADDRESS=emaili-juaj@gmail.com
+MAIL_FROM_NAME="TASTIO"
+```
+> Përdorni një **Gmail App Password** (jo fjalëkalimin normal të llogarisë). Nëse SMTP nuk është konfiguruar, sistemi vazhdon funksionimin normal të porosive dhe njoftimeve brenda platformës.
+
+### 5. Testimi & Ndërtimi për Prodhim
 ```bash
 cd backend
 php artisan test

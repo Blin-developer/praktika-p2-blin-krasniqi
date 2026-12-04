@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Mail\CustomerOrderStatusMail;
+use App\Mail\RestaurantNewOrderMail;
 use App\Models\Branch;
 use App\Models\Courier;
 use App\Models\Delivery;
@@ -12,7 +14,11 @@ use App\Models\RestaurantPayout;
 use App\Models\StaffMembership;
 use App\Models\User;
 use App\Notifications\TastioSystemNotification;
+use Illuminate\Mail\Mailable;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class NotificationService
 {
@@ -143,6 +149,25 @@ class NotificationService
             actionUrl: "/admin?order={$order->id}",
             branchId: $order->branch_id,
         );
+
+        // 4. Email njoftim për restorantin (pronarin dhe menaxherët e degës)
+        $restaurantEmailRecipients = $branchRecipients->filter(
+            fn ($u) => in_array($u->role, ['owner', 'branch_manager'], true) && !empty($u->email)
+        );
+        $dashboardUrl = rtrim((string) config('app.url', 'http://localhost:5173'), '/') . "/admin?order={$order->id}";
+        foreach ($restaurantEmailRecipients as $recipient) {
+            $this->sendEmailSafely(
+                email: $recipient->email,
+                mailable: new RestaurantNewOrderMail(
+                    order: $order,
+                    branchName: $branchName,
+                    itemsCount: (int) $itemsCount,
+                    orderTypeLabel: $orderTypeLabel,
+                    dashboardUrl: $dashboardUrl,
+                ),
+                dedupKey: "order:{$order->id}:new_order:restaurant",
+            );
+        }
     }
 
     /**
@@ -207,6 +232,35 @@ class NotificationService
                     branchId: $order->branch_id,
                 );
             }
+        }
+
+        // Email për klientin për ngjarjet kryesore të porosisë
+        $customerEmail = $order->customer?->email ?? $order->customer_email;
+        if ($customerEmail && in_array($toStatus, ['confirmed', 'in_preparation', 'completed', 'cancelled'], true)) {
+            $emailInfo = match ($toStatus) {
+                'confirmed' => ['Porosia u pranua nga restoranti', "Porosia #{$orderNumber} u konfirmua nga {$branchName} dhe së shpejti do të nisë përgatitja."],
+                'in_preparation' => ['Porosia filloi përgatitjen', "Kuzhina e {$branchName} filloi përgatitjen e porosisë suaj #{$orderNumber}."],
+                'completed' => ['Porosia u dorëzua me sukses', "Porosia #{$orderNumber} u dorëzua me sukses. Ju bëftë mirë!"],
+                'cancelled' => ['Porosia u anulua', "Porosia #{$orderNumber} u anulua." . ($reason ? " Arsyeja: {$reason}" : '')],
+            };
+            $canonicalKey = match ($toStatus) {
+                'completed' => "order:{$order->id}:delivered:customer",
+                'cancelled' => "order:{$order->id}:cancelled:customer",
+                default => "order:{$order->id}:status:{$toStatus}:customer",
+            };
+            $trackingUrl = rtrim((string) config('app.url', 'http://localhost:5173'), '/') . "/porosite?order={$orderNumber}";
+
+            $this->sendEmailSafely(
+                email: $customerEmail,
+                mailable: new CustomerOrderStatusMail(
+                    order: $order,
+                    statusKey: $toStatus,
+                    headline: $emailInfo[0],
+                    statusMessage: $emailInfo[1],
+                    trackingUrl: $trackingUrl,
+                ),
+                dedupKey: $canonicalKey,
+            );
         }
 
         // 2. Anulimi: Njofto Kuzhinën, Menaxherët dhe Korrierin
@@ -394,6 +448,35 @@ class NotificationService
                     branchId: $delivery->branch_id,
                 );
             }
+        }
+
+        // Email për klientin kur porosia i dorëzohet korrierit, dorëzohet ose anulohet
+        $customerEmail = $order?->customer?->email ?? $order?->customer_email;
+        if ($order && $customerEmail && in_array($toStatus, ['picked_up', 'delivered', 'cancelled'], true)) {
+            $branchName = $delivery->branch?->name ?? 'Restoranti';
+            $emailInfo = match ($toStatus) {
+                'picked_up' => ['Porosia iu dorëzua korrierit', "Korrieri mori porosinë #{$orderNumber} nga {$branchName} dhe është rrugës drejt jush."],
+                'delivered' => ['Porosia u dorëzua me sukses', "Porosia #{$orderNumber} u dorëzua me sukses. Ju bëftë mirë!"],
+                'cancelled' => ['Porosia u anulua', "Dërgesa për porosinë #{$orderNumber} u anulua." . ($reason ? " Arsyeja: {$reason}" : '')],
+            };
+            $canonicalKey = match ($toStatus) {
+                'delivered' => "order:{$order->id}:delivered:customer",
+                'cancelled' => "order:{$order->id}:cancelled:customer",
+                default => "order:{$order->id}:picked_up:customer",
+            };
+            $trackingUrl = rtrim((string) config('app.url', 'http://localhost:5173'), '/') . "/porosite?order={$orderNumber}";
+
+            $this->sendEmailSafely(
+                email: $customerEmail,
+                mailable: new CustomerOrderStatusMail(
+                    order: $order,
+                    statusKey: $toStatus,
+                    headline: $emailInfo[0],
+                    statusMessage: $emailInfo[1],
+                    trackingUrl: $trackingUrl,
+                ),
+                dedupKey: $canonicalKey,
+            );
         }
 
         // 2. Njoftime për Adminin & Menaxherin e Degës kur ka problem me dërgesën
@@ -674,6 +757,52 @@ class NotificationService
                 payload: ['adjustment_id' => $adjustment->id, 'reference' => $adjustment->reference],
                 actionUrl: "/korrieri",
             );
+        }
+    }
+
+    /**
+     * Dërgon email në mënyrë të sigurt me deduplikim dhe pa bllokuar rrjedhën e porosisë nëse SMTP dështon.
+     */
+    protected function sendEmailSafely(?string $email, Mailable $mailable, string $dedupKey): void
+    {
+        if (!$email || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return;
+        }
+
+        $mailer = (string) config('mail.default', '');
+        if ($mailer === '') {
+            return;
+        }
+
+        // Nëse është konfiguruar SMTP por mungojnë kredencialet (përveç localhost/Mailpit), mos dështo
+        if ($mailer === 'smtp') {
+            $host = (string) config('mail.mailers.smtp.host', '');
+            $username = config('mail.mailers.smtp.username');
+            $isLocalTestHost = in_array($host, ['127.0.0.1', 'localhost', 'mailpit'], true);
+            if (!$isLocalTestHost && empty($username) && !app()->runningUnitTests()) {
+                Log::info('Tastio email skipped: SMTP credentials not configured.', ['dedup_key' => $dedupKey]);
+                return;
+            }
+        }
+
+        $cacheKey = 'tastio_mail_sent:' . sha1($dedupKey . ':' . mb_strtolower($email));
+        if (!Cache::add($cacheKey, true, now()->addDays(7))) {
+            return;
+        }
+
+        try {
+            $pending = Mail::to($email);
+            if (config('queue.default', 'sync') !== 'sync') {
+                $pending->queue($mailable);
+            } else {
+                $pending->send($mailable);
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Tastio email dispatch failed without blocking order flow.', [
+                'email' => $email,
+                'dedup_key' => $dedupKey,
+                'error' => $e->getMessage(),
+            ]);
         }
     }
 }
