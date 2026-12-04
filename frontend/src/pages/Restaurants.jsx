@@ -24,6 +24,7 @@ export default function Restorantet() {
   const [searchParams, setSearchParams] = useSearchParams();
   const kategoriaNgaUrl = searchParams.get('kategoria') || searchParams.get('category') || 'all';
   const adresaNgaUrl = searchParams.get('adresa') || '';
+  const ofertaNgaUrl = searchParams.get('oferta') || '';
   const { selectedCity, deliveryAddress } = useLocationContext();
 
   const [kategoriaAktive, setKategoriaAktive] = useState(kategoriaNgaUrl);
@@ -248,7 +249,13 @@ export default function Restorantet() {
       const isAvailable = prod.is_available !== false;
       const perputhetDisponueshmeria = !onlyAvailable || isAvailable;
 
-      return perputhetKategoria && perputhetKerko && perputhetDisponueshmeria;
+      const hasRealDiscount = Boolean(
+        (prod.discount_price && parseFloat(prod.discount_price) < prod.cmimi) ||
+        (prod.discount_percent && parseFloat(prod.discount_percent) > 0)
+      );
+      const perputhetOferta = ofertaNgaUrl !== 'zbritje' || hasRealDiscount;
+
+      return perputhetKategoria && perputhetKerko && perputhetDisponueshmeria && perputhetOferta;
     });
 
     if (sortBy === 'price_asc') {
@@ -261,7 +268,7 @@ export default function Restorantet() {
       return [...filtered].sort((a, b) => (b.vleresimi || 0) - (a.vleresimi || 0));
     }
     return filtered;
-  }, [teGjithaProduktet, kategoriaAktive, kerkoTekst, onlyAvailable, sortBy]);
+  }, [teGjithaProduktet, kategoriaAktive, kerkoTekst, onlyAvailable, sortBy, ofertaNgaUrl]);
 
   // Seksioni i pjatave më të njohura (kur shfaqet katalogu i plotë pa kërkim)
   const produktetPopullore = useMemo(() => {
@@ -549,6 +556,16 @@ export default function Restorantet() {
             ========================================================== */}
         <div className="tastio-catalog-toolbar">
           <div className="tastio-catalog-results-info">
+            {ofertaNgaUrl === 'zbritje' && (
+              <span style={{ marginRight: '10px', color: '#0066ff', fontWeight: 600 }}>
+                Filtri: Produkte me zbritje •
+              </span>
+            )}
+            {ofertaNgaUrl === 'dergesa' && (
+              <span style={{ marginRight: '10px', color: '#0066ff', fontWeight: 600 }}>
+                Marrje vetë (Pickup): 0.00 € • Dërgesa në {selectedCity} •
+              </span>
+            )}
             {adresaNgaUrl && (
               <span style={{ marginRight: '10px', color: '#0066ff' }}>
                 Adresa: <strong>{adresaNgaUrl}</strong> •
@@ -674,8 +691,16 @@ export default function Restorantet() {
           {produktetFiltruar.length === 0 ? (
             <div className="tastio-empty-catalog">
               <UtensilsCrossed size={32} color="#71717a" />
-              <h3>Nuk u gjet asnjë produkt për këtë kërkim</h3>
-              <p>Provoni të zgjidhni një kategori tjetër ose pastroni tekstin e kërkimit.</p>
+              <h3>
+                {ofertaNgaUrl === 'zbritje'
+                  ? 'Aktualisht nuk ka produkte me zbritje aktive'
+                  : 'Nuk u gjet asnjë produkt për këtë kërkim'}
+              </h3>
+              <p>
+                {ofertaNgaUrl === 'zbritje'
+                  ? 'Zbritjet shfaqen automatikisht sapo restorantet partnere të aktivizojnë çmime promocionale. Ndërkohë, mund të shfletoni të gjithë katalogun ose të zgjidhni marrjen vetë me 0 € tarifë.'
+                  : 'Provoni të zgjidhni një kategori tjetër ose pastroni tekstin e kërkimit.'}
+              </p>
               <button
                 type="button"
                 onClick={() => { setKategoriaAktive('all'); setKerkoTekst(''); setSortBy('recommended'); setSearchParams({}); }}
