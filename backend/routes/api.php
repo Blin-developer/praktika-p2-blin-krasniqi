@@ -407,7 +407,7 @@ Route::prefix('v1')->group(function () {
     });
 
     // Faza 6 & 8: Rrugët e Mbrojtura të Korrierit
-    Route::middleware(['auth:sanctum', 'role:courier'])->prefix('courier')->group(function () {
+    Route::middleware(['auth:sanctum', 'role:courier,super_admin'])->prefix('courier')->group(function () {
         Route::get('/dashboard', [CourierController::class, 'dashboard']);
         Route::get('/sync', [CourierController::class, 'sync']);
         Route::patch('/availability', [CourierController::class, 'updateAvailability']);

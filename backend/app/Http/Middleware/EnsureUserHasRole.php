@@ -25,6 +25,11 @@ class EnsureUserHasRole
             ], Response::HTTP_UNAUTHORIZED);
         }
 
+        // Super Admin ka qasje globale në të gjitha modulet e sistemit
+        if ($user->role === 'super_admin') {
+            return $next($request);
+        }
+
         if (!in_array($user->role, $roles, true)) {
             return response()->json([
                 'mesazh' => 'Qasja e ndaluar. Nuk keni leje të mjaftueshme për të hyrë në këtë burim.',

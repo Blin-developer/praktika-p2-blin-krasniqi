@@ -360,11 +360,20 @@ class FinanceController extends Controller
     public function courierEarnings(Request $request)
     {
         $user = $request->user();
-        if (!$user->courier) {
+        $courier = $user->courier;
+
+        if (!$courier && $user->role === 'super_admin') {
+            $courier = \App\Models\Courier::firstOrCreate(
+                ['user_id' => $user->id],
+                ['vehicle_type' => 'scooter', 'availability_status' => 'offline', 'is_active' => true]
+            );
+        }
+
+        if (!$courier) {
             return response()->json(['success' => false, 'message' => 'Profili i korrierit nuk u gjet.'], 404);
         }
 
-        $data = $this->financialService->getCourierEarningsDashboard($user->courier->id);
+        $data = $this->financialService->getCourierEarningsDashboard($courier->id);
 
         return response()->json([
             'success' => true,

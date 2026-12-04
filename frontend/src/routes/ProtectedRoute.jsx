@@ -13,7 +13,9 @@ export default function ProtectedRoute({ allowedRoles = [] }) {
     return <Navigate to="/login" replace />;
   }
 
-  if (allowedRoles.length > 0 && user && !allowedRoles.includes(user.role)) {
+  const isSuperAdmin = user?.role === 'super_admin';
+
+  if (allowedRoles.length > 0 && user && !isSuperAdmin && !allowedRoles.includes(user.role)) {
     return <Navigate to="/unauthorized" replace />;
   }
 

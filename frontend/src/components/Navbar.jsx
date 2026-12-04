@@ -350,8 +350,8 @@ export default function Navbar() {
 
               {userDropdownOpen && (
                 <div className="tastio-dropdown-menu right-aligned tastio-user-dropdown" role="menu">
-                  {/* 1. Porositë e Mia */}
-                  {user?.role === 'courier' && (
+                  {/* 1. Paneli i Korrierit & Porositë e Mia */}
+                  {(user?.role === 'courier' || isAdmin) && (
                     <Link
                       to="/korrieri"
                       className="tastio-dropdown-item tastio-user-dropdown-item"
@@ -572,7 +572,21 @@ export default function Navbar() {
                   </span>
                 </div>
 
-                {/* 1. Porositë e Mia */}
+                {/* 1. Paneli i Korrierit & Porositë e Mia */}
+                {(user?.role === 'courier' || isAdmin) && (
+                  <Link
+                    to="/korrieri"
+                    className="tastio-mobile-nav-link"
+                    style={{ color: '#00c2e8' }}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <Truck size={16} />
+                      <span>Paneli i Korrierit</span>
+                    </span>
+                  </Link>
+                )}
+
                 <Link
                   to="/porosite"
                   className="tastio-mobile-nav-link"
