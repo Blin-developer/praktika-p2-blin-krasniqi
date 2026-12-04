@@ -774,7 +774,7 @@ class NotificationService
             return;
         }
 
-        // Nëse është konfiguruar SMTP por mungojnë kredencialet (përveç localhost/Mailpit), mos dështo
+        // Nëse është konfiguruar SMTP real, mos dërgo në domene demonstruese (.tastio.com / .local / example.com)
         if ($mailer === 'smtp') {
             $host = (string) config('mail.mailers.smtp.host', '');
             $username = config('mail.mailers.smtp.username');
@@ -782,6 +782,12 @@ class NotificationService
             if (!$isLocalTestHost && empty($username) && !app()->runningUnitTests()) {
                 Log::info('Tastio email skipped: SMTP credentials not configured.', ['dedup_key' => $dedupKey]);
                 return;
+            }
+            if (!$isLocalTestHost && !app()->runningUnitTests()) {
+                $domain = mb_strtolower((string) substr(strrchr($email, '@') ?: '', 1));
+                if (in_array($domain, ['tastio.com', 'tastio.local', 'example.com', 'example.org'], true)) {
+                    return;
+                }
             }
         }
 
