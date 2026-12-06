@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Store, TrendingUp, Users, ShieldCheck, ArrowRight, CheckCircle2 } from 'lucide-react';
+import api from '../services/api';
 import './PartnerPages.css';
 
 export default function PartnerRestaurant() {
@@ -16,16 +17,34 @@ export default function PartnerRestaurant() {
 
   const [derguar, setDerguar] = useState(false);
   const [dukeNgarkuar, setDukeNgarkuar] = useState(false);
+  const [gabim, setGabim] = useState(null);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setGabim(null);
     setDukeNgarkuar(true);
 
-    // Simulim i ruajtjes së aplikimit me feedback real
-    setTimeout(() => {
-      setDukeNgarkuar(false);
+    try {
+      await api.post('/public/partner-applications', {
+        restaurant_name: formData.restaurantName,
+        owner_name: formData.ownerName,
+        email: formData.email,
+        phone: formData.phone,
+        city: formData.city,
+        cuisine: formData.cuisine,
+        address: formData.address,
+        notes: formData.notes,
+      });
       setDerguar(true);
-    }, 800);
+    } catch (err) {
+      const msg =
+        err.response?.data?.message ||
+        Object.values(err.response?.data?.errors || {})?.[0]?.[0] ||
+        'Ndodhi një gabim gjatë dërgimit të aplikimit. Ju lutem provoni sërish.';
+      setGabim(msg);
+    } finally {
+      setDukeNgarkuar(false);
+    }
   };
 
   return (
@@ -215,6 +234,12 @@ export default function PartnerRestaurant() {
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                   />
                 </div>
+
+                {gabim && (
+                  <div style={{ marginBottom: '14px', padding: '12px 14px', borderRadius: '10px', background: '#fef2f2', border: '1px solid #fecaca', color: '#b91c1c', fontSize: '13.5px', fontWeight: 600 }}>
+                    {gabim}
+                  </div>
+                )}
 
                 <button
                   type="submit"

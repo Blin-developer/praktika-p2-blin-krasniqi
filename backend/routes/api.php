@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AdminApplicationsController;
 use App\Http\Controllers\Api\V1\AdminDeliveryController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BranchController;
@@ -11,6 +12,7 @@ use App\Http\Controllers\Api\V1\LocationController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\OrderController;
 use App\Http\Controllers\Api\V1\PaymentController;
+use App\Http\Controllers\Api\V1\PublicApplicationController;
 use App\Http\Controllers\Api\V1\RestaurantController;
 use App\Http\Controllers\Api\V1\RestaurantOperationsController;
 use App\Models\Branch;
@@ -221,6 +223,15 @@ Route::prefix('v1')->group(function () {
 
             return response()->json(['data' => $branch]);
         });
+
+        // Aplikimet publike (Partner Restoranti, Korrier, Biznese, Karriera)
+        Route::middleware('throttle:10,1')->group(function () {
+            Route::post('/partner-applications', [PublicApplicationController::class, 'storePartnerApplication']);
+            Route::post('/courier-applications', [PublicApplicationController::class, 'storeCourierApplication']);
+            Route::post('/business-inquiries', [PublicApplicationController::class, 'storeBusinessInquiry']);
+            Route::post('/careers/apply', [PublicApplicationController::class, 'storeJobApplication']);
+        });
+        Route::get('/careers', [PublicApplicationController::class, 'listCareers']);
     });
 
     // Qasje publike dhe e shpejtë për statusin e degës dhe oraret e disponueshme
@@ -404,6 +415,19 @@ Route::prefix('v1')->group(function () {
         Route::post('/payouts/{id}/complete', [FinanceController::class, 'completePayout']);
         Route::post('/payouts/{id}/cancel', [FinanceController::class, 'cancelPayout']);
         Route::post('/adjustments', [FinanceController::class, 'storeAdjustment']);
+    });
+
+    // Menaxhimi i Aplikimeve & Karrierës (Vetëm Super Admin)
+    Route::middleware(['auth:sanctum', 'role:super_admin'])->prefix('admin')->group(function () {
+        Route::get('/applications', [AdminApplicationsController::class, 'index']);
+        Route::patch('/applications/partner/{id}', [AdminApplicationsController::class, 'updatePartnerStatus']);
+        Route::patch('/applications/courier/{id}', [AdminApplicationsController::class, 'updateCourierStatus']);
+        Route::patch('/applications/business/{id}', [AdminApplicationsController::class, 'updateBusinessStatus']);
+        Route::patch('/applications/job/{id}', [AdminApplicationsController::class, 'updateJobApplicationStatus']);
+
+        Route::post('/careers', [AdminApplicationsController::class, 'storeCareer']);
+        Route::put('/careers/{id}', [AdminApplicationsController::class, 'updateCareer']);
+        Route::delete('/careers/{id}', [AdminApplicationsController::class, 'destroyCareer']);
     });
 
     // Faza 6 & 8: Rrugët e Mbrojtura të Korrierit

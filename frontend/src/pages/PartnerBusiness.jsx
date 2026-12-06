@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Building2, Receipt, Users, Award, ArrowRight, CheckCircle2 } from 'lucide-react';
+import api from '../services/api';
 import './PartnerPages.css';
 
 export default function PartnerBusiness() {
@@ -16,14 +17,34 @@ export default function PartnerBusiness() {
 
   const [derguar, setDerguar] = useState(false);
   const [dukeNgarkuar, setDukeNgarkuar] = useState(false);
+  const [gabim, setGabim] = useState(null);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setGabim(null);
     setDukeNgarkuar(true);
-    setTimeout(() => {
-      setDukeNgarkuar(false);
+
+    try {
+      await api.post('/public/business-inquiries', {
+        company_name: formData.companyName,
+        contact_name: formData.contactName,
+        work_email: formData.workEmail,
+        phone: formData.phone,
+        employee_count: formData.employeeCount,
+        service_type: formData.serviceType,
+        city: formData.city,
+        message: formData.message,
+      });
       setDerguar(true);
-    }, 800);
+    } catch (err) {
+      const msg =
+        err.response?.data?.message ||
+        Object.values(err.response?.data?.errors || {})?.[0]?.[0] ||
+        'Ndodhi një gabim gjatë dërgimit të kërkesës.';
+      setGabim(msg);
+    } finally {
+      setDukeNgarkuar(false);
+    }
   };
 
   return (
@@ -234,6 +255,12 @@ export default function PartnerBusiness() {
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     />
                   </div>
+
+                  {gabim && (
+                    <div style={{ marginBottom: '14px', padding: '12px 14px', borderRadius: '10px', background: '#fef2f2', border: '1px solid #fecaca', color: '#b91c1c', fontSize: '13.5px', fontWeight: 600 }}>
+                      {gabim}
+                    </div>
+                  )}
 
                   <button
                     type="submit"

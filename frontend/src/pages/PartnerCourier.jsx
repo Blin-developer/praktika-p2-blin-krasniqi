@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Truck, Clock, DollarSign, Smartphone, ArrowRight, CheckCircle2 } from 'lucide-react';
+import api from '../services/api';
 import './PartnerPages.css';
 
 export default function PartnerCourier() {
@@ -15,15 +16,33 @@ export default function PartnerCourier() {
 
   const [derguar, setDerguar] = useState(false);
   const [dukeNgarkuar, setDukeNgarkuar] = useState(false);
+  const [gabim, setGabim] = useState(null);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setGabim(null);
     setDukeNgarkuar(true);
 
-    setTimeout(() => {
-      setDukeNgarkuar(false);
+    try {
+      await api.post('/public/courier-applications', {
+        full_name: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        city: formData.city,
+        vehicle: formData.vehicle,
+        has_experience: formData.hasExperience,
+        availability: formData.availability,
+      });
       setDerguar(true);
-    }, 800);
+    } catch (err) {
+      const msg =
+        err.response?.data?.message ||
+        Object.values(err.response?.data?.errors || {})?.[0]?.[0] ||
+        'Ndodhi një gabim gjatë dërgimit të aplikimit.';
+      setGabim(msg);
+    } finally {
+      setDukeNgarkuar(false);
+    }
   };
 
   return (
@@ -199,6 +218,12 @@ export default function PartnerCourier() {
                     <option value="Jo">Jo, kjo është hera ime e parë (kërkoj trajnim)</option>
                   </select>
                 </div>
+
+                {gabim && (
+                  <div style={{ marginBottom: '14px', padding: '12px 14px', borderRadius: '10px', background: '#fef2f2', border: '1px solid #fecaca', color: '#b91c1c', fontSize: '13.5px', fontWeight: 600 }}>
+                    {gabim}
+                  </div>
+                )}
 
                 <button
                   type="submit"

@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Briefcase, MapPin, Clock, ArrowRight, CheckCircle2, ChevronRight, Sparkles, Shield, HeartHandshake } from 'lucide-react';
+import api from '../services/api';
 import './PartnerPages.css';
 
 export default function Careers() {
@@ -15,83 +16,74 @@ export default function Careers() {
 
   const [derguar, setDerguar] = useState(false);
   const [dukeNgarkuar, setDukeNgarkuar] = useState(false);
+  const [gabim, setGabim] = useState(null);
   const [selectedJob, setSelectedJob] = useState(null);
+  const [jobs, setJobs] = useState([]);
+  const [jobsLoading, setJobsLoading] = useState(true);
 
-  const jobs = [
-    {
-      id: 'dev-fullstack',
-      title: 'Zhvillues Softueri Full-Stack (React & Node.js)',
-      department: 'Inxhinieri & Teknologji',
-      location: 'Prishtinë (Hibrid)',
-      type: 'Orar i plotë',
-      description: 'Dizajnoni, zhvilloni dhe optimizoni komponentët kryesorë të platformës Tastio, nga frontend-i interaktiv deri te shërbimet e shpejta të backend-it.',
-      requirements: [
-        'Përvojë 2+ vjet me React, JavaScript modern dhe Node.js / Express',
-        'Njohuri të thella në REST API, caching dhe arkitekturë modulare',
-        'Fokus i lartë në performancë, UI të pastër dhe përvojë të përdoruesit',
-        'Njohuri të mira të Git dhe metodologjive Agile'
-      ]
-    },
-    {
-      id: 'ops-manager',
-      title: 'Menaxher i Operacioneve të Shpërndarjes',
-      department: 'Operacione & Logjistikë',
-      location: 'Prishtinë',
-      type: 'Orar i plotë',
-      description: 'Mbikëqyrja dhe optimizimi i operacioneve ditore të rrjetit të korrierëve për të garantuar kohë rekord të dërgesave dhe cilësi maksimale të shërbimit.',
-      requirements: [
-        'Përvojë e dëshmuar në menaxhim operaçõesh ose logjistikë',
-        'Aftësi analitike për interpretimin e të dhënave operative',
-        'Aftësi të shkëlqyera të zgjidhjes së krizave dhe komunikim me njerëzit',
-        'Patentë shoferi kategoria B'
-      ]
-    },
-    {
-      id: 'partner-manager',
-      title: 'Menaxher i Marrëdhënieve me Restorantet (Account Manager)',
-      department: 'Partneritete & Shitje',
-      location: 'Prishtinë / Terren',
-      type: 'Orar i plotë',
-      description: 'Zgjerimi i rrjetit të restoranteve partnere, trajnimi i stafit të restoranteve dhe këshillimi për rritjen e performancës së tyre në Tastio.',
-      requirements: [
-        'Përvojë në shitje B2B ose menaxhim llogarish biznesi',
-        'Njohuri të shkëlqyera të sektorit të gastronomisë në Kosovë',
-        'Aftësi të spikatura negociuese dhe prezantuese',
-        'Qasje proaktive dhe orientim drejt rezultateve'
-      ]
-    },
-    {
-      id: 'customer-support',
-      title: 'Specialist i Mbështetjes së Klientit & Operacioneve',
-      department: 'Kujdesi ndaj Klientit',
-      location: 'Prishtinë',
-      type: 'Turne fleksibël',
-      description: 'Ofroni ndihmë të menjëhershme dhe të sjellshme për konsumatorët, korrierët dhe restorantet gjatë rrjedhës së porosive ditore.',
-      requirements: [
-        'Aftësi të shkëlqyera komunikimi me shkrim dhe me gojë në gjuhën shqipe',
-        'Qetësi dhe empati në trajtimin e kërkesave të klientëve',
-        'Shkathtësi në përdorimin e mjeteve digjitale dhe chat-it mbështetës',
-        'Gatishmëri për punë në orare të ndryshme (përfshirë fundjavat)'
-      ]
+  useEffect(() => {
+    let mounted = true;
+    async function loadJobs() {
+      try {
+        const res = await api.get('/public/careers');
+        const list = (Array.isArray(res.data?.data) ? res.data.data : []).map((j) => ({
+          ...j,
+          type: j.employment_type || j.type || 'Orar i plotë',
+          requirements: Array.isArray(j.requirements) ? j.requirements : [],
+        }));
+        if (mounted) {
+          setJobs(list);
+          if (list.length > 0) {
+            setFormData((prev) => ({ ...prev, position: list[0].title, jobOpeningId: list[0].id }));
+          }
+        }
+      } catch {
+        if (mounted) setJobs([]);
+      } finally {
+        if (mounted) setJobsLoading(false);
+      }
     }
-  ];
+    loadJobs();
+    return () => { mounted = false; };
+  }, []);
 
-  const handleSelectJob = (jobTitle) => {
-    setFormData((prev) => ({ ...prev, position: jobTitle }));
+  const handleSelectJob = (jobTitle, jobId = null) => {
+    setFormData((prev) => ({ ...prev, position: jobTitle, jobOpeningId: jobId }));
+    setDerguar(false);
+    setGabim(null);
     const formEl = document.getElementById('apliko-pune');
     if (formEl) {
       formEl.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setGabim(null);
     setDukeNgarkuar(true);
 
-    setTimeout(() => {
-      setDukeNgarkuar(false);
+    try {
+      const matched = jobs.find((j) => j.title === formData.position);
+      await api.post('/public/careers/apply', {
+        job_opening_id: matched?.id || formData.jobOpeningId || null,
+        position_title: formData.position,
+        full_name: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        city: formData.city,
+        linkedin_or_cv_url: formData.linkedinOrCvUrl || null,
+        message: formData.message,
+      });
       setDerguar(true);
-    }, 800);
+    } catch (err) {
+      const msg =
+        err.response?.data?.message ||
+        Object.values(err.response?.data?.errors || {})?.[0]?.[0] ||
+        'Ndodhi një gabim gjatë dërgimit të aplikimit.';
+      setGabim(msg);
+    } finally {
+      setDukeNgarkuar(false);
+    }
   };
 
   return (
@@ -170,7 +162,13 @@ export default function Careers() {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '960px', margin: '0 auto' }}>
-            {jobs.map((job) => (
+            {jobsLoading ? (
+              <div style={{ textAlign: 'center', padding: '32px', color: '#64748b' }}>Duke ngarkuar pozitat e hapura...</div>
+            ) : jobs.length === 0 ? (
+              <div style={{ textAlign: 'center', padding: '32px', background: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', color: '#64748b' }}>
+                Aktualisht nuk ka pozita të hapura.
+              </div>
+            ) : jobs.map((job) => (
               <div
                 key={job.id}
                 style={{
@@ -382,6 +380,12 @@ export default function Careers() {
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     />
                   </div>
+
+                  {gabim && (
+                    <div style={{ marginBottom: '14px', padding: '12px 14px', borderRadius: '10px', background: '#fef2f2', border: '1px solid #fecaca', color: '#b91c1c', fontSize: '13.5px', fontWeight: 600 }}>
+                      {gabim}
+                    </div>
+                  )}
 
                   <button
                     type="submit"

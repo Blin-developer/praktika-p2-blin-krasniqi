@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Mail\ApplicationNotificationMail;
 use App\Mail\CustomerOrderStatusMail;
 use App\Mail\RestaurantNewOrderMail;
 use App\Models\Branch;
@@ -810,5 +811,80 @@ class NotificationService
                 'error' => $e->getMessage(),
             ]);
         }
+    }
+
+    /**
+     * Dërgon email konfirmimi te aplikuesi dhe njofton Super Admin-in për aplikim të ri.
+     */
+    public function notifyApplicationReceived(
+        string $badgeLabel,
+        string $applicantEmail,
+        string $applicantTitle,
+        string $applicantBody,
+        array $details,
+        string $adminTitle,
+        string $adminMessage,
+        string $dedupKey,
+    ): void {
+        $this->sendEmailSafely(
+            email: $applicantEmail,
+            mailable: new ApplicationNotificationMail(
+                badgeLabel: $badgeLabel,
+                headline: $applicantTitle,
+                bodyMessage: $applicantBody,
+                details: $details,
+            ),
+            dedupKey: "{$dedupKey}:applicant",
+        );
+
+        $superAdmins = User::where('role', 'super_admin')->where('is_active', true)->get();
+        $this->sendToUsers(
+            users: $superAdmins,
+            title: $adminTitle,
+            message: $adminMessage,
+            type: 'admin_application',
+            eventKey: "{$dedupKey}:admin_notif",
+            payload: $details,
+            actionUrl: '/admin?tab=applications',
+        );
+
+        $adminPanelUrl = rtrim((string) config('app.url', 'http://localhost:5173'), '/') . '/admin?tab=applications';
+        foreach ($superAdmins as $admin) {
+            $this->sendEmailSafely(
+                email: $admin->email,
+                mailable: new ApplicationNotificationMail(
+                    badgeLabel: 'Super Admin',
+                    headline: $adminTitle,
+                    bodyMessage: $adminMessage,
+                    details: $details,
+                    ctaUrl: $adminPanelUrl,
+                    ctaLabel: 'Shqyrto në Panel',
+                ),
+                dedupKey: "{$dedupKey}:admin_mail",
+            );
+        }
+    }
+
+    /**
+     * Dërgon email vendimi (aprovim/refuzim/kontaktim) te aplikuesi.
+     */
+    public function notifyApplicationDecision(
+        string $badgeLabel,
+        string $applicantEmail,
+        string $headline,
+        string $bodyMessage,
+        array $details,
+        string $dedupKey,
+    ): void {
+        $this->sendEmailSafely(
+            email: $applicantEmail,
+            mailable: new ApplicationNotificationMail(
+                badgeLabel: $badgeLabel,
+                headline: $headline,
+                bodyMessage: $bodyMessage,
+                details: $details,
+            ),
+            dedupKey: $dedupKey,
+        );
     }
 }

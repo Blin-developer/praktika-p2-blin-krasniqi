@@ -25,11 +25,13 @@ import { useAuth } from '../contexts/AuthContext';
 import RestaurantOperations from './RestaurantOperations';
 import AdminDeliveryManagement from '../components/AdminDeliveryManagement';
 import AdminFinanceManagement from '../components/AdminFinanceManagement';
+import AdminApplicationsManagement from '../components/AdminApplicationsManagement';
 import DashboardLayout from '../components/DashboardLayout';
 
 export default function PaneliAdministrimit() {
   const { user } = useAuth();
-  const initialTab = new URLSearchParams(window.location.search).get('tab') === 'finance' ? 'financat' : 'porosite';
+  const urlTab = new URLSearchParams(window.location.search).get('tab');
+  const initialTab = urlTab === 'finance' ? 'financat' : (urlTab === 'applications' && user?.role === 'super_admin' ? 'aplikimet' : 'porosite');
   const [paneliAktiv, setPaneliAktiv] = useState(initialTab); // 'porosite' | 'dergesat' | 'operacionet' | 'financat'
   const [metrikat, setMetrikat] = useState(null);
   const [metrikatLoading, setMetrikatLoading] = useState(true);
@@ -321,6 +323,30 @@ export default function PaneliAdministrimit() {
           >
             <Wallet size={16} /> Financat & Pagesat (Faza 8)
           </button>
+
+          {user?.role === 'super_admin' && (
+            <button
+              type="button"
+              onClick={() => setPaneliAktiv('aplikimet')}
+              style={{
+                padding: '10px 22px',
+                borderRadius: '8px',
+                border: 'none',
+                fontSize: '13.5px',
+                fontWeight: 800,
+                cursor: 'pointer',
+                backgroundColor: paneliAktiv === 'aplikimet' ? '#ffffff' : 'transparent',
+                color: paneliAktiv === 'aplikimet' ? '#0066ff' : '#64748b',
+                boxShadow: paneliAktiv === 'aplikimet' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                transition: 'all 0.15s ease'
+              }}
+            >
+              <Users size={16} /> Aplikimet &amp; Karriera
+            </button>
+          )}
         </div>
 
         {paneliAktiv === 'operacionet' ? (
@@ -329,6 +355,8 @@ export default function PaneliAdministrimit() {
           <AdminDeliveryManagement />
         ) : paneliAktiv === 'financat' ? (
           <AdminFinanceManagement />
+        ) : paneliAktiv === 'aplikimet' && user?.role === 'super_admin' ? (
+          <AdminApplicationsManagement />
         ) : (
           <>
             {/* 4 Kartelat e Statistikave Globale (Wolt Merchant Style) */}
