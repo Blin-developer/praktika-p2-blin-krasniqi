@@ -66,6 +66,7 @@ php artisan key:generate
 php artisan migrate --seed
 php artisan db:seed --class=DeliveryCoverageSeeder --force
 php artisan db:seed --class=RestaurantAndProductCompletionSeeder --force
+php artisan db:seed --class=JobOpeningSeeder --force
 php artisan serve
 ```
 
@@ -107,4 +108,4 @@ npm run build
 
 - **Pagesat Online:** Moduli i pagesave me kartelë përdor endpoint të simuluar (`/api/v1/payments/simulate`) për qëllime demonstruese pa procesor real bankar.
 - **Mbulimi Gjeografik:** Degët dhe zonat aktive të dërgesës janë të populluara kryesisht në **Prishtinë**, **Tiranë** dhe **Prizren**; qytetet e tjera në përzgjedhës shfaqin mesazhin përkatës kur nuk kanë degë aktive.
-- **Të Dhënat e Katalogut:** Produktet dhe restorantet janë të dhëna demonstruese të ruajtura në MySQL përmes seeder-ave zyrtarë.
+- **Të Dhënat e Katalogut & Karrierës:** Produktet, restorantet dhe pozitat fillestare të punës (`is_demo = true`) janë të dhëna demonstruese të ruajtura në MySQL përmes seeder-ave zyrtarë.

@@ -577,7 +577,7 @@ export default function Navbar() {
                   <Link
                     to="/korrieri"
                     className="tastio-mobile-nav-link"
-                    style={{ color: '#B96F4A' }}
+                    style={{ color: '#F5F2EA' }}
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -593,7 +593,7 @@ export default function Navbar() {
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <Receipt size={16} style={{ color: '#B96F4A' }} />
+                    <Receipt size={16} style={{ color: '#F5F2EA' }} />
                     <span>Porositë e Mia</span>
                   </span>
                 </Link>
@@ -603,7 +603,7 @@ export default function Navbar() {
                   <Link
                     to="/kds"
                     className="tastio-mobile-nav-link"
-                    style={{ color: '#B96F4A' }}
+                    style={{ color: '#F5F2EA' }}
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -619,7 +619,7 @@ export default function Navbar() {
                     <Link
                       to="/admin"
                       className="tastio-mobile-nav-link"
-                      style={{ color: '#B96F4A' }}
+                      style={{ color: '#F5F2EA' }}
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -631,7 +631,7 @@ export default function Navbar() {
                     <Link
                       to="/admin/operacionet"
                       className="tastio-mobile-nav-link"
-                      style={{ color: '#B96F4A' }}
+                      style={{ color: '#F5F2EA' }}
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       <span style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>

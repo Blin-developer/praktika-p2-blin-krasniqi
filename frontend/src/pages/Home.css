@@ -7,7 +7,7 @@
 .tastio-home {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: #252724;
-  background-color: #ffffff;
+  background-color: #F5F2EA;
   overflow-x: hidden;
   width: 100%;
 }
@@ -463,7 +463,7 @@
 
 .tastio-home .tastio-categories-section {
   padding: 80px 0 64px;
-  background: #ffffff;
+  background: #F5F2EA;
 }
 
 .tastio-home .tastio-categories-grid {
