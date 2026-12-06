@@ -722,7 +722,7 @@ export default function PaneliAdministrimit() {
                                   disabled={updatingStatusId === p.id}
                                   onClick={() => handleUpdateStatus(p.id, 'ready_for_pickup')}
                                   className="btn btn-secondary"
-                                  style={{ padding: '5px 10px', fontSize: '12px', color: '#0284c7', borderColor: '#bae6fd', borderRadius: '6px' }}
+                                  style={{ padding: '5px 10px', fontSize: '12px', color: '#263A32', borderColor: '#E7E3D9', borderRadius: '6px' }}
                                   title="Shëno gati"
                                 >
                                   Gati

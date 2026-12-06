@@ -110,12 +110,13 @@
 }
 
 /* ==========================================================================
-   1. HERO SECTION — Electric Blue + Deep Charcoal Identity
+   1. HERO SECTION — Warm Cream + Forest Green + Charcoal Identity
    ========================================================================== */
 
 .tastio-home .tastio-hero {
-  background-color: #B96F4A;
-  color: #ffffff;
+  background-color: #F5F2EA;
+  color: #252724;
+  border-bottom: 1px solid #E7E3D9;
   min-height: 540px;
   padding: 112px 24px 124px;
   text-align: center;
@@ -141,9 +142,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(0, 0, 0, 0.12);
-  border: none;
-  color: #ffffff;
+  background: #ffffff;
+  border: 1px solid #E7E3D9;
+  color: #263A32;
   padding: 8px 18px;
   border-radius: 9999px;
   font-size: 14px;
@@ -154,7 +155,7 @@
 }
 
 .tastio-home .tastio-hero-badge:hover {
-  background: rgba(0, 0, 0, 0.2);
+  background: #EBF0ED;
 }
 
 .tastio-home .tastio-hero-headline {
@@ -163,7 +164,7 @@
   line-height: 1.06;
   letter-spacing: -0.03em;
   margin: 0 0 32px;
-  color: #ffffff;
+  color: #252724;
   text-transform: uppercase;
 }
 
@@ -174,7 +175,7 @@
 
 .tastio-home .tastio-rotating-word {
   display: inline-block;
-  color: #ffffff;
+  color: #263A32;
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
@@ -200,16 +201,17 @@
 .tastio-home .tastio-hero-search {
   width: 100%;
   background: #ffffff;
+  border: 1px solid #E7E3D9;
   border-radius: 9999px;
   padding: 6px 8px 6px 22px;
   display: flex;
   align-items: center;
   gap: 10px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 16px rgba(37, 39, 36, 0.08);
 }
 
 .tastio-home .tastio-hero-search:focus-within {
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.16), 0 0 0 3px rgba(255, 255, 255, 0.45);
+  box-shadow: 0 6px 22px rgba(37, 39, 36, 0.12), 0 0 0 3px rgba(38, 58, 50, 0.18);
 }
 
 .tastio-home .tastio-search-pin {
@@ -237,9 +239,9 @@
 }
 
 .tastio-home .tastio-search-locate-btn {
-  background: #e6f9fd;
+  background: #EBF0ED;
   border: none;
-  color: #009ec0;
+  color: #263A32;
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -252,7 +254,7 @@
 }
 
 .tastio-home .tastio-search-locate-btn:hover {
-  background: #cef3fb;
+  background: #DCE6E0;
 }
 
 .tastio-home .tastio-search-locate-btn .spin {
@@ -345,8 +347,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #ffffff;
-  background: rgba(0, 0, 0, 0.12);
+  color: #263A32;
+  background: #ffffff;
+  border: 1px solid #E7E3D9;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
@@ -356,7 +359,7 @@
 }
 
 .tastio-home .tastio-hero-saved-link:hover {
-  background: rgba(0, 0, 0, 0.2);
+  background: #EBF0ED;
 }
 
 /* ==========================================================================
@@ -364,7 +367,7 @@
    ========================================================================== */
 
 .tastio-home .tastio-brands-showcase {
-  background: #111318;
+  background: #252724;
   padding: 34px 0 40px;
   overflow: hidden;
   position: relative;
