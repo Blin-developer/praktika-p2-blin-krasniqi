@@ -5,7 +5,7 @@
 }
 
 .tastio-fin-banner {
-  background: #18181b;
+  background: #252724;
   color: #ffffff;
   border-radius: 18px;
   padding: 24px 28px;
@@ -22,7 +22,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #60a5fa;
+  color: #B96F4A;
   margin-bottom: 6px;
 }
 
@@ -47,7 +47,7 @@
 .tastio-fin-period-btn {
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.06);
-  color: #e2e8f0;
+  color: #E7E3D9;
   font-size: 12.5px;
   font-weight: 700;
   padding: 7px 13px;
@@ -56,8 +56,8 @@
 }
 
 .tastio-fin-period-btn.active {
-  background: #0066ff;
-  border-color: #0066ff;
+  background: #263A32;
+  border-color: #263A32;
   color: #ffffff;
 }
 
@@ -69,7 +69,7 @@
   background: #ffffff;
   padding: 12px 16px;
   border-radius: 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E3D9;
 }
 
 .tastio-fin-tabs {
@@ -84,7 +84,7 @@
   gap: 7px;
   padding: 9px 16px;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E3D9;
   background: #ffffff;
   color: #475569;
   font-size: 13.5px;
@@ -93,8 +93,8 @@
 }
 
 .tastio-fin-tab.active {
-  background: #0066ff;
-  border-color: #0066ff;
+  background: #263A32;
+  border-color: #263A32;
   color: #ffffff;
 }
 
@@ -128,7 +128,7 @@
 
 .tastio-fin-kpi {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E3D9;
   border-radius: 14px;
   padding: 16px 18px;
   display: flex;
@@ -138,7 +138,7 @@
 
 .tastio-fin-kpi.highlight {
   border-color: #bfdbfe;
-  background: #f0f6ff;
+  background: #EBF0ED;
 }
 
 .tastio-fin-kpi span {
@@ -150,11 +150,11 @@
 .tastio-fin-kpi strong {
   font-size: 24px;
   font-weight: 800;
-  color: #18181b;
+  color: #252724;
 }
 
 .tastio-fin-kpi.highlight strong {
-  color: #0066ff;
+  color: #263A32;
 }
 
 .tastio-fin-kpi small {
@@ -176,7 +176,7 @@
 
 .tastio-fin-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E3D9;
   border-radius: 16px;
   padding: 20px;
 }
@@ -185,7 +185,7 @@
   margin: 0 0 14px;
   font-size: 16px;
   font-weight: 800;
-  color: #18181b;
+  color: #252724;
 }
 
 .tastio-fin-bars {
@@ -194,7 +194,7 @@
   align-items: flex-end;
   gap: 8px;
   padding-top: 12px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #E7E3D9;
 }
 
 .tastio-fin-bar-col {
@@ -210,7 +210,7 @@
 .tastio-fin-bar {
   width: 100%;
   max-width: 28px;
-  background: linear-gradient(180deg, #0066ff 0%, #3b82f6 100%);
+  background: linear-gradient(180deg, #263A32 0%, #263A32 100%);
   border-radius: 6px 6px 0 0;
 }
 
@@ -236,7 +236,7 @@
 .tastio-fin-table th {
   text-align: left;
   padding: 10px 12px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #E7E3D9;
   color: #64748b;
   font-size: 11.5px;
   text-transform: uppercase;
@@ -245,7 +245,7 @@
 .tastio-fin-table td {
   padding: 11px 12px;
   border-bottom: 1px solid #f1f5f9;
-  color: #18181b;
+  color: #252724;
 }
 
 .tastio-fin-pill {
@@ -279,7 +279,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 10px 12px;
-  background: #f8fafc;
+  background: #F5F2EA;
   border-radius: 10px;
   flex-wrap: wrap;
   gap: 8px;
@@ -294,8 +294,8 @@
 .tastio-fin-balance-box {
   padding: 12px 14px;
   border-radius: 12px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #F5F2EA;
+  border: 1px solid #E7E3D9;
   font-size: 13px;
 }
 

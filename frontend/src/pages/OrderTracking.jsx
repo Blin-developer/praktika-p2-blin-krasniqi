@@ -209,7 +209,7 @@ export default function NdjekjaPorosive() {
         <div style={{
           background: '#ffffff',
           borderRadius: '16px',
-          border: '1px solid #e2e8f0',
+          border: '1px solid #E7E3D9',
           padding: '16px 20px',
           marginBottom: '24px',
           boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
@@ -279,7 +279,7 @@ export default function NdjekjaPorosive() {
                     whiteSpace: 'nowrap',
                     cursor: 'pointer',
                     border: 'none',
-                    backgroundColor: isActive ? '#0066ff' : '#f1f5f9',
+                    backgroundColor: isActive ? '#263A32' : '#f1f5f9',
                     color: isActive ? '#ffffff' : '#475569',
                     transition: 'all 0.15s ease'
                   }}
@@ -327,19 +327,19 @@ export default function NdjekjaPorosive() {
           <div style={{
             background: '#ffffff',
             borderRadius: '16px',
-            border: '1px solid #e2e8f0',
+            border: '1px solid #E7E3D9',
             textAlign: 'center',
             padding: '60px 20px',
             color: '#64748b'
           }}>
-            <RefreshCw size={24} style={{ animation: 'spin 1s linear infinite', color: '#0066ff', margin: '0 auto 12px' }} />
+            <RefreshCw size={24} style={{ animation: 'spin 1s linear infinite', color: '#263A32', margin: '0 auto 12px' }} />
             <div style={{ fontSize: '14.5px', fontWeight: 600 }}>Duke ngarkuar të dhënat e porosive...</div>
           </div>
         ) : porosite.length === 0 ? (
           <div style={{
             background: '#ffffff',
             borderRadius: '16px',
-            border: '1px solid #e2e8f0',
+            border: '1px solid #E7E3D9',
             padding: '64px 20px',
             textAlign: 'center'
           }}>
@@ -401,7 +401,7 @@ export default function NdjekjaPorosive() {
                   style={{
                     background: '#ffffff',
                     borderRadius: '16px',
-                    border: '1px solid #e2e8f0',
+                    border: '1px solid #E7E3D9',
                     padding: '24px',
                     boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
                     transition: 'box-shadow 0.2s ease'
@@ -412,8 +412,8 @@ export default function NdjekjaPorosive() {
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
                         <span style={{
-                          backgroundColor: 'rgba(0, 102, 255, 0.1)',
-                          color: '#0066ff',
+                          backgroundColor: 'rgba(38, 58, 50, 0.1)',
+                          color: '#263A32',
                           fontWeight: 800,
                           fontSize: '12.5px',
                           padding: '4px 10px',
@@ -433,8 +433,8 @@ export default function NdjekjaPorosive() {
                             fontWeight: 700,
                             padding: '3px 10px',
                             borderRadius: '8px',
-                            backgroundColor: '#eff6ff',
-                            color: '#1d4ed8',
+                            backgroundColor: '#EBF0ED',
+                            color: '#1D2D26',
                             border: '1px solid #bfdbfe'
                           }}>
                             📅 E Planifikuar: {new Date(porosia.scheduled_for).toLocaleDateString('sq-AL', { day: '2-digit', month: '2-digit' })} · {new Date(porosia.scheduled_for).toLocaleTimeString('sq-AL', { hour: '2-digit', minute: '2-digit' })}
@@ -485,7 +485,7 @@ export default function NdjekjaPorosive() {
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       padding: '16px 20px',
-                      backgroundColor: '#f8fafc',
+                      backgroundColor: '#F5F2EA',
                       borderRadius: '12px',
                       marginBottom: '20px',
                       border: '1px solid #edf2f7',
@@ -496,7 +496,7 @@ export default function NdjekjaPorosive() {
                         <div style={{
                           fontWeight: currentLevel >= 1 ? 700 : 500,
                           fontSize: '12.5px',
-                          color: currentLevel > 1 ? '#16a34a' : (currentLevel === 1 ? '#0066ff' : '#94a3b8'),
+                          color: currentLevel > 1 ? '#16a34a' : (currentLevel === 1 ? '#263A32' : '#94a3b8'),
                         }}>
                           {currentLevel > 1 ? '✓ Konfirmuar' : (currentLevel === 1 ? '● Konfirmuar' : '○ Në Pritje')}
                         </div>
@@ -506,7 +506,7 @@ export default function NdjekjaPorosive() {
                       <div style={{
                         flex: 1,
                         height: '2px',
-                        backgroundColor: currentLevel >= 2 ? '#16a34a' : '#e2e8f0',
+                        backgroundColor: currentLevel >= 2 ? '#16a34a' : '#E7E3D9',
                         margin: '0 8px',
                         transition: 'background-color 0.3s ease',
                       }} />
@@ -516,7 +516,7 @@ export default function NdjekjaPorosive() {
                         <div style={{
                           fontWeight: currentLevel >= 2 ? 700 : 500,
                           fontSize: '12.5px',
-                          color: currentLevel > 2 ? '#16a34a' : (currentLevel === 2 ? '#0066ff' : '#94a3b8'),
+                          color: currentLevel > 2 ? '#16a34a' : (currentLevel === 2 ? '#263A32' : '#94a3b8'),
                         }}>
                           {currentLevel > 2 ? '✓ Në Kuzhinë' : (currentLevel === 2 ? '● Në Kuzhinë' : '○ Kuzhina')}
                         </div>
@@ -526,7 +526,7 @@ export default function NdjekjaPorosive() {
                       <div style={{
                         flex: 1,
                         height: '2px',
-                        backgroundColor: currentLevel >= 3 ? '#16a34a' : '#e2e8f0',
+                        backgroundColor: currentLevel >= 3 ? '#16a34a' : '#E7E3D9',
                         margin: '0 8px',
                         transition: 'background-color 0.3s ease',
                       }} />
@@ -536,7 +536,7 @@ export default function NdjekjaPorosive() {
                         <div style={{
                           fontWeight: currentLevel >= 3 ? 700 : 500,
                           fontSize: '12.5px',
-                          color: currentLevel > 3 ? '#16a34a' : (currentLevel === 3 ? '#0066ff' : '#94a3b8'),
+                          color: currentLevel > 3 ? '#16a34a' : (currentLevel === 3 ? '#263A32' : '#94a3b8'),
                         }}>
                           {isDelivery
                             ? (currentLevel > 3 ? '✓ Në Rrugë' : (currentLevel === 3 ? '● Në Rrugë' : '○ Në Rrugë'))
@@ -549,7 +549,7 @@ export default function NdjekjaPorosive() {
                       <div style={{
                         flex: 1,
                         height: '2px',
-                        backgroundColor: currentLevel >= 4 ? '#16a34a' : '#e2e8f0',
+                        backgroundColor: currentLevel >= 4 ? '#16a34a' : '#E7E3D9',
                         margin: '0 8px',
                         transition: 'background-color 0.3s ease',
                       }} />
@@ -576,15 +576,15 @@ export default function NdjekjaPorosive() {
                       marginBottom: '20px',
                       padding: '16px',
                       borderRadius: '14px',
-                      border: '1px solid #e2e8f0',
-                      background: '#f8fafc',
+                      border: '1px solid #E7E3D9',
+                      background: '#F5F2EA',
                     }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '12px' }}>
                         <div>
-                          <div style={{ fontSize: '12px', fontWeight: 700, color: '#0066ff', textTransform: 'uppercase' }}>
+                          <div style={{ fontSize: '12px', fontWeight: 700, color: '#263A32', textTransform: 'uppercase' }}>
                             Gjurmimi Live i Dërgesës
                           </div>
-                          <div style={{ fontSize: '14px', fontWeight: 700, color: '#18181b', marginTop: '2px' }}>
+                          <div style={{ fontSize: '14px', fontWeight: 700, color: '#252724', marginTop: '2px' }}>
                             {porosia.delivery.courier?.user
                               ? `Korrieri: ${porosia.delivery.courier.user.name} (${porosia.delivery.courier.vehicle_type})`
                               : 'Duke pritur caktimin e korrierit...'}
@@ -635,9 +635,9 @@ export default function NdjekjaPorosive() {
                     alignItems: 'center',
                     gap: '20px',
                     padding: '16px 20px',
-                    border: isDelivery ? '1px solid #bfdbfe' : '1.5px dashed #0066ff',
+                    border: isDelivery ? '1px solid #bfdbfe' : '1.5px dashed #263A32',
                     borderRadius: '14px',
-                    backgroundColor: isDelivery ? '#eff6ff' : '#f8faff',
+                    backgroundColor: isDelivery ? '#EBF0ED' : '#f8faff',
                     marginBottom: '20px',
                     flexWrap: 'wrap',
                   }}>
@@ -658,7 +658,7 @@ export default function NdjekjaPorosive() {
                         style={{
                           fontSize: '11px',
                           fontWeight: 700,
-                          color: '#0066ff',
+                          color: '#263A32',
                           textDecoration: 'none',
                           display: 'inline-flex',
                           alignItems: 'center',
@@ -674,14 +674,14 @@ export default function NdjekjaPorosive() {
                       <div style={{
                         fontSize: '11.5px',
                         fontWeight: 800,
-                        color: isDelivery ? '#1e40af' : '#0066ff',
+                        color: isDelivery ? '#1e40af' : '#263A32',
                         textTransform: 'uppercase',
                         letterSpacing: '0.5px',
                       }}>
                         {isDelivery ? 'Pass Digjital & Dëshmi e Dërgesës' : 'Pass Digjital Zyrtar për Sportel'}
                       </div>
                       <div style={{ fontSize: '18px', fontWeight: 800, marginTop: '2px', color: '#0f172a' }}>
-                        Kodi: <span style={{ color: '#0066ff' }}>{shortCode}</span>
+                        Kodi: <span style={{ color: '#263A32' }}>{shortCode}</span>
                       </div>
                       <p style={{ fontSize: '13px', color: '#475569', marginTop: '4px', lineHeight: 1.45, margin: '4px 0 0' }}>
                         {isDelivery
@@ -720,7 +720,7 @@ export default function NdjekjaPorosive() {
                       paddingTop: '10px',
                     }}>
                       <span>Shuma Totale {porosia.payment_method === 'card' ? '(Pagesë me Kartelë)' : (isDelivery ? '(Para në Dorëzim)' : '(Pagesë në Sportel)')}</span>
-                      <span style={{ color: '#0066ff' }}>€{parseFloat(porosia.total_price).toFixed(2)}</span>
+                      <span style={{ color: '#263A32' }}>€{parseFloat(porosia.total_price).toFixed(2)}</span>
                     </div>
 
                     {/* Detajet e Pagesës, Referenca & Rimbursimet (Faza 8) */}
@@ -728,8 +728,8 @@ export default function NdjekjaPorosive() {
                       marginTop: '10px',
                       padding: '10px 12px',
                       borderRadius: '10px',
-                      backgroundColor: '#f8fafc',
-                      border: '1px solid #e2e8f0',
+                      backgroundColor: '#F5F2EA',
+                      border: '1px solid #E7E3D9',
                       fontSize: '12.5px',
                       display: 'flex',
                       flexWrap: 'wrap',
@@ -762,7 +762,7 @@ export default function NdjekjaPorosive() {
 
                     {/* Butoni i Anulimit vetëm për pending / confirmed */}
                     {['pending', 'confirmed'].includes(porosia.status) && (
-                      <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px dashed #e2e8f0', display: 'flex', justifyContent: 'flex-end' }}>
+                      <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px dashed #E7E3D9', display: 'flex', justifyContent: 'flex-end' }}>
                         <button
                           type="button"
                           onClick={() => setAnuloModal({ hapur: true, orderNumber: porosia.order_number, arsyeja: '' })}

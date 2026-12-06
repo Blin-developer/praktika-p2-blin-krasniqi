@@ -411,7 +411,7 @@ export default function AdminFinanceManagement() {
                           <td><strong>{r.restaurant?.name || `#${r.restaurant_id}`}</strong></td>
                           <td>{r.orders_count}</td>
                           <td>{formatEur(r.gross_sales)}</td>
-                          <td style={{ color: '#0066ff', fontWeight: 700 }}>{formatEur(r.commissions)}</td>
+                          <td style={{ color: '#263A32', fontWeight: 700 }}>{formatEur(r.commissions)}</td>
                           <td style={{ color: '#059669', fontWeight: 700 }}>{formatEur(r.net_earnings)}</td>
                         </tr>
                       ))}
@@ -646,7 +646,7 @@ export default function AdminFinanceManagement() {
                         <td>{c.restaurant?.name}</td>
                         <td>{formatEur(c.gross_subtotal)}</td>
                         <td>{c.commission_rate}%</td>
-                        <td style={{ color: '#0066ff', fontWeight: 700 }}>{formatEur(c.commission_amount)}</td>
+                        <td style={{ color: '#263A32', fontWeight: 700 }}>{formatEur(c.commission_amount)}</td>
                         <td style={{ color: '#059669', fontWeight: 700 }}>{formatEur(c.restaurant_net_earnings)}</td>
                         <td><span className={`tastio-fin-pill ${st.cls}`}>{st.label}</span></td>
                       </tr>

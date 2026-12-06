@@ -378,7 +378,7 @@ export default function CourierDashboard() {
         {/* Hero Header */}
         <div className="tastio-courier-hero">
           <div>
-            <div style={{ fontSize: '12px', fontWeight: 700, color: '#60a5fa', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>
+            <div style={{ fontSize: '12px', fontWeight: 700, color: '#B96F4A', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>
               Tastio Courier App • Live Dispatch
             </div>
             <h1 style={{ margin: 0, fontSize: '24px', fontWeight: 800 }}>
@@ -419,7 +419,7 @@ export default function CourierDashboard() {
         <div className="tastio-courier-stats-grid">
           <div className="tastio-courier-stat-card">
             <span className="tastio-courier-stat-label">Dorëzuar Sot</span>
-            <span className="tastio-courier-stat-value" style={{ color: '#0066ff' }}>
+            <span className="tastio-courier-stat-value" style={{ color: '#263A32' }}>
               {stats.today_completed ?? 0}
             </span>
           </div>
@@ -453,7 +453,7 @@ export default function CourierDashboard() {
               gpsStatus === 'requesting' ? '#f59e0b' : '#64748b'
             } />
             <div>
-              <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#18181b' }}>
+              <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#252724' }}>
                 {gpsStatus === 'watching' && 'Gjurmimi GPS Live është aktiv'}
                 {gpsStatus === 'requesting' && 'Duke kërkuar leje GPS...'}
                 {gpsStatus === 'idle' && 'Gjurmimi GPS është në pritje'}
@@ -504,7 +504,7 @@ export default function CourierDashboard() {
         {/* Kërkesat e Reja për Pranim */}
         {pendingRequests.length > 0 && (
           <div style={{ marginBottom: '24px' }}>
-            <h2 style={{ fontSize: '16px', fontWeight: 800, color: '#0066ff', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h2 style={{ fontSize: '16px', fontWeight: 800, color: '#263A32', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Package size={18} />
               Kërkesa të Reja për Dërgesë ({pendingRequests.length})
             </h2>
@@ -512,11 +512,11 @@ export default function CourierDashboard() {
               <div key={req.id} className="tastio-courier-request-card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px', marginBottom: '12px' }}>
                   <div>
-                    <span style={{ fontSize: '18px', fontWeight: 800, color: '#18181b' }}>
+                    <span style={{ fontSize: '18px', fontWeight: 800, color: '#252724' }}>
                       #{req.order?.order_number}
                     </span>
                     <div style={{ fontSize: '13px', color: '#64748b', marginTop: '2px' }}>
-                      Restoranti: <strong style={{ color: '#18181b' }}>{req.branch?.name}</strong>
+                      Restoranti: <strong style={{ color: '#252724' }}>{req.branch?.name}</strong>
                     </div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
@@ -597,9 +597,9 @@ export default function CourierDashboard() {
         {/* Lista e Dërgesave Aktive */}
         {activeTab === 'active' && (
           activeDeliveries.length === 0 ? (
-            <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '48px 20px', textAlign: 'center', color: '#64748b' }}>
+            <div style={{ background: '#fff', border: '1px solid #E7E3D9', borderRadius: '16px', padding: '48px 20px', textAlign: 'center', color: '#64748b' }}>
               <Truck size={36} style={{ color: '#94a3b8', margin: '0 auto 12px' }} />
-              <div style={{ fontSize: '17px', fontWeight: 700, color: '#18181b' }}>
+              <div style={{ fontSize: '17px', fontWeight: 700, color: '#252724' }}>
                 Nuk keni asnjë dërgesë aktive aktualisht
               </div>
               <p style={{ fontSize: '13.5px', maxWidth: '380px', margin: '6px auto 0' }}>
@@ -616,7 +616,7 @@ export default function CourierDashboard() {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', marginBottom: '12px' }}>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <span style={{ fontSize: '20px', fontWeight: 800, color: '#18181b' }}>
+                        <span style={{ fontSize: '20px', fontWeight: 800, color: '#252724' }}>
                           #{delivery.order?.order_number}
                         </span>
                         {delivery.priority === 'urgent' && (
@@ -633,7 +633,7 @@ export default function CourierDashboard() {
                         {LIFECYCLE_STEPS[currentStepIdx]?.label || delivery.status}
                       </span>
                       {delivery.eta_minutes !== null && delivery.eta_minutes !== undefined && (
-                        <div style={{ fontSize: '12px', fontWeight: 700, color: '#0066ff', marginTop: '4px' }}>
+                        <div style={{ fontSize: '12px', fontWeight: 700, color: '#263A32', marginTop: '4px' }}>
                           ETA ~{delivery.eta_minutes} min
                         </div>
                       )}
@@ -654,18 +654,18 @@ export default function CourierDashboard() {
 
                   {/* Adresat dhe Kontaktet */}
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px', marginBottom: '16px' }}>
-                    <div style={{ padding: '12px 14px', borderRadius: '12px', background: '#f8fafc', border: '1px solid #e2e8f0' }}>
+                    <div style={{ padding: '12px 14px', borderRadius: '12px', background: '#F5F2EA', border: '1px solid #E7E3D9' }}>
                       <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
                         1. Marrja (Restoranti)
                       </div>
-                      <div style={{ fontSize: '14px', fontWeight: 700, color: '#18181b', marginTop: '3px' }}>
+                      <div style={{ fontSize: '14px', fontWeight: 700, color: '#252724', marginTop: '3px' }}>
                         {delivery.branch?.name}
                       </div>
                       <div style={{ fontSize: '13px', color: '#475569', marginTop: '2px' }}>
                         {delivery.pickup_address || delivery.branch?.address}
                       </div>
                       {delivery.branch?.phone && (
-                        <a href={`tel:${delivery.branch.phone}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '6px', fontSize: '12.5px', fontWeight: 700, color: '#0066ff', textDecoration: 'none' }}>
+                        <a href={`tel:${delivery.branch.phone}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '6px', fontSize: '12.5px', fontWeight: 700, color: '#263A32', textDecoration: 'none' }}>
                           <Phone size={12} /> {delivery.branch.phone}
                         </a>
                       )}
@@ -675,7 +675,7 @@ export default function CourierDashboard() {
                       <div style={{ fontSize: '11px', fontWeight: 700, color: '#15803d', textTransform: 'uppercase' }}>
                         2. Dorëzimi (Klienti)
                       </div>
-                      <div style={{ fontSize: '14px', fontWeight: 700, color: '#18181b', marginTop: '3px' }}>
+                      <div style={{ fontSize: '14px', fontWeight: 700, color: '#252724', marginTop: '3px' }}>
                         {delivery.order?.customer_name}
                       </div>
                       <div style={{ fontSize: '13px', color: '#334155', marginTop: '2px' }}>
@@ -754,7 +754,7 @@ export default function CourierDashboard() {
                           disabled={busyActionId === delivery.id}
                           onClick={() => handleCollectCod(delivery.id)}
                           className="tastio-courier-touch-btn"
-                          style={{ flex: 2, minWidth: '170px', background: '#0066ff', color: '#fff', border: 'none' }}
+                          style={{ flex: 2, minWidth: '170px', background: '#263A32', color: '#fff', border: 'none' }}
                         >
                           <DollarSign size={17} />
                           <span>Arkëto COD (€{Number(delivery.order?.total_price || 0).toFixed(2)})</span>
@@ -781,7 +781,7 @@ export default function CourierDashboard() {
 
         {/* Historiku i Dërgesave */}
         {activeTab === 'history' && (
-          <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '16px', overflow: 'hidden' }}>
+          <div style={{ background: '#fff', border: '1px solid #E7E3D9', borderRadius: '16px', overflow: 'hidden' }}>
             {recentHistory.length === 0 ? (
               <div style={{ padding: '40px 20px', textAlign: 'center', color: '#64748b' }}>
                 Nuk keni ende histori të dërgesave të përfunduara.
@@ -790,7 +790,7 @@ export default function CourierDashboard() {
               recentHistory.map((h) => (
                 <div key={h.id} style={{ padding: '14px 18px', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: '14.5px', color: '#18181b' }}>
+                    <div style={{ fontWeight: 700, fontSize: '14.5px', color: '#252724' }}>
                       #{h.order?.order_number} • {h.branch?.name}
                     </div>
                     <div style={{ fontSize: '12.5px', color: '#64748b' }}>
@@ -801,7 +801,7 @@ export default function CourierDashboard() {
                     <span className={`badge ${h.status === 'delivered' ? 'badge-success' : 'badge-danger'}`}>
                       {h.status === 'delivered' ? 'Dorëzuar' : (h.status === 'failed' ? 'Dështuar' : 'Anuluar')}
                     </span>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#18181b', marginTop: '4px' }}>
+                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#252724', marginTop: '4px' }}>
                       €{Number(h.delivery_fee || 0).toFixed(2)}
                     </div>
                   </div>
@@ -817,7 +817,7 @@ export default function CourierDashboard() {
             <div className="tastio-courier-stats-grid">
               <div className="tastio-courier-stat-card">
                 <span className="tastio-courier-stat-label">Fitimet Totale</span>
-                <span className="tastio-courier-stat-value" style={{ color: '#0066ff' }}>
+                <span className="tastio-courier-stat-value" style={{ color: '#263A32' }}>
                   €{Number(earningsData.summary?.total_earnings || 0).toFixed(2)}
                 </span>
               </div>
@@ -841,7 +841,7 @@ export default function CourierDashboard() {
               </div>
             </div>
 
-            <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '16px', overflow: 'hidden' }}>
+            <div style={{ background: '#fff', border: '1px solid #E7E3D9', borderRadius: '16px', overflow: 'hidden' }}>
               {(earningsData.history || []).length === 0 ? (
                 <div style={{ padding: '40px 20px', textAlign: 'center', color: '#64748b' }}>
                   Ende nuk keni fitime të regjistruara nga dërgesat e përfunduara.
@@ -850,7 +850,7 @@ export default function CourierDashboard() {
                 earningsData.history.map((e) => (
                   <div key={e.id} style={{ padding: '14px 18px', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: '14.5px', color: '#18181b' }}>
+                      <div style={{ fontWeight: 700, fontSize: '14.5px', color: '#252724' }}>
                         Porosia #{e.order?.order_number || e.order_id} • {e.delivery?.branch?.name || 'Tastio'}
                       </div>
                       <div style={{ fontSize: '12px', color: '#64748b' }}>

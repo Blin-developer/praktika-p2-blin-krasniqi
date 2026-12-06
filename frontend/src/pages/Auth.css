@@ -122,9 +122,9 @@
 }
 
 .tastio-auth-input-wrap:focus-within {
-  border-color: #0066ff;
+  border-color: #263A32;
   background-color: #171d26;
-  box-shadow: 0 0 0 2px rgba(0, 102, 255, 0.2);
+  box-shadow: 0 0 0 2px rgba(38, 58, 50, 0.2);
 }
 
 .tastio-auth-input {
@@ -166,7 +166,7 @@
 .tastio-auth-forgot-link {
   background: none;
   border: none;
-  color: #38bdf8;
+  color: #B96F4A;
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
@@ -194,13 +194,13 @@
   margin-top: 2px;
   width: 16px;
   height: 16px;
-  accent-color: #0066ff;
+  accent-color: #263A32;
   cursor: pointer;
   flex-shrink: 0;
 }
 
 .tastio-auth-checkbox-label a {
-  color: #38bdf8;
+  color: #B96F4A;
   text-decoration: none;
   font-weight: 600;
 }
@@ -213,7 +213,7 @@
 .tastio-auth-submit-btn {
   width: 100%;
   padding: 13px 20px;
-  background-color: #0066ff;
+  background-color: #263A32;
   color: #ffffff;
   font-size: 15px;
   font-weight: 700;
@@ -251,7 +251,7 @@
 }
 
 .tastio-auth-footer-link {
-  color: #38bdf8;
+  color: #B96F4A;
   font-weight: 700;
   text-decoration: none;
   margin-left: 5px;

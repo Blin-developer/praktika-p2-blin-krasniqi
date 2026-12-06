@@ -216,7 +216,7 @@ export default function AdminDeliveryManagement() {
         </div>
         <div className="tastio-kpi-card">
           <div className="tastio-kpi-label">Dërgesa Aktive në Rrugë</div>
-          <div className="tastio-kpi-value" style={{ color: '#0066ff' }}>{summary.active_in_transit ?? 0}</div>
+          <div className="tastio-kpi-value" style={{ color: '#263A32' }}>{summary.active_in_transit ?? 0}</div>
         </div>
         <div className="tastio-kpi-card">
           <div className="tastio-kpi-label">Korrierë të Lirë / Zënë</div>
@@ -623,7 +623,7 @@ export default function AdminDeliveryManagement() {
               <strong style={{ fontSize: '13.5px' }}>Historiku i Statuseve</strong>
               <div style={{ marginTop: '8px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {(detailModal.delivery.status_history || []).map((h) => (
-                  <div key={h.id} style={{ fontSize: '12.5px', padding: '8px 10px', background: '#f8fafc', borderRadius: '8px', display: 'flex', justifyContent: 'space-between' }}>
+                  <div key={h.id} style={{ fontSize: '12.5px', padding: '8px 10px', background: '#F5F2EA', borderRadius: '8px', display: 'flex', justifyContent: 'space-between' }}>
                     <span><strong>{h.to_status}</strong> — {h.notes}</span>
                     <span style={{ color: '#64748b' }}>{new Date(h.created_at).toLocaleTimeString('sq-AL', { hour: '2-digit', minute: '2-digit' })}</span>
                   </div>

@@ -114,7 +114,7 @@ export default function DashboardLayout({ children, activeTab }) {
       <aside className="tastio-dash-sidebar" aria-label="Navigimi i Dashboard-it">
         <div className="tastio-dash-sidebar-header">
           <div className="tastio-dash-portal-title">
-            <Activity size={13} style={{ color: '#0066ff' }} />
+            <Activity size={13} style={{ color: '#263A32' }} />
             <span>Paneli i Menaxhimit</span>
           </div>
 
@@ -153,7 +153,7 @@ export default function DashboardLayout({ children, activeTab }) {
                 </div>
                 {item.badge ? (
                   <span style={{
-                    background: '#0066ff',
+                    background: '#263A32',
                     color: '#ffffff',
                     fontSize: '11px',
                     fontWeight: 800,

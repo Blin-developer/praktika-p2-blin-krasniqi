@@ -152,7 +152,7 @@ export default function Careers() {
       </section>
 
       {/* Pozitat e Hapura */}
-      <section id="pozitat-e-hapura" style={{ padding: '60px 0 84px', background: '#f8fafc' }}>
+      <section id="pozitat-e-hapura" style={{ padding: '60px 0 84px', background: '#F5F2EA' }}>
         <div className="tastio-partner-container">
           <div className="tastio-partner-section-header">
             <h2 className="tastio-partner-section-title">Pozitat Aktuale të Hapura</h2>
@@ -165,7 +165,7 @@ export default function Careers() {
             {jobsLoading ? (
               <div style={{ textAlign: 'center', padding: '32px', color: '#64748b' }}>Duke ngarkuar pozitat e hapura...</div>
             ) : jobs.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '32px', background: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', color: '#64748b' }}>
+              <div style={{ textAlign: 'center', padding: '32px', background: '#ffffff', borderRadius: '16px', border: '1px solid #E7E3D9', color: '#64748b' }}>
                 Aktualisht nuk ka pozita të hapura.
               </div>
             ) : jobs.map((job) => (
@@ -174,7 +174,7 @@ export default function Careers() {
                 style={{
                   background: '#ffffff',
                   borderRadius: '16px',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid #E7E3D9',
                   padding: '28px 32px',
                   boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
                   transition: 'all 0.2s ease'

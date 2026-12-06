@@ -696,7 +696,7 @@ export default function Home() {
                 fontSize: '12.5px',
                 fontWeight: 600,
                 marginBottom: '12px',
-                background: (locationError || !deliveryAddress?.covered) ? 'rgba(220, 38, 38, 0.9)' : 'rgba(24, 24, 27, 0.72)',
+                background: (locationError || !deliveryAddress?.covered) ? 'rgba(220, 38, 38, 0.9)' : 'rgba(37, 39, 36, 0.72)',
                 color: '#ffffff',
                 maxWidth: '560px',
               }}
@@ -860,14 +860,14 @@ export default function Home() {
           {!restaurantsLoading && cityRestaurants.length === 0 ? (
             <div style={{
               background: '#ffffff',
-              border: '1px solid #e5e7eb',
+              border: '1px solid #E7E3D9',
               borderRadius: '14px',
               padding: '36px 24px',
               textAlign: 'center',
               color: '#52525b',
             }}>
-              <MapPin size={28} color="#0066ff" style={{ marginBottom: '10px' }} />
-              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#18181b', margin: '0 0 6px' }}>
+              <MapPin size={28} color="#263A32" style={{ marginBottom: '10px' }} />
+              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#252724', margin: '0 0 6px' }}>
                 Aktualisht nuk ka restorante me dërgesë aktive në {selectedCity}
               </h3>
               <p style={{ fontSize: '14px', margin: '0 auto', maxWidth: '480px' }}>
@@ -1207,7 +1207,7 @@ export default function Home() {
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(24, 24, 27, 0.55)',
+            background: 'rgba(37, 39, 36, 0.55)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -1232,7 +1232,7 @@ export default function Home() {
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#18181b', margin: 0 }}>
+              <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#252724', margin: 0 }}>
                 Adresat e mia të ruajtura
               </h3>
               <button
@@ -1260,7 +1260,7 @@ export default function Home() {
                     <div
                       key={item.id}
                       style={{
-                        border: '1px solid #e5e7eb',
+                        border: '1px solid #E7E3D9',
                         borderRadius: '10px',
                         padding: '12px 14px',
                         display: 'flex',
@@ -1282,7 +1282,7 @@ export default function Home() {
                           padding: 0,
                         }}
                       >
-                        <div style={{ fontSize: '14px', fontWeight: 700, color: '#18181b' }}>
+                        <div style={{ fontSize: '14px', fontWeight: 700, color: '#252724' }}>
                           {item.title || 'Adresë'} {item.is_default ? '• Kryesore' : ''}
                         </div>
                         <div style={{ fontSize: '13px', color: '#52525b', marginTop: '2px' }}>
@@ -1306,7 +1306,7 @@ export default function Home() {
                             });
                             setShowAddrForm(true);
                           }}
-                          style={{ padding: '6px', border: '1px solid #e5e7eb', borderRadius: '6px', background: '#fff', cursor: 'pointer', color: '#18181b' }}
+                          style={{ padding: '6px', border: '1px solid #E7E3D9', borderRadius: '6px', background: '#fff', cursor: 'pointer', color: '#252724' }}
                           title="Edito"
                         >
                           <Pencil size={14} />
@@ -1325,7 +1325,7 @@ export default function Home() {
                 </div>
 
                 {showAddrForm ? (
-                  <form onSubmit={handleSaveAddressForm} style={{ display: 'flex', flexDirection: 'column', gap: '10px', borderTop: '1px solid #e5e7eb', paddingTop: '14px' }}>
+                  <form onSubmit={handleSaveAddressForm} style={{ display: 'flex', flexDirection: 'column', gap: '10px', borderTop: '1px solid #E7E3D9', paddingTop: '14px' }}>
                     <input
                       type="text"
                       placeholder="Emërtimi (p.sh. Shtëpi, Punë)"
@@ -1354,14 +1354,14 @@ export default function Home() {
                       <button
                         type="submit"
                         disabled={addrSaving}
-                        style={{ flex: 1, padding: '10px', borderRadius: '8px', border: 'none', background: '#0066ff', color: '#fff', fontWeight: 700, cursor: 'pointer' }}
+                        style={{ flex: 1, padding: '10px', borderRadius: '8px', border: 'none', background: '#263A32', color: '#fff', fontWeight: 700, cursor: 'pointer' }}
                       >
                         {addrSaving ? 'Duke ruajtur...' : (editingAddrId ? 'Përditëso adresën' : 'Ruaj adresën')}
                       </button>
                       <button
                         type="button"
                         onClick={() => { setShowAddrForm(false); setEditingAddrId(null); }}
-                        style={{ padding: '10px 14px', borderRadius: '8px', border: '1px solid #e5e7eb', background: '#fff', fontWeight: 600, cursor: 'pointer' }}
+                        style={{ padding: '10px 14px', borderRadius: '8px', border: '1px solid #E7E3D9', background: '#fff', fontWeight: 600, cursor: 'pointer' }}
                       >
                         Anulo
                       </button>
@@ -1379,9 +1379,9 @@ export default function Home() {
                       width: '100%',
                       padding: '10px',
                       borderRadius: '8px',
-                      border: '1px dashed #0066ff',
-                      background: '#eef4ff',
-                      color: '#0066ff',
+                      border: '1px dashed #263A32',
+                      background: '#EBF0ED',
+                      color: '#263A32',
                       fontWeight: 700,
                       fontSize: '13.5px',
                       cursor: 'pointer',

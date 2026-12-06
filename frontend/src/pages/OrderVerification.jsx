@@ -187,7 +187,7 @@ export default function OrderVerification() {
 
         {/* Detajet e Klientit dhe Dërgesës (Të dhëna të mbrojtura pa ekspozim privatësie) */}
         <div style={{
-          backgroundColor: '#f8fafc',
+          backgroundColor: '#F5F2EA',
           borderRadius: '12px',
           padding: '16px',
           marginBottom: '20px',
@@ -272,7 +272,7 @@ export default function OrderVerification() {
           marginTop: '24px',
           padding: '12px 16px',
           borderRadius: '8px',
-          backgroundColor: '#eff6ff',
+          backgroundColor: '#EBF0ED',
           border: '1px solid #bfdbfe',
           fontSize: '12px',
           color: '#1e40af',
@@ -280,7 +280,7 @@ export default function OrderVerification() {
           alignItems: 'center',
           gap: '10px'
         }}>
-          <CheckCircle2 size={18} color="#2563eb" />
+          <CheckCircle2 size={18} color="#263A32" />
           <span>Kodi QR dhe ky token janë validuar me sukses në platformën Tastio.</span>
         </div>
       </div>

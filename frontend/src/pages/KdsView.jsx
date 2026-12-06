@@ -380,7 +380,7 @@ export default function SistemiKuzhinesKDS() {
               </span>
             </div>
             <h1>
-              <ChefHat size={28} style={{ color: '#0066ff' }} />
+              <ChefHat size={28} style={{ color: '#263A32' }} />
               Sistemi i Shfaqjes në Kuzhinë (KDS)
             </h1>
           </div>
@@ -439,9 +439,9 @@ export default function SistemiKuzhinesKDS() {
           <div className="kds-stat-card">
             <div>
               <div className="kds-stat-label">Bileta Aktive</div>
-              <div className="kds-stat-value" style={{ color: '#0066ff' }}>{biletat.length}</div>
+              <div className="kds-stat-value" style={{ color: '#263A32' }}>{biletat.length}</div>
             </div>
-            <Layers size={22} color="#0066ff" opacity={0.7} />
+            <Layers size={22} color="#263A32" opacity={0.7} />
           </div>
 
           <div className="kds-stat-card">
@@ -532,7 +532,7 @@ export default function SistemiKuzhinesKDS() {
         {/* Gjendja Kur Nuk Ka Porosi */}
         {dukeNgarkuar && biletat.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '80px 20px', opacity: 0.65 }}>
-            <RefreshCw size={32} className="spin" style={{ color: '#0066ff', margin: '0 auto 16px' }} />
+            <RefreshCw size={32} className="spin" style={{ color: '#263A32', margin: '0 auto 16px' }} />
             <div style={{ fontSize: '16px', fontWeight: 600 }}>Duke ngarkuar biletat e kuzhinës...</div>
           </div>
         ) : biletat.length === 0 ? (
@@ -620,8 +620,8 @@ export default function SistemiKuzhinesKDS() {
                           fontWeight: 700,
                           padding: '2px 6px',
                           borderRadius: '4px',
-                          background: bileta.order_type === 'delivery' ? '#eff6ff' : '#f0fdf4',
-                          color: bileta.order_type === 'delivery' ? '#1d4ed8' : '#15803d'
+                          background: bileta.order_type === 'delivery' ? '#EBF0ED' : '#f0fdf4',
+                          color: bileta.order_type === 'delivery' ? '#1D2D26' : '#15803d'
                         }}>
                           {bileta.order_type === 'delivery' ? '🚚 Dërgesë' : '🛍️ Marrje'}
                         </span>
@@ -762,7 +762,7 @@ export default function SistemiKuzhinesKDS() {
               <div className="kds-drawer-body">
                 {loadingBumped ? (
                   <div style={{ textAlign: 'center', padding: '40px' }}>
-                    <RefreshCw size={24} className="spin" style={{ color: '#0066ff' }} />
+                    <RefreshCw size={24} className="spin" style={{ color: '#263A32' }} />
                   </div>
                 ) : bumpedOrders.length === 0 ? (
                   <div style={{ textAlign: 'center', padding: '40px', opacity: 0.6 }}>
@@ -803,8 +803,8 @@ export default function SistemiKuzhinesKDS() {
                           width: '100%',
                           marginTop: '4px',
                           fontSize: '12.5px',
-                          borderColor: '#0066ff',
-                          color: '#0066ff',
+                          borderColor: '#263A32',
+                          color: '#263A32',
                           fontWeight: 700
                         }}
                       >

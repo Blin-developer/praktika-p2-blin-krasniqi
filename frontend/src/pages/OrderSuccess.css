@@ -4,7 +4,7 @@
 
 .tastio-success-page {
   min-height: 100vh;
-  background-color: #f5f5f5;
+  background-color: #F5F2EA;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -54,7 +54,7 @@
 /* Card me detajet */
 .tastio-success-card {
   background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E3D9;
   border-radius: 18px;
   overflow: hidden;
   margin-bottom: 24px;
@@ -79,7 +79,7 @@
 .tastio-success-order-num-value {
   font-size: 20px;
   font-weight: 800;
-  color: #38bdf8;
+  color: #B96F4A;
   letter-spacing: 0.04em;
 }
 
@@ -178,12 +178,12 @@
   font-weight: 800;
   color: #0f172a;
   padding-top: 8px;
-  border-top: 1px dashed #e2e8f0;
+  border-top: 1px dashed #E7E3D9;
   margin-top: 4px;
 }
 
 .tastio-success-total-line.grand span:last-child {
-  color: #0066ff;
+  color: #263A32;
 }
 
 /* Butona */
@@ -196,7 +196,7 @@
 .tastio-success-btn-primary {
   width: 100%;
   padding: 14px;
-  background-color: #0066ff;
+  background-color: #263A32;
   color: #ffffff;
   border: none;
   border-radius: 12px;
@@ -221,7 +221,7 @@
   padding: 13px;
   background: transparent;
   color: #374151;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid #E7E3D9;
   border-radius: 12px;
   font-size: 14px;
   font-weight: 700;
@@ -235,8 +235,8 @@
 }
 
 .tastio-success-btn-secondary:hover {
-  border-color: #0066ff;
-  color: #0066ff;
+  border-color: #263A32;
+  color: #263A32;
 }
 
 /* Kohëzgjatja e pritur */

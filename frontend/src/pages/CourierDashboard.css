@@ -9,7 +9,7 @@
 }
 
 .tastio-courier-hero {
-  background-color: #18181b;
+  background-color: #252724;
   color: #ffffff;
   border-radius: 14px;
   padding: 20px 24px;
@@ -48,7 +48,7 @@
 
 .tastio-courier-status-pill.offline {
   background: rgba(255, 255, 255, 0.14);
-  color: #e2e8f0;
+  color: #E7E3D9;
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
@@ -61,7 +61,7 @@
 
 .tastio-courier-stat-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E3D9;
   border-radius: 14px;
   padding: 14px 16px;
   display: flex;
@@ -81,12 +81,12 @@
 .tastio-courier-stat-value {
   font-size: 22px;
   font-weight: 800;
-  color: #18181b;
+  color: #252724;
 }
 
 .tastio-courier-gps-bar {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E3D9;
   border-radius: 14px;
   padding: 12px 16px;
   margin-bottom: 20px;
@@ -99,17 +99,17 @@
 
 .tastio-courier-request-card {
   background: #ffffff;
-  border: 2px solid #0066ff;
+  border: 2px solid #263A32;
   border-radius: 14px;
   padding: 18px;
   margin-bottom: 16px;
-  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.08);
+  box-shadow: 0 4px 12px rgba(38, 58, 50, 0.08);
 }
 
 .tastio-courier-active-card {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-top: 4px solid #0066ff;
+  border: 1px solid #E7E3D9;
+  border-top: 4px solid #263A32;
   border-radius: 14px;
   padding: 20px;
   margin-bottom: 20px;
@@ -145,7 +145,7 @@
 }
 
 .tastio-courier-step.current {
-  background: #0066ff;
+  background: #263A32;
   color: #ffffff;
 }
 
@@ -165,12 +165,12 @@
 }
 
 .tastio-courier-touch-btn.primary {
-  background: #0066ff;
+  background: #263A32;
   color: #ffffff;
 }
 
 .tastio-courier-touch-btn.primary:hover {
-  background: #0052cc;
+  background: #1D2D26;
 }
 
 .tastio-courier-touch-btn.success {

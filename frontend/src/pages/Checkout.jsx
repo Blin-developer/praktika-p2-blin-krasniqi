@@ -460,9 +460,9 @@ export default function Checkout() {
                         onClick={() => handleSelectSavedAddress(addr)}
                         style={{
                           padding: '10px 14px',
-                          border: '1.5px solid #e2e8f0',
+                          border: '1.5px solid #E7E3D9',
                           borderRadius: '10px',
-                          background: '#f8fafc',
+                          background: '#F5F2EA',
                           cursor: 'pointer',
                           textAlign: 'left',
                           fontSize: '13px',
@@ -620,22 +620,22 @@ export default function Checkout() {
                     flex: 1,
                     padding: '14px',
                     borderRadius: '12px',
-                    border: `2px solid ${fulfillmentType === 'asap' ? '#0066ff' : '#e2e8f0'}`,
-                    backgroundColor: fulfillmentType === 'asap' ? 'rgba(0,102,255,0.06)' : '#f8fafc',
+                    border: `2px solid ${fulfillmentType === 'asap' ? '#263A32' : '#E7E3D9'}`,
+                    backgroundColor: fulfillmentType === 'asap' ? 'rgba(38, 58, 50,0.06)' : '#F5F2EA',
                     cursor: 'pointer',
                     textAlign: 'left',
                     transition: 'all 0.15s ease'
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                    <Zap size={16} color={fulfillmentType === 'asap' ? '#0066ff' : '#94a3b8'} />
-                    <span style={{ fontWeight: 700, fontSize: '14px', color: fulfillmentType === 'asap' ? '#0066ff' : '#374151' }}>
+                    <Zap size={16} color={fulfillmentType === 'asap' ? '#263A32' : '#94a3b8'} />
+                    <span style={{ fontWeight: 700, fontSize: '14px', color: fulfillmentType === 'asap' ? '#263A32' : '#374151' }}>
                       Menjëherë (ASAP)
                     </span>
                   </div>
                   {dynamicWait && fulfillmentType === 'asap' ? (
                     <div style={{ fontSize: '12px', color: '#64748b' }}>
-                      ⏱ Vlerësohet: <strong style={{ color: '#0066ff' }}>{dynamicWait.display_range}</strong>
+                      ⏱ Vlerësohet: <strong style={{ color: '#263A32' }}>{dynamicWait.display_range}</strong>
                     </div>
                   ) : (
                     <div style={{ fontSize: '12px', color: '#64748b' }}>Dërgesë sa më shpejt</div>
@@ -649,16 +649,16 @@ export default function Checkout() {
                     flex: 1,
                     padding: '14px',
                     borderRadius: '12px',
-                    border: `2px solid ${fulfillmentType === 'scheduled' ? '#0066ff' : '#e2e8f0'}`,
-                    backgroundColor: fulfillmentType === 'scheduled' ? 'rgba(0,102,255,0.06)' : '#f8fafc',
+                    border: `2px solid ${fulfillmentType === 'scheduled' ? '#263A32' : '#E7E3D9'}`,
+                    backgroundColor: fulfillmentType === 'scheduled' ? 'rgba(38, 58, 50,0.06)' : '#F5F2EA',
                     cursor: 'pointer',
                     textAlign: 'left',
                     transition: 'all 0.15s ease'
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                    <Calendar size={16} color={fulfillmentType === 'scheduled' ? '#0066ff' : '#94a3b8'} />
-                    <span style={{ fontWeight: 700, fontSize: '14px', color: fulfillmentType === 'scheduled' ? '#0066ff' : '#374151' }}>
+                    <Calendar size={16} color={fulfillmentType === 'scheduled' ? '#263A32' : '#94a3b8'} />
+                    <span style={{ fontWeight: 700, fontSize: '14px', color: fulfillmentType === 'scheduled' ? '#263A32' : '#374151' }}>
                       Planifiko
                     </span>
                   </div>
@@ -670,7 +670,7 @@ export default function Checkout() {
               {fulfillmentType === 'scheduled' && (
                 <div>
                   {datesLoading ? (
-                    <div style={{ color: '#0066ff', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px', padding: '16px', backgroundColor: '#eff6ff', borderRadius: '10px' }}>
+                    <div style={{ color: '#263A32', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px', padding: '16px', backgroundColor: '#EBF0ED', borderRadius: '10px' }}>
                       <Loader2 size={16} style={{ animation: 'spin 0.8s linear infinite' }} />
                       Duke verifikuar datat dhe oraret e disponueshme të restorantit...
                     </div>
@@ -708,8 +708,8 @@ export default function Checkout() {
                             style={{
                               padding: '8px 16px',
                               borderRadius: '10px',
-                              border: `2px solid ${selectedDate === d.date ? '#0066ff' : '#e2e8f0'}`,
-                              backgroundColor: selectedDate === d.date ? '#0066ff' : '#f8fafc',
+                              border: `2px solid ${selectedDate === d.date ? '#263A32' : '#E7E3D9'}`,
+                              backgroundColor: selectedDate === d.date ? '#263A32' : '#F5F2EA',
                               color: selectedDate === d.date ? '#fff' : '#374151',
                               fontWeight: 600,
                               fontSize: '13px',
@@ -752,8 +752,8 @@ export default function Checkout() {
                                     style={{
                                       padding: '10px 8px',
                                       borderRadius: '10px',
-                                      border: `2px solid ${isSelected ? '#0066ff' : (isUnavailable ? '#f1f5f9' : '#e2e8f0')}`,
-                                      backgroundColor: isSelected ? '#0066ff' : (isUnavailable ? '#f1f5f9' : '#fff'),
+                                      border: `2px solid ${isSelected ? '#263A32' : (isUnavailable ? '#f1f5f9' : '#E7E3D9')}`,
+                                      backgroundColor: isSelected ? '#263A32' : (isUnavailable ? '#f1f5f9' : '#fff'),
                                       color: isSelected ? '#fff' : (isUnavailable ? '#94a3b8' : '#374151'),
                                       fontWeight: 600,
                                       fontSize: '13px',
@@ -782,7 +782,7 @@ export default function Checkout() {
                       )}
                     </>
                   ) : (
-                    <div style={{ color: '#64748b', fontSize: '13px', padding: '12px', backgroundColor: '#f8fafc', borderRadius: '8px' }}>
+                    <div style={{ color: '#64748b', fontSize: '13px', padding: '12px', backgroundColor: '#F5F2EA', borderRadius: '8px' }}>
                       Restoranti nuk ka orare të lira pune për planifikim në ditët në vijim.
                     </div>
                   )}
@@ -914,9 +914,9 @@ export default function Checkout() {
               margin: '14px 0',
               padding: '10px 14px',
               borderRadius: '8px',
-              backgroundColor: fulfillmentType === 'scheduled' ? '#eff6ff' : '#f0fdf4',
+              backgroundColor: fulfillmentType === 'scheduled' ? '#EBF0ED' : '#f0fdf4',
               border: `1px solid ${fulfillmentType === 'scheduled' ? '#bfdbfe' : '#bbf7d0'}`,
-              color: fulfillmentType === 'scheduled' ? '#1d4ed8' : '#15803d',
+              color: fulfillmentType === 'scheduled' ? '#1D2D26' : '#15803d',
               fontSize: '12.5px',
               display: 'flex',
               alignItems: 'center',
@@ -924,7 +924,7 @@ export default function Checkout() {
             }}>
               {fulfillmentType === 'scheduled' ? (
                 <>
-                  <Calendar size={16} color="#2563eb" />
+                  <Calendar size={16} color="#263A32" />
                   <span>
                     {selectedSlot
                       ? <>Planifikuar: <strong>{availableDates.find(d => d.date === selectedDate)?.display_label} • {selectedSlot.display_start}–{selectedSlot.display_end}</strong></>

@@ -264,15 +264,15 @@ export default function DetajetRestorantit() {
 
         <div className="tastio-menu-info-bar">
           <div className="tastio-menu-info-item">
-            <MapPin size={15} color="#0066ff" />
+            <MapPin size={15} color="#263A32" />
             <span><strong>Dega:</strong> {branch?.name || 'Prishtinë'}</span>
           </div>
           <div className="tastio-menu-info-item">
-            <Clock size={15} color="#0066ff" />
+            <Clock size={15} color="#263A32" />
             <span><strong>Orari sot:</strong> {merrTekstinEOraritSot()}</span>
           </div>
           <div className="tastio-menu-info-item">
-            <Zap size={15} color="#0066ff" />
+            <Zap size={15} color="#263A32" />
             <span>
               <strong>Përgatitja:</strong> ~{branch?.current_prep_time_minutes || branch?.default_prep_time_minutes || 20} min
             </span>
@@ -306,7 +306,7 @@ export default function DetajetRestorantit() {
         {restoranti.menu_categories?.map((kat) => (
           <section key={kat.id} id={`menu-cat-${kat.id}`} style={{ marginBottom: '36px', scrollMarginTop: '132px' }}>
             <div style={{ marginBottom: '14px' }}>
-              <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#18181b', margin: '0 0 4px' }}>{kat.name}</h2>
+              <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#252724', margin: '0 0 4px' }}>{kat.name}</h2>
               {kat.description && (
                 <p style={{ color: '#52525b', fontSize: '13.5px', margin: 0 }}>{kat.description}</p>
               )}
@@ -334,7 +334,7 @@ export default function DetajetRestorantit() {
                     <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
-                          <h3 style={{ fontSize: '15.5px', fontWeight: 700, color: '#18181b', margin: 0 }}>{prod.name}</h3>
+                          <h3 style={{ fontSize: '15.5px', fontWeight: 700, color: '#252724', margin: 0 }}>{prod.name}</h3>
                           {isUnavailable && (
                             <span className="badge badge-danger" style={{ fontSize: '10px', textTransform: 'uppercase' }}>
                               {isOutOfStock ? 'I Shitur' : 'Jo Aktiv'}
@@ -359,7 +359,7 @@ export default function DetajetRestorantit() {
                       </div>
 
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                        <span style={{ fontSize: '15.5px', fontWeight: 800, color: '#18181b' }}>
+                        <span style={{ fontSize: '15.5px', fontWeight: 800, color: '#252724' }}>
                           {parseFloat(prod.base_price).toFixed(2)} €
                         </span>
                         <button

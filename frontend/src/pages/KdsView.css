@@ -3,9 +3,9 @@
    ========================================================================== */
 
 :root {
-  --kds-bg-light: #f8fafc;
+  --kds-bg-light: #F5F2EA;
   --kds-card-bg-light: #ffffff;
-  --kds-border-light: #e2e8f0;
+  --kds-border-light: #E7E3D9;
   --kds-text-primary-light: #0f172a;
   --kds-text-secondary-light: #64748b;
 
@@ -15,8 +15,8 @@
   --kds-text-primary-dark: #f1f5f9;
   --kds-text-secondary-dark: #94a3b8;
 
-  --kds-blue: #0066ff;
-  --kds-blue-hover: #0052cc;
+  --kds-blue: #263A32;
+  --kds-blue-hover: #1D2D26;
   --kds-emerald: #10b981;
   --kds-amber: #f59e0b;
   --kds-rose: #ef4444;
@@ -232,7 +232,7 @@
 }
 
 .kds-station-tab:hover {
-  background: rgba(0, 102, 255, 0.08);
+  background: rgba(38, 58, 50, 0.08);
 }
 
 .kds-station-tab.active {
@@ -440,8 +440,8 @@
 }
 
 .kds-item-row:hover {
-  background: rgba(0, 102, 255, 0.05);
-  border-color: rgba(0, 102, 255, 0.2);
+  background: rgba(38, 58, 50, 0.05);
+  border-color: rgba(38, 58, 50, 0.2);
 }
 
 .kds-item-row.is-ready {
@@ -678,7 +678,7 @@
   margin-bottom: 1rem;
   padding: 0.625rem 1rem;
   border-radius: 0.625rem;
-  background: #eff6ff;
+  background: #EBF0ED;
   border: 1px solid #bfdbfe;
   color: #1e40af;
   display: flex;

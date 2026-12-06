@@ -422,7 +422,7 @@ export default function RestaurantOperations({ branchId: propBranchId, isEmbedde
   if (loading) {
     const loadingView = (
       <div style={{ textAlign: 'center', padding: '60px 20px', color: '#64748b' }}>
-        <RefreshCw size={28} style={{ animation: 'spin 1s linear infinite', margin: '0 auto 12px auto', color: '#0066ff' }} />
+        <RefreshCw size={28} style={{ animation: 'spin 1s linear infinite', margin: '0 auto 12px auto', color: '#263A32' }} />
         <div style={{ fontSize: '14.5px', fontWeight: 600 }}>Duke ngarkuar të dhënat e operacioneve të restorantit...</div>
       </div>
     );
@@ -782,7 +782,7 @@ export default function RestaurantOperations({ branchId: propBranchId, isEmbedde
                 {!day.is_closed && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '8px', borderTop: '1px dashed var(--color-border)' }}>
                     {day.intervals?.map((interval, idx) => (
-                      <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', backgroundColor: '#f8fafc', padding: '10px 14px', borderRadius: '8px' }}>
+                      <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', backgroundColor: '#F5F2EA', padding: '10px 14px', borderRadius: '8px' }}>
                         <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--color-primary)', width: '75px' }}>
                           Intervali {idx + 1}:
                         </span>
@@ -901,7 +901,7 @@ export default function RestaurantOperations({ branchId: propBranchId, isEmbedde
                 />
               </div>
 
-              <div style={{ padding: '12px', backgroundColor: '#f8fafc', borderRadius: '8px', border: '1px solid var(--color-border)' }}>
+              <div style={{ padding: '12px', backgroundColor: '#F5F2EA', borderRadius: '8px', border: '1px solid var(--color-border)' }}>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 700, fontSize: '13px' }}>
                   <input
                     type="checkbox"
@@ -974,7 +974,7 @@ export default function RestaurantOperations({ branchId: propBranchId, isEmbedde
                       alignItems: 'center',
                       padding: '14px 18px',
                       borderRadius: '10px',
-                      backgroundColor: '#f8fafc',
+                      backgroundColor: '#F5F2EA',
                       border: '1px solid var(--color-border)',
                       flexWrap: 'wrap',
                       gap: '10px'
@@ -1077,7 +1077,7 @@ export default function RestaurantOperations({ branchId: propBranchId, isEmbedde
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13px' }}>
                   <thead>
-                    <tr style={{ backgroundColor: '#f8fafc', borderBottom: '2px solid var(--color-border)', color: '#4b5563' }}>
+                    <tr style={{ backgroundColor: '#F5F2EA', borderBottom: '2px solid var(--color-border)', color: '#4b5563' }}>
                       <th style={{ padding: '14px 18px' }}>Artikulli</th>
                       <th style={{ padding: '14px 18px' }}>Kategoria</th>
                       <th style={{ padding: '14px 18px' }}>Çmimi</th>
@@ -1269,7 +1269,7 @@ export default function RestaurantOperations({ branchId: propBranchId, isEmbedde
         <div>
           {capacityLoading ? (
             <div style={{ textAlign: 'center', padding: '40px', color: '#64748b' }}>
-              <RefreshCw size={22} style={{ animation: 'spin 1s linear infinite', margin: '0 auto 10px', color: '#0066ff' }} />
+              <RefreshCw size={22} style={{ animation: 'spin 1s linear infinite', margin: '0 auto 10px', color: '#263A32' }} />
               <div style={{ fontSize: '14px', fontWeight: 600 }}>Duke ngarkuar kapacitetin...</div>
             </div>
           ) : (
@@ -1351,7 +1351,7 @@ export default function RestaurantOperations({ branchId: propBranchId, isEmbedde
                   <div style={{ overflowX: 'auto' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
                       <thead>
-                        <tr style={{ backgroundColor: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
+                        <tr style={{ backgroundColor: '#F5F2EA', borderBottom: '2px solid #E7E3D9' }}>
                           {['Ora', 'Totale', 'Dërgesa', 'Marrje', 'Kapaciteti', 'Ngarkesa'].map(h => (
                             <th key={h} style={{ padding: '10px 12px', textAlign: 'left', fontWeight: 700, color: '#475569' }}>{h}</th>
                           ))}
@@ -1372,7 +1372,7 @@ export default function RestaurantOperations({ branchId: propBranchId, isEmbedde
                               <td style={{ padding: '10px 12px' }}>{slot.booked_pickup_count} / {slot.max_pickup_capacity}</td>
                               <td style={{ padding: '10px 12px' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                  <div style={{ flex: 1, height: '6px', backgroundColor: '#e2e8f0', borderRadius: '3px', maxWidth: '80px' }}>
+                                  <div style={{ flex: 1, height: '6px', backgroundColor: '#E7E3D9', borderRadius: '3px', maxWidth: '80px' }}>
                                     <div style={{
                                       height: '100%', borderRadius: '3px', width: `${Math.min(pct, 100)}%`,
                                       backgroundColor: isFull ? '#ef4444' : (isHigh ? '#f59e0b' : '#10b981')
@@ -1406,7 +1406,7 @@ export default function RestaurantOperations({ branchId: propBranchId, isEmbedde
                   <div style={{ marginBottom: '20px', overflowX: 'auto' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
                       <thead>
-                        <tr style={{ backgroundColor: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
+                        <tr style={{ backgroundColor: '#F5F2EA', borderBottom: '2px solid #E7E3D9' }}>
                           {['Data / Dita', 'Max Total', 'Max Dërgesa', 'Max Marrje', 'Mbyllur', 'Arsyeja', ''].map(h => (
                             <th key={h} style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, color: '#475569' }}>{h}</th>
                           ))}
@@ -1485,7 +1485,7 @@ export default function RestaurantOperations({ branchId: propBranchId, isEmbedde
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                     <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>
-                      <input type="checkbox" checked={newOverride.is_closed} onChange={(e) => setNewOverride(p => ({ ...p, is_closed: e.target.checked }))} style={{ accentColor: '#0066ff' }} />
+                      <input type="checkbox" checked={newOverride.is_closed} onChange={(e) => setNewOverride(p => ({ ...p, is_closed: e.target.checked }))} style={{ accentColor: '#263A32' }} />
                       Mbyll restorantin për këtë ditë/datë
                     </label>
                     <button type="submit" disabled={savingOverride} className="btn btn-primary" style={{ padding: '8px 20px', fontWeight: 700 }}>

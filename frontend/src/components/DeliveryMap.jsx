@@ -47,7 +47,7 @@ export default function DeliveryMap({
       <div style={{
         height: `${height}px`,
         borderRadius: '14px',
-        background: '#f8fafc',
+        background: '#F5F2EA',
         border: '1px dashed #cbd5e1',
         display: 'flex',
         flexDirection: 'column',
@@ -58,7 +58,7 @@ export default function DeliveryMap({
         color: '#64748b'
       }}>
         <MapPin size={28} style={{ color: '#94a3b8', marginBottom: '8px' }} />
-        <div style={{ fontWeight: 700, fontSize: '14px', color: '#18181b' }}>
+        <div style={{ fontWeight: 700, fontSize: '14px', color: '#252724' }}>
           Koordinatat GPS nuk janë të disponueshme ende
         </div>
         <div style={{ fontSize: '12.5px', marginTop: '4px', maxWidth: '320px' }}>
@@ -131,7 +131,7 @@ export default function DeliveryMap({
       height: `${height}px`,
       borderRadius: '14px',
       overflow: 'hidden',
-      border: '1px solid #e2e8f0',
+      border: '1px solid #E7E3D9',
       backgroundColor: '#eef2f6',
       userSelect: 'none',
       cursor: dragging ? 'grabbing' : 'grab',
@@ -177,7 +177,7 @@ export default function DeliveryMap({
             y1={pickupPt.y}
             x2={courierPt.x}
             y2={courierPt.y}
-            stroke="#0066ff"
+            stroke="#263A32"
             strokeWidth="3"
             strokeDasharray="6 4"
           />
@@ -199,7 +199,7 @@ export default function DeliveryMap({
             y1={pickupPt.y}
             x2={dropoffPt.x}
             y2={dropoffPt.y}
-            stroke="#0066ff"
+            stroke="#263A32"
             strokeWidth="2.5"
             strokeDasharray="5 5"
           />
@@ -219,7 +219,7 @@ export default function DeliveryMap({
           }}
         >
           <div style={{
-            background: '#18181b',
+            background: '#252724',
             color: '#fff',
             padding: '4px 8px',
             borderRadius: '8px',
@@ -234,7 +234,7 @@ export default function DeliveryMap({
             <Store size={12} />
             <span>{pickup.label || 'Restoranti'}</span>
           </div>
-          <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#18181b', border: '2px solid #fff', margin: '2px auto 0' }} />
+          <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#252724', border: '2px solid #fff', margin: '2px auto 0' }} />
         </div>
       )}
 
@@ -286,19 +286,19 @@ export default function DeliveryMap({
             width: '34px',
             height: '34px',
             borderRadius: '50%',
-            background: '#0066ff',
+            background: '#263A32',
             color: '#fff',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             border: '3px solid #fff',
-            boxShadow: '0 0 0 6px rgba(0,102,255,0.22), 0 4px 12px rgba(0,102,255,0.4)',
+            boxShadow: '0 0 0 6px rgba(38, 58, 50,0.22), 0 4px 12px rgba(38, 58, 50,0.4)',
           }}>
             <Navigation size={15} />
           </div>
           <div style={{
             marginTop: '3px',
-            background: '#0066ff',
+            background: '#263A32',
             color: '#fff',
             padding: '2px 7px',
             borderRadius: '6px',
@@ -328,7 +328,7 @@ export default function DeliveryMap({
         <button
           type="button"
           onClick={() => setZoom((z) => Math.min(18, z + 1))}
-          style={{ width: '30px', height: '30px', borderRadius: '8px', border: '1px solid #e2e8f0', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+          style={{ width: '30px', height: '30px', borderRadius: '8px', border: '1px solid #E7E3D9', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
           title="Zmadho"
         >
           <Plus size={14} />
@@ -336,7 +336,7 @@ export default function DeliveryMap({
         <button
           type="button"
           onClick={() => setZoom((z) => Math.max(10, z - 1))}
-          style={{ width: '30px', height: '30px', borderRadius: '8px', border: '1px solid #e2e8f0', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+          style={{ width: '30px', height: '30px', borderRadius: '8px', border: '1px solid #E7E3D9', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
           title="Zvogëlo"
         >
           <Minus size={14} />
@@ -344,7 +344,7 @@ export default function DeliveryMap({
         <button
           type="button"
           onClick={() => setPanOffset({ x: 0, y: 0 })}
-          style={{ width: '30px', height: '30px', borderRadius: '8px', border: '1px solid #e2e8f0', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+          style={{ width: '30px', height: '30px', borderRadius: '8px', border: '1px solid #E7E3D9', background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
           title="Qendërzo hartën"
         >
           <LocateFixed size={14} />
@@ -369,7 +369,7 @@ export default function DeliveryMap({
         }}
       >
         <div style={{
-          background: 'rgba(24,24,27,0.88)',
+          background: 'rgba(37, 39, 36,0.88)',
           color: '#fff',
           padding: '5px 10px',
           borderRadius: '8px',
@@ -402,7 +402,7 @@ export default function DeliveryMap({
             rel="noopener noreferrer"
             style={{
               background: '#fff',
-              color: '#0066ff',
+              color: '#263A32',
               padding: '5px 10px',
               borderRadius: '8px',
               fontSize: '11.5px',

@@ -1,18 +1,19 @@
 /* ==========================================================================
    Tastio Design System & Global Styles
-   E frymëzuar nga Wolt: Pastërti, Modernizëm dhe Qartësi Komerciale
-   Ngjyra Zyrtare: Tastio Electric Blue (#0066FF) & Deep Charcoal (#18181B)
+   Identiteti Vizual: Warm Premium – Natural
+   Forest Green (#263A32), Warm Cream (#F5F2EA), Terracotta (#B96F4A), Charcoal (#252724)
    ========================================================================== */
 
 :root {
   --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   
-  /* Paleta Zyrtare e Ngjyrave Tastio */
-  --color-primary: #0066ff;
-  --color-primary-hover: #0052cc;
-  --color-primary-light: #eef4ff;
-  --color-accent: #0066ff;
-  --color-accent-subtle: #f0f6ff;
+  /* Paleta Zyrtare e Ngjyrave Tastio (Warm Premium – Natural) */
+  --color-primary: #263A32;
+  --color-primary-hover: #1D2D26;
+  --color-primary-light: #EBF0ED;
+  --color-accent: #B96F4A;
+  --color-accent-hover: #A35E3C;
+  --color-accent-subtle: #FAF0EB;
 
   --color-success: #059669;
   --color-success-light: #ecfdf5;
@@ -21,22 +22,22 @@
   --color-danger: #dc2626;
   --color-danger-light: #fef2f2;
 
-  --color-text-main: #18181b;
-  --color-text-muted: #52525b;
-  --color-text-subtle: #71717a;
+  --color-text-main: #252724;
+  --color-text-muted: #4A4D48;
+  --color-text-subtle: #6B6E68;
 
-  --color-bg-body: #ffffff;
-  --color-bg-card: #ffffff;
-  --color-bg-surface: #f5f5f5;
+  --color-bg-body: #F5F2EA;
+  --color-bg-card: #FFFFFF;
+  --color-bg-surface: #F5F2EA;
 
-  --color-border: #e5e7eb;
-  --color-border-subtle: #f0f0f2;
+  --color-border: #E7E3D9;
+  --color-border-subtle: #EFECE4;
 
   /* Elevation */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.04);
-  --shadow-md: 0 4px 8px -2px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.04);
-  --shadow-lg: 0 10px 18px -4px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.04);
-  --shadow-card: 0 1px 3px rgba(24, 24, 27, 0.04);
+  --shadow-sm: 0 1px 2px 0 rgb(37 39 36 / 0.04);
+  --shadow-md: 0 4px 8px -2px rgb(37 39 36 / 0.06), 0 2px 4px -2px rgb(37 39 36 / 0.04);
+  --shadow-lg: 0 10px 18px -4px rgb(37 39 36 / 0.08), 0 4px 6px -4px rgb(37 39 36 / 0.04);
+  --shadow-card: 0 1px 3px rgba(37, 39, 36, 0.05);
 
   /* Radius */
   --radius-sm: 6px;

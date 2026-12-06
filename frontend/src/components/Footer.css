@@ -12,7 +12,7 @@
 .tastio-footer {
   position: relative;
   z-index: 1;
-  background-color: #18181b;
+  background-color: #252724;
   color: #a1a1aa;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -94,8 +94,8 @@
 }
 
 .tastio-footer-social-btn:hover {
-  background: #0066ff;
-  border-color: #0066ff;
+  background: #263A32;
+  border-color: #263A32;
   transform: translateY(-2px);
   color: #ffffff;
 }

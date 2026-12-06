@@ -557,17 +557,17 @@ export default function Restorantet() {
         <div className="tastio-catalog-toolbar">
           <div className="tastio-catalog-results-info">
             {ofertaNgaUrl === 'zbritje' && (
-              <span style={{ marginRight: '10px', color: '#0066ff', fontWeight: 600 }}>
+              <span style={{ marginRight: '10px', color: '#263A32', fontWeight: 600 }}>
                 Filtri: Produkte me zbritje •
               </span>
             )}
             {ofertaNgaUrl === 'dergesa' && (
-              <span style={{ marginRight: '10px', color: '#0066ff', fontWeight: 600 }}>
+              <span style={{ marginRight: '10px', color: '#263A32', fontWeight: 600 }}>
                 Marrje vetë (Pickup): 0.00 € • Dërgesa në {selectedCity} •
               </span>
             )}
             {adresaNgaUrl && (
-              <span style={{ marginRight: '10px', color: '#0066ff' }}>
+              <span style={{ marginRight: '10px', color: '#263A32' }}>
                 Adresa: <strong>{adresaNgaUrl}</strong> •
               </span>
             )}
@@ -813,7 +813,7 @@ export default function Restorantet() {
                   </div>
                   <Link
                     to={`/restorante/${modalProduct.restorantiSlug}`}
-                    style={{ fontSize: '13px', fontWeight: 700, color: '#0066ff', textDecoration: 'none' }}
+                    style={{ fontSize: '13px', fontWeight: 700, color: '#263A32', textDecoration: 'none' }}
                   >
                     {modalProduct.restoranti} →
                   </Link>
@@ -844,9 +844,9 @@ export default function Restorantet() {
                               alignItems: 'center',
                               padding: '9px 12px',
                               borderRadius: '10px',
-                              border: selected ? '1.5px solid #0066ff' : '1px solid #e5e7eb',
-                              background: selected ? '#f0f6ff' : '#ffffff',
-                              color: '#18181b',
+                              border: selected ? '1.5px solid #263A32' : '1px solid #E7E3D9',
+                              background: selected ? '#EBF0ED' : '#ffffff',
+                              color: '#252724',
                               fontSize: '13px',
                               fontWeight: selected ? 600 : 500,
                               cursor: 'pointer',
@@ -854,7 +854,7 @@ export default function Restorantet() {
                             }}
                           >
                             <span>{choice.name}</span>
-                            <span style={{ color: addPrice > 0 ? '#0066ff' : '#71717a', fontWeight: 600 }}>
+                            <span style={{ color: addPrice > 0 ? '#263A32' : '#71717a', fontWeight: 600 }}>
                               {addPrice > 0 ? `+${addPrice.toFixed(2)} €` : 'Falas'}
                             </span>
                           </button>

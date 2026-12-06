@@ -20,8 +20,8 @@ const STATUS_LABELS = {
   pending: { label: 'Në pritje', bg: '#fffbeb', color: '#b45309' },
   approved: { label: 'Aprovuar', bg: '#ecfdf5', color: '#047857' },
   rejected: { label: 'Refuzuar', bg: '#fef2f2', color: '#b91c1c' },
-  contacted: { label: 'Kontaktuar', bg: '#eff6ff', color: '#0066ff' },
-  reviewing: { label: 'Në shqyrtim', bg: '#eff6ff', color: '#0066ff' },
+  contacted: { label: 'Kontaktuar', bg: '#EBF0ED', color: '#263A32' },
+  reviewing: { label: 'Në shqyrtim', bg: '#EBF0ED', color: '#263A32' },
   shortlisted: { label: 'Listë e ngushtë', bg: '#eef2ff', color: '#4338ca' },
   hired: { label: 'Punësuar', bg: '#ecfdf5', color: '#047857' },
 };
@@ -158,7 +158,7 @@ export default function AdminApplicationsManagement() {
   };
 
   const renderBadge = (status) => {
-    const info = STATUS_LABELS[status] || { label: status, bg: '#f4f4f5', color: '#18181b' };
+    const info = STATUS_LABELS[status] || { label: status, bg: '#f4f4f5', color: '#252724' };
     return (
       <span style={{
         display: 'inline-block',
@@ -207,9 +207,9 @@ export default function AdminApplicationsManagement() {
               style={{
                 padding: '9px 14px',
                 borderRadius: '10px',
-                border: active ? '1.5px solid #0066ff' : '1px solid #e5e7eb',
-                background: active ? '#eff6ff' : '#ffffff',
-                color: active ? '#0066ff' : '#18181b',
+                border: active ? '1.5px solid #263A32' : '1px solid #E7E3D9',
+                background: active ? '#EBF0ED' : '#ffffff',
+                color: active ? '#263A32' : '#252724',
                 fontSize: '13px',
                 fontWeight: 700,
                 cursor: 'pointer',
@@ -224,7 +224,7 @@ export default function AdminApplicationsManagement() {
                 padding: '1px 7px',
                 borderRadius: '999px',
                 fontSize: '11.5px',
-                background: active ? '#0066ff' : '#f4f4f5',
+                background: active ? '#263A32' : '#f4f4f5',
                 color: active ? '#ffffff' : '#52525b',
               }}>
                 {t.count}
@@ -237,7 +237,7 @@ export default function AdminApplicationsManagement() {
       {/* Filters Toolbar */}
       <div style={{
         background: '#ffffff',
-        border: '1px solid #e5e7eb',
+        border: '1px solid #E7E3D9',
         borderRadius: '14px',
         padding: '16px',
         marginBottom: '20px',
@@ -259,7 +259,7 @@ export default function AdminApplicationsManagement() {
                 width: '100%',
                 padding: '9px 12px 9px 36px',
                 borderRadius: '10px',
-                border: '1px solid #e5e7eb',
+                border: '1px solid #E7E3D9',
                 fontSize: '13.5px',
               }}
             />
@@ -269,7 +269,7 @@ export default function AdminApplicationsManagement() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              style={{ padding: '9px 12px', borderRadius: '10px', border: '1px solid #e5e7eb', fontSize: '13.5px' }}
+              style={{ padding: '9px 12px', borderRadius: '10px', border: '1px solid #E7E3D9', fontSize: '13.5px' }}
             >
               <option value="all">Të gjitha statuset</option>
               <option value="pending">Në pritje</option>
@@ -312,7 +312,7 @@ export default function AdminApplicationsManagement() {
       )}
 
       {/* Table */}
-      <div style={{ background: '#ffffff', border: '1px solid #e5e7eb', borderRadius: '14px', overflow: 'hidden' }}>
+      <div style={{ background: '#ffffff', border: '1px solid #E7E3D9', borderRadius: '14px', overflow: 'hidden' }}>
         {loading ? (
           <div style={{ padding: '40px', textAlign: 'center', color: '#71717a' }}>Duke ngarkuar të dhënat...</div>
         ) : rows.length === 0 ? (
@@ -321,7 +321,7 @@ export default function AdminApplicationsManagement() {
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13.5px' }}>
               <thead>
-                <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e5e7eb', textAlign: 'left', color: '#52525b' }}>
+                <tr style={{ background: '#F5F2EA', borderBottom: '1px solid #E7E3D9', textAlign: 'left', color: '#52525b' }}>
                   {subTab === 'openings' ? (
                     <>
                       <th style={{ padding: '12px 16px' }}>Pozita</th>
@@ -345,7 +345,7 @@ export default function AdminApplicationsManagement() {
               <tbody>
                 {subTab === 'openings' ? rows.map((job) => (
                   <tr key={job.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                    <td style={{ padding: '12px 16px', fontWeight: 700, color: '#18181b' }}>
+                    <td style={{ padding: '12px 16px', fontWeight: 700, color: '#252724' }}>
                       {job.title}
                       {job.is_demo && (
                         <span style={{ marginLeft: '8px', fontSize: '11px', padding: '2px 6px', borderRadius: '6px', background: '#f4f4f5', color: '#71717a' }}>
@@ -397,7 +397,7 @@ export default function AdminApplicationsManagement() {
 
                   return (
                     <tr key={item.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                      <td style={{ padding: '12px 16px', fontWeight: 700, color: '#18181b' }}>{primaryTitle}</td>
+                      <td style={{ padding: '12px 16px', fontWeight: 700, color: '#252724' }}>{primaryTitle}</td>
                       <td style={{ padding: '12px 16px', color: '#52525b' }}>
                         <div>{emailVal}</div>
                         <div style={{ fontSize: '12px', color: '#71717a' }}>{item.phone}</div>
@@ -440,13 +440,13 @@ export default function AdminApplicationsManagement() {
               </button>
             </div>
 
-            <div style={{ background: '#f8fafc', border: '1px solid #e5e7eb', borderRadius: '12px', padding: '14px', fontSize: '13.5px', marginBottom: '16px', display: 'grid', gap: '8px' }}>
+            <div style={{ background: '#F5F2EA', border: '1px solid #E7E3D9', borderRadius: '12px', padding: '14px', fontSize: '13.5px', marginBottom: '16px', display: 'grid', gap: '8px' }}>
               {Object.entries(detailModal.item)
                 .filter(([k]) => !['reviewed_by', 'created_user', 'created_courier', 'job_opening', 'reviewed_by_user_id', 'updated_at'].includes(k))
                 .map(([k, v]) => (
-                  <div key={k} style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', borderBottom: '1px solid #e5e7eb', paddingBottom: '6px' }}>
+                  <div key={k} style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', borderBottom: '1px solid #E7E3D9', paddingBottom: '6px' }}>
                     <strong style={{ color: '#52525b' }}>{k}</strong>
-                    <span style={{ color: '#18181b', textAlign: 'right', wordBreak: 'break-word' }}>{v === null || v === '' ? '—' : String(v)}</span>
+                    <span style={{ color: '#252724', textAlign: 'right', wordBreak: 'break-word' }}>{v === null || v === '' ? '—' : String(v)}</span>
                   </div>
                 ))}
             </div>
@@ -458,7 +458,7 @@ export default function AdminApplicationsManagement() {
                 value={adminNotes}
                 onChange={(e) => setAdminNotes(e.target.value)}
                 placeholder="Arsyeja ose komenti i shqyrtimit..."
-                style={{ width: '100%', padding: '10px', borderRadius: '10px', border: '1px solid #e5e7eb', fontSize: '13.5px' }}
+                style={{ width: '100%', padding: '10px', borderRadius: '10px', border: '1px solid #E7E3D9', fontSize: '13.5px' }}
               />
             </div>
 
@@ -534,12 +534,12 @@ export default function AdminApplicationsManagement() {
               </button>
             </div>
             <form onSubmit={handleCreateJob} style={{ display: 'grid', gap: '12px' }}>
-              <input type="text" required placeholder="Titulli i pozitës *" value={newJob.title} onChange={(e) => setNewJob({ ...newJob, title: e.target.value })} style={{ padding: '10px', borderRadius: '10px', border: '1px solid #e5e7eb' }} />
-              <input type="text" required placeholder="Departamenti *" value={newJob.department} onChange={(e) => setNewJob({ ...newJob, department: e.target.value })} style={{ padding: '10px', borderRadius: '10px', border: '1px solid #e5e7eb' }} />
-              <input type="text" required placeholder="Lokacioni *" value={newJob.location} onChange={(e) => setNewJob({ ...newJob, location: e.target.value })} style={{ padding: '10px', borderRadius: '10px', border: '1px solid #e5e7eb' }} />
-              <input type="text" required placeholder="Orari (psh. Orar i plotë) *" value={newJob.employment_type} onChange={(e) => setNewJob({ ...newJob, employment_type: e.target.value })} style={{ padding: '10px', borderRadius: '10px', border: '1px solid #e5e7eb' }} />
-              <textarea required rows={3} placeholder="Përshkrimi i pozitës *" value={newJob.description} onChange={(e) => setNewJob({ ...newJob, description: e.target.value })} style={{ padding: '10px', borderRadius: '10px', border: '1px solid #e5e7eb' }} />
-              <textarea rows={3} placeholder="Kërkesat (një për rresht, opsionale)" value={newJob.requirementsText} onChange={(e) => setNewJob({ ...newJob, requirementsText: e.target.value })} style={{ padding: '10px', borderRadius: '10px', border: '1px solid #e5e7eb' }} />
+              <input type="text" required placeholder="Titulli i pozitës *" value={newJob.title} onChange={(e) => setNewJob({ ...newJob, title: e.target.value })} style={{ padding: '10px', borderRadius: '10px', border: '1px solid #E7E3D9' }} />
+              <input type="text" required placeholder="Departamenti *" value={newJob.department} onChange={(e) => setNewJob({ ...newJob, department: e.target.value })} style={{ padding: '10px', borderRadius: '10px', border: '1px solid #E7E3D9' }} />
+              <input type="text" required placeholder="Lokacioni *" value={newJob.location} onChange={(e) => setNewJob({ ...newJob, location: e.target.value })} style={{ padding: '10px', borderRadius: '10px', border: '1px solid #E7E3D9' }} />
+              <input type="text" required placeholder="Orari (psh. Orar i plotë) *" value={newJob.employment_type} onChange={(e) => setNewJob({ ...newJob, employment_type: e.target.value })} style={{ padding: '10px', borderRadius: '10px', border: '1px solid #E7E3D9' }} />
+              <textarea required rows={3} placeholder="Përshkrimi i pozitës *" value={newJob.description} onChange={(e) => setNewJob({ ...newJob, description: e.target.value })} style={{ padding: '10px', borderRadius: '10px', border: '1px solid #E7E3D9' }} />
+              <textarea rows={3} placeholder="Kërkesat (një për rresht, opsionale)" value={newJob.requirementsText} onChange={(e) => setNewJob({ ...newJob, requirementsText: e.target.value })} style={{ padding: '10px', borderRadius: '10px', border: '1px solid #E7E3D9' }} />
               <button type="submit" disabled={busyId === 'new-job'} className="btn btn-primary" style={{ padding: '11px', borderRadius: '10px', fontWeight: 700 }}>
                 {busyId === 'new-job' ? 'Duke ruajtur...' : 'Publiko Pozitën'}
               </button>

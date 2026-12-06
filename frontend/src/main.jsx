@@ -21,7 +21,7 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{ padding: '40px', fontFamily: 'sans-serif', maxWidth: '600px', margin: '40px auto', background: '#fff', border: '1px solid #e2e8f0', borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
+        <div style={{ padding: '40px', fontFamily: 'sans-serif', maxWidth: '600px', margin: '40px auto', background: '#fff', border: '1px solid #E7E3D9', borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
           <h2 style={{ color: '#dc2626', marginBottom: '12px' }}>Ndodhi një gabim gjatë ngarkimit</h2>
           <p style={{ color: '#475569', marginBottom: '16px' }}>{this.state.error?.message || 'Gabim i papritur'}</p>
           <button

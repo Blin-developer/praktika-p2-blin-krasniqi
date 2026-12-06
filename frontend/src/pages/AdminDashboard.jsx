@@ -233,7 +233,7 @@ export default function PaneliAdministrimit() {
           backgroundColor: '#f1f5f9',
           borderRadius: '12px',
           marginBottom: '28px',
-          border: '1px solid #e2e8f0',
+          border: '1px solid #E7E3D9',
           gap: '4px'
         }}>
           <button
@@ -247,7 +247,7 @@ export default function PaneliAdministrimit() {
               fontWeight: 800,
               cursor: 'pointer',
               backgroundColor: paneliAktiv === 'porosite' ? '#ffffff' : 'transparent',
-              color: paneliAktiv === 'porosite' ? '#0066ff' : '#64748b',
+              color: paneliAktiv === 'porosite' ? '#263A32' : '#64748b',
               boxShadow: paneliAktiv === 'porosite' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
               display: 'inline-flex',
               alignItems: 'center',
@@ -269,7 +269,7 @@ export default function PaneliAdministrimit() {
               fontWeight: 800,
               cursor: 'pointer',
               backgroundColor: paneliAktiv === 'dergesat' ? '#ffffff' : 'transparent',
-              color: paneliAktiv === 'dergesat' ? '#0066ff' : '#64748b',
+              color: paneliAktiv === 'dergesat' ? '#263A32' : '#64748b',
               boxShadow: paneliAktiv === 'dergesat' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
               display: 'inline-flex',
               alignItems: 'center',
@@ -291,7 +291,7 @@ export default function PaneliAdministrimit() {
               fontWeight: 800,
               cursor: 'pointer',
               backgroundColor: paneliAktiv === 'operacionet' ? '#ffffff' : 'transparent',
-              color: paneliAktiv === 'operacionet' ? '#0066ff' : '#64748b',
+              color: paneliAktiv === 'operacionet' ? '#263A32' : '#64748b',
               boxShadow: paneliAktiv === 'operacionet' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
               display: 'inline-flex',
               alignItems: 'center',
@@ -313,7 +313,7 @@ export default function PaneliAdministrimit() {
               fontWeight: 800,
               cursor: 'pointer',
               backgroundColor: paneliAktiv === 'financat' ? '#ffffff' : 'transparent',
-              color: paneliAktiv === 'financat' ? '#0066ff' : '#64748b',
+              color: paneliAktiv === 'financat' ? '#263A32' : '#64748b',
               boxShadow: paneliAktiv === 'financat' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
               display: 'inline-flex',
               alignItems: 'center',
@@ -336,7 +336,7 @@ export default function PaneliAdministrimit() {
                 fontWeight: 800,
                 cursor: 'pointer',
                 backgroundColor: paneliAktiv === 'aplikimet' ? '#ffffff' : 'transparent',
-                color: paneliAktiv === 'aplikimet' ? '#0066ff' : '#64748b',
+                color: paneliAktiv === 'aplikimet' ? '#263A32' : '#64748b',
                 boxShadow: paneliAktiv === 'aplikimet' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -370,13 +370,13 @@ export default function PaneliAdministrimit() {
                 <div style={{
                   background: '#ffffff',
                   borderRadius: '16px',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid #E7E3D9',
                   padding: '22px',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ fontSize: '13px', color: '#64748b', fontWeight: 600 }}>Përdorues në Platformë</span>
-                    <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0066ff' }}>
+                    <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#263A32' }}>
                       <Users size={16} />
                     </div>
                   </div>
@@ -391,17 +391,17 @@ export default function PaneliAdministrimit() {
                 <div style={{
                   background: '#ffffff',
                   borderRadius: '16px',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid #E7E3D9',
                   padding: '22px',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ fontSize: '13px', color: '#64748b', fontWeight: 600 }}>Restorante & Degë</span>
-                    <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(0, 102, 255, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0066ff' }}>
+                    <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(38, 58, 50, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#263A32' }}>
                       <Building2 size={16} />
                     </div>
                   </div>
-                  <div style={{ fontSize: '28px', fontWeight: 800, marginTop: '8px', color: '#0066ff' }}>
+                  <div style={{ fontSize: '28px', fontWeight: 800, marginTop: '8px', color: '#263A32' }}>
                     {metrikatLoading ? '...' : `${metrikat?.total_restaurants || 0} / ${metrikat?.total_branches || 0}`}
                   </div>
                   <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px' }}>
@@ -412,7 +412,7 @@ export default function PaneliAdministrimit() {
                 <div style={{
                   background: '#ffffff',
                   borderRadius: '16px',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid #E7E3D9',
                   padding: '22px',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
                 }}>
@@ -433,7 +433,7 @@ export default function PaneliAdministrimit() {
                 <div style={{
                   background: '#ffffff',
                   borderRadius: '16px',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid #E7E3D9',
                   padding: '22px',
                   boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
                 }}>
@@ -486,7 +486,7 @@ export default function PaneliAdministrimit() {
             <div style={{
               background: '#ffffff',
               borderRadius: '16px',
-              border: '1px solid #e2e8f0',
+              border: '1px solid #E7E3D9',
               padding: '24px',
               marginBottom: '32px',
               boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
@@ -500,7 +500,7 @@ export default function PaneliAdministrimit() {
                     Filtroni, kërkoni dhe përditësoni statusin e secilës porosi me regjistrim të plotë të historikut.
                   </p>
                 </div>
-                <div style={{ fontSize: '13px', fontWeight: 700, color: '#0066ff' }}>
+                <div style={{ fontSize: '13px', fontWeight: 700, color: '#263A32' }}>
                   Gjithsej të gjetura: {summary.total_orders} porosi
                 </div>
               </div>
@@ -531,7 +531,7 @@ export default function PaneliAdministrimit() {
                         gap: '8px',
                         border: 'none',
                         cursor: 'pointer',
-                        backgroundColor: isActive ? '#0066ff' : '#f1f5f9',
+                        backgroundColor: isActive ? '#263A32' : '#f1f5f9',
                         color: isActive ? '#ffffff' : '#475569',
                         fontWeight: isActive ? 700 : 600,
                         transition: 'all 0.15s ease'
@@ -539,7 +539,7 @@ export default function PaneliAdministrimit() {
                     >
                       <span>{tab.label}</span>
                       <span style={{
-                        background: isActive ? 'rgba(255,255,255,0.25)' : '#e2e8f0',
+                        background: isActive ? 'rgba(255,255,255,0.25)' : '#E7E3D9',
                         color: isActive ? '#ffffff' : '#334155',
                         padding: '1px 7px',
                         borderRadius: '10px',
@@ -638,11 +638,11 @@ export default function PaneliAdministrimit() {
               {/* Tabela e Porosive */}
               {porositeLoading ? (
                 <div style={{ textAlign: 'center', padding: '60px 0', color: '#64748b' }}>
-                  <RefreshCw size={24} style={{ animation: 'spin 1s linear infinite', color: '#0066ff', margin: '0 auto 12px' }} />
+                  <RefreshCw size={24} style={{ animation: 'spin 1s linear infinite', color: '#263A32', margin: '0 auto 12px' }} />
                   <div style={{ fontSize: '14.5px', fontWeight: 600 }}>Duke ngarkuar porositë nga databaza...</div>
                 </div>
               ) : porosite.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '60px 20px', backgroundColor: '#f8fafc', borderRadius: '12px' }}>
+                <div style={{ textAlign: 'center', padding: '60px 20px', backgroundColor: '#F5F2EA', borderRadius: '12px' }}>
                   <p style={{ color: '#64748b', fontSize: '14.5px', margin: 0 }}>
                     Nuk u gjet asnjë porosi me këto kritere filtrimi.
                   </p>
@@ -651,7 +651,7 @@ export default function PaneliAdministrimit() {
                 <div style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13.5px', textAlign: 'left' }}>
                     <thead>
-                      <tr style={{ borderBottom: '2px solid #e2e8f0', color: '#64748b', fontSize: '12px', textTransform: 'uppercase' }}>
+                      <tr style={{ borderBottom: '2px solid #E7E3D9', color: '#64748b', fontSize: '12px', textTransform: 'uppercase' }}>
                         <th style={{ padding: '12px 14px' }}>Porosia</th>
                         <th style={{ padding: '12px 14px' }}>Klienti</th>
                         <th style={{ padding: '12px 14px' }}>Restoranti / Dega</th>
@@ -838,7 +838,7 @@ export default function PaneliAdministrimit() {
                     </button>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', backgroundColor: '#f8fafc', padding: '16px', borderRadius: '12px', marginBottom: '20px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', backgroundColor: '#F5F2EA', padding: '16px', borderRadius: '12px', marginBottom: '20px' }}>
                     <div>
                       <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>Klienti</div>
                       <div style={{ fontSize: '15px', fontWeight: 700, marginTop: '2px' }}>{selectedOrder.customer_name || selectedOrder.customer?.name}</div>
@@ -858,7 +858,7 @@ export default function PaneliAdministrimit() {
 
                   <div style={{ marginBottom: '20px' }}>
                     <h4 style={{ fontSize: '14.5px', fontWeight: 700, marginBottom: '10px' }}>Artikujt e Përfshirë ({selectedOrder.items?.length || 0}):</h4>
-                    <div style={{ border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden' }}>
+                    <div style={{ border: '1px solid #E7E3D9', borderRadius: '10px', overflow: 'hidden' }}>
                       {selectedOrder.items?.map((it) => (
                         <div key={it.id} style={{ padding: '12px 16px', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                           <div>
@@ -877,7 +877,7 @@ export default function PaneliAdministrimit() {
                     </div>
                   </div>
 
-                  <div style={{ backgroundColor: '#f8fafc', padding: '16px', borderRadius: '10px', marginBottom: '20px' }}>
+                  <div style={{ backgroundColor: '#F5F2EA', padding: '16px', borderRadius: '10px', marginBottom: '20px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: '4px' }}>
                       <span>Nëntotali:</span>
                       <span>€{parseFloat(selectedOrder.subtotal).toFixed(2)}</span>
@@ -886,9 +886,9 @@ export default function PaneliAdministrimit() {
                       <span>Tarifa e dërgesës:</span>
                       <span>€{parseFloat(selectedOrder.delivery_fee || 0).toFixed(2)}</span>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '16px', fontWeight: 800, borderTop: '1px solid #e2e8f0', paddingTop: '8px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '16px', fontWeight: 800, borderTop: '1px solid #E7E3D9', paddingTop: '8px' }}>
                       <span>Totali Përfundimtar:</span>
-                      <span style={{ color: '#0066ff' }}>€{parseFloat(selectedOrder.total_price).toFixed(2)}</span>
+                      <span style={{ color: '#263A32' }}>€{parseFloat(selectedOrder.total_price).toFixed(2)}</span>
                     </div>
                   </div>
 
@@ -896,7 +896,7 @@ export default function PaneliAdministrimit() {
                     <h4 style={{ fontSize: '14.5px', fontWeight: 700, marginBottom: '10px' }}>Historiku i Statuseve (Audit Trail):</h4>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       {selectedOrder.status_history?.map((hist) => (
-                        <div key={hist.id} style={{ padding: '10px 14px', borderRadius: '8px', borderLeft: '3px solid #0066ff', backgroundColor: '#f8fafc', fontSize: '12.5px' }}>
+                        <div key={hist.id} style={{ padding: '10px 14px', borderRadius: '8px', borderLeft: '3px solid #263A32', backgroundColor: '#F5F2EA', fontSize: '12.5px' }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                             <span style={{ fontWeight: 700 }}>
                               {hist.from_status ? `${perktheStatusin(hist.from_status)} ➔ ` : ''}{perktheStatusin(hist.to_status)}
@@ -913,7 +913,7 @@ export default function PaneliAdministrimit() {
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', flexWrap: 'wrap', borderTop: '1px solid #e2e8f0', paddingTop: '16px' }}>
+                  <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', flexWrap: 'wrap', borderTop: '1px solid #E7E3D9', paddingTop: '16px' }}>
                     {selectedOrder.status === 'confirmed' && (
                       <button
                         type="button"

@@ -11,7 +11,7 @@
 
 .tastio-settings-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E3D9;
   border-radius: 16px;
   padding: 36px 32px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 10px 25px -5px rgba(0, 0, 0, 0.02);
@@ -30,8 +30,8 @@
   width: 56px;
   height: 56px;
   border-radius: 14px;
-  background-color: rgba(0, 102, 255, 0.1);
-  color: #0066ff;
+  background-color: rgba(38, 58, 50, 0.1);
+  color: #263A32;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -100,8 +100,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background-color: rgba(0, 102, 255, 0.1);
-  color: #0066ff;
+  background-color: rgba(38, 58, 50, 0.1);
+  color: #263A32;
   padding: 4px 10px;
   border-radius: 9999px;
   font-size: 12px;
@@ -112,8 +112,8 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background-color: #F5F2EA;
+  border: 1px solid #E7E3D9;
   border-radius: 10px;
   padding: 12px 14px;
   font-size: 12.5px;
@@ -137,13 +137,13 @@
 }
 
 .tastio-settings-input:focus {
-  border-color: #0066ff;
-  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.12);
+  border-color: #263A32;
+  box-shadow: 0 0 0 3px rgba(38, 58, 50, 0.12);
 }
 
 .tastio-settings-input.readonly {
   background-color: #f1f5f9;
-  border-color: #e2e8f0;
+  border-color: #E7E3D9;
   color: #64748b;
   cursor: not-allowed;
 }
@@ -157,7 +157,7 @@
 .tastio-settings-submit-btn {
   width: 100%;
   padding: 13px 24px;
-  background-color: #0066ff;
+  background-color: #263A32;
   color: #ffffff;
   font-size: 14.5px;
   font-weight: 700;
@@ -165,11 +165,11 @@
   border: none;
   cursor: pointer;
   transition: background-color 0.15s ease, transform 0.1s ease;
-  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(38, 58, 50, 0.2);
 }
 
 .tastio-settings-submit-btn:hover:not(:disabled) {
-  background-color: #0052cc;
+  background-color: #1D2D26;
 }
 
 .tastio-settings-submit-btn:disabled {

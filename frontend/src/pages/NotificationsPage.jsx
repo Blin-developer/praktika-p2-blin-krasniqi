@@ -126,7 +126,7 @@ export default function NotificationsPage() {
           ) : items.length === 0 ? (
             <div className="tastio-notifs-empty">
               <Bell size={36} style={{ opacity: 0.35, marginBottom: '10px' }} />
-              <div style={{ fontWeight: 700, color: '#18181b', fontSize: '16px' }}>
+              <div style={{ fontWeight: 700, color: '#252724', fontSize: '16px' }}>
                 Nuk ka njoftime në këtë kategori
               </div>
               <p style={{ fontSize: '13.5px', color: '#64748b', marginTop: '4px' }}>

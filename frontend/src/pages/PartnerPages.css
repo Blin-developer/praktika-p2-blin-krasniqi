@@ -7,11 +7,11 @@
   background-color: #ffffff;
   min-height: 100vh;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #18181b;
+  color: #252724;
 }
 
 .tastio-partner-hero {
-  background-color: #18181b;
+  background-color: #252724;
   color: #ffffff;
   padding: 68px 24px 74px;
   text-align: center;
@@ -65,7 +65,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #0066ff;
+  background: #263A32;
   color: #ffffff;
   font-size: 15px;
   font-weight: 700;
@@ -78,7 +78,7 @@
 }
 
 .tastio-partner-cta-btn:hover {
-  background: #0052cc;
+  background: #1D2D26;
 }
 
 /* ==========================================================================
@@ -137,7 +137,7 @@
 .tastio-partner-benefit-card:hover {
   transform: translateY(-5px);
   background: #ffffff;
-  border-color: #e2e8f0;
+  border-color: #E7E3D9;
   box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
 }
 
@@ -145,8 +145,8 @@
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: rgba(0, 102, 255, 0.1);
-  color: #0066ff;
+  background: rgba(38, 58, 50, 0.1);
+  color: #263A32;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -182,7 +182,7 @@
   max-width: 680px;
   margin: 0 auto;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E3D9;
   border-radius: 24px;
   padding: 44px;
   box-shadow: 0 12px 36px rgba(15, 23, 42, 0.05);
@@ -225,7 +225,7 @@
   width: 100%;
   padding: 12px 16px;
   background: #ffffff;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid #E7E3D9;
   border-radius: 12px;
   font-family: inherit;
   font-size: 14.5px;
@@ -239,8 +239,8 @@
 .tastio-form-input:focus,
 .tastio-form-select:focus,
 .tastio-form-textarea:focus {
-  border-color: #0066ff;
-  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.15);
+  border-color: #263A32;
+  box-shadow: 0 0 0 3px rgba(38, 58, 50, 0.15);
 }
 
 .tastio-form-row {
@@ -252,7 +252,7 @@
 .tastio-form-submit-btn {
   width: 100%;
   padding: 14px;
-  background: #0066ff;
+  background: #263A32;
   color: #ffffff;
   font-size: 15px;
   font-weight: 800;
@@ -260,14 +260,14 @@
   border: none;
   cursor: pointer;
   transition: all 0.22s ease;
-  box-shadow: 0 4px 16px rgba(0, 102, 255, 0.35);
+  box-shadow: 0 4px 16px rgba(38, 58, 50, 0.35);
   margin-top: 10px;
 }
 
 .tastio-form-submit-btn:hover {
-  background: #0052cc;
+  background: #1D2D26;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 102, 255, 0.5);
+  box-shadow: 0 8px 24px rgba(38, 58, 50, 0.5);
 }
 
 /* Success state brenda formularit */
@@ -335,7 +335,7 @@
 
 .tastio-job-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E3D9;
   border-radius: 18px;
   padding: 24px 28px;
   display: flex;
@@ -346,9 +346,9 @@
 }
 
 .tastio-job-card:hover {
-  border-color: #0066ff;
+  border-color: #263A32;
   transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(0, 102, 255, 0.08);
+  box-shadow: 0 10px 24px rgba(38, 58, 50, 0.08);
 }
 
 .tastio-job-info h3 {
@@ -374,8 +374,8 @@
 }
 
 .tastio-btn-apply-job {
-  background: #f8fafc;
-  border: 1.5px solid #e2e8f0;
+  background: #F5F2EA;
+  border: 1.5px solid #E7E3D9;
   color: #0f172a;
   font-size: 13.5px;
   font-weight: 700;
@@ -387,9 +387,9 @@
 }
 
 .tastio-btn-apply-job:hover {
-  background: #0066ff;
+  background: #263A32;
   color: #ffffff;
-  border-color: #0066ff;
+  border-color: #263A32;
 }
 
 @media (max-width: 768px) {

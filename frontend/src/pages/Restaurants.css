@@ -1,13 +1,13 @@
 /* ==========================================================================
    TASTIO — FOOD CATALOG & RESTAURANT MENU DESIGN SYSTEM (Wolt Style)
-   Primary: #0066FF | Charcoal: #18181B | White: #FFFFFF | Surface: #F6F7F8
+   Primary: #263A32 | Charcoal: #252724 | White: #FFFFFF | Surface: #F6F7F8
    ========================================================================== */
 
 .tastio-products-page {
-  --c-blue: #0066ff;
-  --c-blue-hover: #0052cc;
-  --c-blue-soft: #eef4ff;
-  --c-charcoal: #18181b;
+  --c-blue: #263A32;
+  --c-blue-hover: #1D2D26;
+  --c-blue-soft: #EBF0ED;
+  --c-charcoal: #252724;
   --c-muted: #52525b;
   --c-subtle: #71717a;
   --c-border: #e4e4e7;
@@ -100,7 +100,7 @@
 .tastio-filter-search-box:focus-within {
   background: var(--c-white);
   border-color: var(--c-blue);
-  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(38, 58, 50, 0.12);
 }
 
 .tastio-filter-search-icon {
@@ -206,7 +206,7 @@
   font-size: 11.5px;
   font-weight: 700;
   color: var(--c-subtle);
-  background: rgba(24, 24, 27, 0.06);
+  background: rgba(37, 39, 36, 0.06);
   padding: 2px 7px;
   border-radius: 9999px;
 }
@@ -340,7 +340,7 @@
 
 .tastio-product-card:hover {
   border-color: #d4d4d8;
-  box-shadow: 0 8px 20px rgba(24, 24, 27, 0.06);
+  box-shadow: 0 8px 20px rgba(37, 39, 36, 0.06);
   transform: translateY(-2px);
 }
 
@@ -579,7 +579,7 @@
 
 .tastio-rest-card-wide:hover {
   border-color: #d4d4d8;
-  box-shadow: 0 8px 20px rgba(24, 24, 27, 0.06);
+  box-shadow: 0 8px 20px rgba(37, 39, 36, 0.06);
   transform: translateY(-2px);
 }
 
@@ -727,7 +727,7 @@
 .tastio-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(24, 24, 27, 0.55);
+  background: rgba(37, 39, 36, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -772,7 +772,7 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.94);
   border: 1px solid #e4e4e7;
-  color: #18181b;
+  color: #252724;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -790,7 +790,7 @@
 .tastio-modal-title {
   font-size: 22px;
   font-weight: 800;
-  color: #18181b;
+  color: #252724;
   margin: 0 0 6px;
 }
 
@@ -804,7 +804,7 @@
 .tastio-modal-base-price {
   font-size: 17px;
   font-weight: 800;
-  color: #0066ff;
+  color: #263A32;
   margin-bottom: 18px;
 }
 
@@ -824,7 +824,7 @@
 .tastio-modal-option-head h4 {
   font-size: 15px;
   font-weight: 700;
-  color: #18181b;
+  color: #252724;
   margin: 0;
 }
 
@@ -838,8 +838,8 @@
 }
 
 .tastio-modal-option-badge.required {
-  background: #eef4ff;
-  color: #0066ff;
+  background: #EBF0ED;
+  color: #263A32;
 }
 
 .tastio-modal-choice {
@@ -856,15 +856,15 @@
 }
 
 .tastio-modal-choice.selected {
-  border-color: #0066ff;
-  background: #eef4ff;
+  border-color: #263A32;
+  background: #EBF0ED;
 }
 
 .tastio-modal-note-label {
   display: block;
   font-size: 13px;
   font-weight: 700;
-  color: #18181b;
+  color: #252724;
   margin-bottom: 6px;
 }
 
@@ -881,7 +881,7 @@
 }
 
 .tastio-modal-note-input:focus {
-  border-color: #0066ff;
+  border-color: #263A32;
 }
 
 .tastio-modal-footer {
@@ -908,7 +908,7 @@
   height: 100%;
   border: none;
   background: transparent;
-  color: #18181b;
+  color: #252724;
   font-size: 18px;
   font-weight: 700;
   cursor: pointer;
@@ -923,7 +923,7 @@
   text-align: center;
   font-size: 15px;
   font-weight: 700;
-  color: #18181b;
+  color: #252724;
 }
 
 .tastio-modal-submit-btn {
@@ -931,7 +931,7 @@
   height: 44px;
   border-radius: 10px;
   border: none;
-  background: #0066ff;
+  background: #263A32;
   color: #ffffff;
   font-size: 14.5px;
   font-weight: 700;
@@ -944,7 +944,7 @@
 }
 
 .tastio-modal-submit-btn:hover {
-  background: #0052cc;
+  background: #1D2D26;
 }
 
 /* ==========================================================================
@@ -954,7 +954,7 @@
 .tastio-menu-page {
   padding: 24px 0 64px;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #18181b;
+  color: #252724;
 }
 
 .tastio-menu-banner-card {
@@ -968,7 +968,7 @@
 .tastio-menu-hero {
   position: relative;
   height: 240px;
-  background: #18181b;
+  background: #252724;
 }
 
 .tastio-menu-hero img {
@@ -980,7 +980,7 @@
 .tastio-menu-hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(24, 24, 27, 0.85) 0%, rgba(24, 24, 27, 0.25) 60%, transparent 100%);
+  background: linear-gradient(to top, rgba(37, 39, 36, 0.85) 0%, rgba(37, 39, 36, 0.25) 60%, transparent 100%);
   display: flex;
   align-items: flex-end;
   padding: 24px 28px;
@@ -1029,7 +1029,7 @@
   border-radius: 9999px;
   border: 1px solid #e4e4e7;
   background: #f6f7f8;
-  color: #18181b;
+  color: #252724;
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -1039,8 +1039,8 @@
 
 .tastio-menu-cat-pill.active,
 .tastio-menu-cat-pill:hover {
-  background: #18181b;
-  border-color: #18181b;
+  background: #252724;
+  border-color: #252724;
   color: #ffffff;
 }
 
@@ -1063,7 +1063,7 @@
 
 .tastio-menu-item-card:hover {
   border-color: #d4d4d8;
-  box-shadow: 0 6px 16px rgba(24, 24, 27, 0.05);
+  box-shadow: 0 6px 16px rgba(37, 39, 36, 0.05);
 }
 
 .tastio-menu-item-thumb {

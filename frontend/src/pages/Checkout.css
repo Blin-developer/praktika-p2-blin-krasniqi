@@ -4,7 +4,7 @@
 
 .tastio-checkout-page {
   min-height: 100vh;
-  background-color: #f5f5f5;
+  background-color: #F5F2EA;
   padding: 32px 0 64px;
 }
 
@@ -28,7 +28,7 @@
 /* ——— Section Card ——— */
 .tastio-checkout-card {
   background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E3D9;
   border-radius: 16px;
   overflow: hidden;
 }
@@ -46,7 +46,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background-color: #0066ff;
+  background-color: #263A32;
   color: #ffffff;
   font-size: 13px;
   font-weight: 800;
@@ -100,7 +100,7 @@
 .tastio-checkout-textarea {
   width: 100%;
   padding: 11px 14px;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid #E7E3D9;
   border-radius: 10px;
   font-size: 14px;
   color: #0f172a;
@@ -114,8 +114,8 @@
 .tastio-checkout-input:focus,
 .tastio-checkout-select:focus,
 .tastio-checkout-textarea:focus {
-  border-color: #0066ff;
-  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+  border-color: #263A32;
+  box-shadow: 0 0 0 3px rgba(38, 58, 50, 0.1);
 }
 
 .tastio-checkout-input.error,
@@ -148,7 +148,7 @@
 .tastio-checkout-checkbox {
   width: 18px;
   height: 18px;
-  accent-color: #0066ff;
+  accent-color: #263A32;
   cursor: pointer;
 }
 
@@ -171,7 +171,7 @@
   align-items: center;
   gap: 14px;
   padding: 14px 18px;
-  border: 2px solid #e2e8f0;
+  border: 2px solid #E7E3D9;
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -179,20 +179,20 @@
 }
 
 .tastio-checkout-payment-option.selected {
-  border-color: #0066ff;
+  border-color: #263A32;
   background-color: #f0f7ff;
 }
 
 .tastio-checkout-payment-option.disabled {
   opacity: 0.55;
   cursor: not-allowed;
-  background-color: #f8fafc;
+  background-color: #F5F2EA;
 }
 
 .tastio-checkout-payment-radio {
   width: 18px;
   height: 18px;
-  accent-color: #0066ff;
+  accent-color: #263A32;
   cursor: pointer;
 }
 
@@ -209,7 +209,7 @@
 
 .tastio-checkout-payment-option.selected .tastio-checkout-payment-icon {
   background-color: #dbeafe;
-  color: #0066ff;
+  color: #263A32;
 }
 
 .tastio-checkout-payment-info {
@@ -241,29 +241,29 @@
   letter-spacing: 0.04em;
   padding: 3px 8px;
   border-radius: 6px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E3D9;
   background: #ffffff;
-  color: #18181b;
+  color: #252724;
 }
 
 .tastio-card-brand-pill.visa {
-  color: #1d4ed8;
+  color: #1D2D26;
   border-color: #dbeafe;
-  background: #f8fafc;
+  background: #F5F2EA;
 }
 
 .tastio-card-brand-pill.mc {
-  color: #18181b;
-  border-color: #e2e8f0;
-  background: #f8fafc;
+  color: #252724;
+  border-color: #E7E3D9;
+  background: #F5F2EA;
 }
 
 .tastio-checkout-payment-security-note {
   margin-top: 4px;
   padding: 12px 14px;
   border-radius: 12px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #F5F2EA;
+  border: 1px solid #E7E3D9;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -275,11 +275,11 @@
   gap: 8px;
   font-size: 12.5px;
   font-weight: 600;
-  color: #18181b;
+  color: #252724;
 }
 
 .tastio-checkout-security-icon {
-  color: #0066ff;
+  color: #263A32;
   flex-shrink: 0;
 }
 
@@ -311,7 +311,7 @@
 
 .tastio-checkout-summary-card {
   background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E7E3D9;
   border-radius: 16px;
   overflow: hidden;
 }
@@ -401,7 +401,7 @@
 }
 
 .tastio-checkout-summary-line.grand-total span:last-child {
-  color: #0066ff;
+  color: #263A32;
 }
 
 /* ——— Confirm Button ——— */
@@ -413,7 +413,7 @@
 .tastio-checkout-confirm-btn {
   width: 100%;
   padding: 15px;
-  background-color: #0066ff;
+  background-color: #263A32;
   color: #ffffff;
   border: none;
   border-radius: 12px;
@@ -430,7 +430,7 @@
 .tastio-checkout-confirm-btn:hover:not(:disabled) {
   background-color: #0650c5;
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(0, 102, 255, 0.35);
+  box-shadow: 0 4px 14px rgba(38, 58, 50, 0.35);
 }
 
 .tastio-checkout-confirm-btn:disabled {
@@ -476,7 +476,7 @@
 }
 
 .tastio-checkout-back:hover {
-  color: #0066ff;
+  color: #263A32;
 }
 
 .tastio-checkout-page-title {
